@@ -1,0 +1,24 @@
+schema: research_trace_v1
+tree:
+  - id: N01
+    type: question
+    title: 配网储能履约能力对扩建时序和期权价值的影响
+    provenance: user
+    status: open
+    children:
+      - id: N02
+        type: experiment
+        title: Aldreth 公开需求与双峰压力测试
+        provenance: ai-executed
+        status: recorded
+        evidence: [E01]
+        entry: tests/aldreth_storage_deferral.R
+        inputs: data/aldreth/
+        result: 双峰假设下 2h 储能剩余过载电量 1.50 MWh，4h 储能可交付。
+      - id: N03
+        type: open_question
+        title: 站点履约和工期核实
+        provenance: user
+        status: open
+        question: 考虑连续调用和回充后，该站的开工期限与采购费用是否改变？
+        next_step: 取得故障后运行方式、半小时负荷、交付期与合同数据。
