@@ -1,4 +1,4 @@
-# result/case33bw/figures
+# result/01_storage_option_value/case33bw/figures
 
 Case-specific folder for formal case33bw figures.
 

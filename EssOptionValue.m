@@ -1,4 +1,4 @@
-function projectSummary = EssOptionValue()
+function projectSummary = EssOptionValue(paperId)
 %% EssOptionValue
 % Project-level entry for registered case workflows and cross-case outputs.
 %
@@ -6,23 +6,27 @@ function projectSummary = EssOptionValue()
 % run case-specific formal workflows, and package functions handle reusable
 % computation, result export, and plotting logic.
 
+arguments
+    paperId (1,1) string = ""
+end
+
 projectRoot = fileparts(mfilename("fullpath"));
 addpath(projectRoot);
+[resultDir, paperId] = EssOptionValue_utils.workflow.resolve_paper_result_dir(projectRoot, paperId);
+caseListFile = fullfile(projectRoot, "02_PAPER", paperId, "config", "case_list.json");
+caseEntries = load_case_entries(caseListFile, projectRoot, string(mfilename) + "_case");
 
-fprintf("Running EssOptionValue project workflow\n");
+fprintf("Running cases for %s\n", paperId);
 fprintf("Project root: %s\n", projectRoot);
-
-% Registered case entries. Add a new case by appending its entry handle here.
-caseEntries = {@EssOptionValue_case33bw, @EssOptionValue_case123};
 
 caseSummaries = repmat(EssOptionValue_utils.workflow.empty_run_summary(), 1, numel(caseEntries));
 for caseIdx = 1:numel(caseEntries)
-    caseSummaries(caseIdx) = caseEntries{caseIdx}();
+    caseSummaries(caseIdx) = feval(caseEntries{caseIdx}, projectRoot, paperId);
 end
 
 projectConfig = struct();
 projectConfig.projectRoot = string(projectRoot);
-projectConfig.resultDir = fullfile(projectRoot, "result");
+projectConfig.resultDir = resultDir;
 projectConfig.figureDir = fullfile(projectConfig.resultDir, "project", "figures");
 projectConfig.summaryFile = fullfile(projectConfig.resultDir, "project_summary.txt");
 projectConfig.caseNames = [caseSummaries.caseName];
@@ -33,7 +37,9 @@ projectFigureOutputs = EssOptionValue_utils.plotting.export_project_figures(proj
 
 projectSummary = struct();
 projectSummary.project = "EssOptionValue";
+projectSummary.paperId = paperId;
 projectSummary.status = "scaffold";
+projectSummary.caseEntries = string(caseEntries(:).');
 projectSummary.caseNames = projectConfig.caseNames;
 projectSummary.caseSummaryFiles = [caseSummaries.summaryFile];
 projectSummary.caseRunManifestFiles = [caseSummaries.runManifestFile];
@@ -46,5 +52,35 @@ EssOptionValue_utils.io.write_summary(projectConfig.summaryFile, projectSummary)
 
 fprintf("Project summary: %s\n", projectConfig.summaryFile);
 fprintf("Project-level figures: %s\n", projectFigureOutputs.figureDir);
-fprintf("Done. Check result/case33bw, result/case123, and result/project_summary.txt.\n");
+end
+
+function caseEntries = load_case_entries(caseListFile, projectRoot, casePrefix)
+% 在运行首个算例之前核对整份清单及入口文件。
+assert(isfile(caseListFile), 'EssOptionValue:MissingCaseList', ...
+    'Create the case list for this paper: %s.', caseListFile);
+caseEntries = jsondecode(fileread(caseListFile));
+assert(iscell(caseEntries) && isvector(caseEntries) && ~isempty(caseEntries) && ...
+    all(cellfun(@ischar, caseEntries)), ...
+    'EssOptionValue:InvalidCaseList', ...
+    'List at least one case function name in a JSON array in %s.', caseListFile);
+assert(numel(unique(lower(string(caseEntries)))) == numel(caseEntries), ...
+    'EssOptionValue:DuplicateCaseEntry', 'Case function names repeat in %s.', caseListFile);
+
+for caseIdx = 1:numel(caseEntries)
+    entryName = caseEntries{caseIdx};
+    assert(isvarname(entryName) && startsWith(entryName, casePrefix) && ...
+        strlength(entryName) > strlength(casePrefix), ...
+        'EssOptionValue:InvalidCaseEntry', 'Invalid case function name "%s" in %s.', ...
+        entryName, caseListFile);
+    entryPath = fullfile(projectRoot, string(entryName) + ".m");
+    resolvedPath = which(entryName);
+    if ispc
+        matchesEntryPath = strcmpi(resolvedPath, entryPath);
+    else
+        matchesEntryPath = strcmp(resolvedPath, entryPath);
+    end
+    assert(matchesEntryPath, 'EssOptionValue:UnresolvedCaseEntry', ...
+        'Case function "%s" listed in %s must resolve to %s. MATLAB resolved "%s".', ...
+        entryName, caseListFile, entryPath, resolvedPath);
+end
 end

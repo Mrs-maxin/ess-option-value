@@ -1,24 +1,112 @@
-schema: research_trace_v1
+# Lightweight research trace for route evolution.
+# Records key decisions, retained ideas, archived drafts, and open questions for EssOptionValue.
+
+schema_version: research_template_lite_trace_v1
+
+guide:
+  purpose: "记录面向英国电网规划的储能期权价值研究如何从初始课题探索收敛至多阶段随机输储扩建主线。"
+  provenance_values:
+    - user
+    - ai-suggested
+    - ai-executed
+    - user-revised
+  provenance_rule: "ai-executed 仅用于已经实际执行并登记结果或 run manifest 的节点；未执行、open 或仍含占位字段的节点使用 ai-suggested、user 或 user-revised。"
+  node_types:
+    - question
+    - decision
+    - experiment
+    - fork_exploration
+    - retained_idea
+    - archived_route
+    - open_question
+  fork_exploration_required_fields:
+    - base_node
+    - hypothesis
+    - git_branch
+    - changed_files
+    - input_difference
+    - compared_with
+    - result_directory
+    - run_manifest
+    - observed_difference
+    - decision
+
 tree:
   - id: N01
     type: question
-    title: 配网储能履约能力对扩建时序和期权价值的影响
+    title: "如何从期权价值角度量化异构储能对英国输电网远期脱碳扩建的规划指导价值"
     provenance: user
     status: open
+    description: "在北海风电装机与南部电气化负荷增长双重不确定性、输电新建长工期不可逆及短时锂电池大量涌入并网队列的背景下，异构储能的持续放电时长、空间选址与容量衰减如何决定延缓输电扩建的系统期权价值？"
+    affects:
+      claims:
+        - C1
+        - C2
+        - C3
+      files:
+        - "01_IDEA/story.md"
+        - "01_IDEA/claims.md"
+        - "01_IDEA/derivation.md"
+        - "EssOptionValue_note.md"
     children:
       - id: N02
-        type: experiment
-        title: Aldreth 公开需求与双峰压力测试
-        provenance: ai-executed
-        status: recorded
-        evidence: [E01]
-        entry: tests/aldreth_storage_deferral.R
-        inputs: data/aldreth/
-        result: 双峰假设下 2h 储能剩余过载电量 1.50 MWh，4h 储能可交付。
+        type: decision
+        title: "采用集中规划直流最优潮流与节点式多阶段场景树增量深化路线"
+        provenance: user-revised
+        status: open
+        choice: "剥离复杂的微观市场竞价博弈，在 Konstantelos 与 Strbac 多阶段随机输储扩建模型基础上融合连续阻塞时长造价交叉、送受端非对称选址、源荷不确定性比重与电池退化，面向 SCI Q2 及以上电力系统期刊产出。"
+        alternatives:
+          - "直接构建双层多主体电力市场竞价均衡 MPEC 模型"
+          - "沿用单变电站配电网故障转供合同履约评估"
+        evidence:
+          - E01
+        lesson: "集中规划总成本差值定义物理因果清晰，既能严格复现顶刊期权价值基准，又能将统一电价商业选址偏差作为外生对比方案量化政策损失。"
       - id: N03
+        type: experiment
+        title: "送受端与三节点环网下的连续阻塞时长及造价交叉期权验证算例"
+        provenance: ai-suggested
+        status: open
+        verifies:
+          - C1
+        evidence:
+          - E01
+        result: "已完成两节点两阶段手算校核，证明 H=2 h 与 H=8 h 下短时锂电与长时储能期权价值分别为 44/0 百万英镑与 34/16 百万英镑；MATLAB 连续小时级算例待实现。"
+      - id: N04
+        type: experiment
+        title: "多节点环网与英国南北简化输电网下的源荷不确定性比重及退化对比算例"
+        provenance: ai-suggested
+        status: open
+        verifies:
+          - C2
+          - C3
+        evidence:
+          - E02
+          - E03
+        result: "待构建测试网架数据并运行 Gurobi 求解，输出南北装机配比迁移曲线与期权价值保留比例。"
+      - id: N05
+        type: retained_idea
+        title: "保留多阶段非预期性等待决策规避不可逆电网重资产搁浅的核心期权评估思想"
+        provenance: user-revised
+        status: open
+        original_context: "来自中英储能机制对比讨论材料第 9 页及 Konstantelos 与 Strbac 2015 年 IEEE TPWRS 代表作。"
+        retained_reason: "系统期望总成本差值定义无需依赖金融几何布朗运动假设即可在受物理潮流约束的多节点电网中精确核算期权价值。"
+        related_files:
+          - "01_IDEA/derivation.md"
+          - "03_REFERENCE/Powerlit相关论文本地地址.md"
+      - id: N06
+        type: archived_route
+        title: "归档早期 UKPN Aldreth 33/11 kV 配电站故障转供扩建延期初始草案"
+        provenance: user-revised
+        status: archived
+        original_hypothesis: "评估配电站 N-1 开关设备热限下灵活性合同连续履约能力对最晚开工日期的影响。"
+        attempt: "2026-11-16 远程仓库初始提交 e4f043b。"
+        observed_issue: "单站配电开关更换规模局限于单一站点数据，难以直接回应英国主干电网南北风电阻塞、Gate 2 短时电池过剩与长时储能保底等宏观规划问题。"
+        archived_reason: "2026-11-26 至 2026-11-28 课题重新立项，转向英国输电网多阶段随机输储协同扩建与异构储能期权价值研究。"
+        retained_lesson: "连续过载时段内储能单向充放电受能量上限与回充通道限制的时序机理在主干输电阻塞中同样成立，已吸收进入当前主线。"
+      - id: N07
         type: open_question
-        title: 站点履约和工期核实
+        title: "待完成第 5 至第 8 单元的电池退化线性化、英国 B6 断面参数对接与算例实现"
         provenance: user
         status: open
-        question: 考虑连续调用和回充后，该站的开工期限与采购费用是否改变？
-        next_step: 取得故障后运行方式、半小时负荷、交付期与合同数据。
+        question: "如何在多阶段场景树 MILP 中兼顾锂电池循环及日历容量衰减精度与求解效率，并标定符合英国 NESO 未来能源情景及 Gate 2 现实数据的简化主干网算例参数？"
+        next_step: "推进单元 5 推导容量衰减与输电建设工期滞后线性约束，随后编写 MATLAB + Gurobi 核心求解模块。"

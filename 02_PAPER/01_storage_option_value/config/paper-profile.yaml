@@ -1,0 +1,65 @@
+contractVersion: "2026.07.12"
+profileVersion: "1.1"
+lastConfirmedAt: "2026-11-28"
+
+targetVenue: "International Journal of Electrical Power & Energy Systems / IEEE TPWRS"
+workingLanguage: "zh-CN"
+researchPurpose: "量化阻塞持续时间、电池容量衰减、输电建设工期滞后与源荷双侧不确定性波动幅度对短时锂离子电池和长时储能延缓输电扩建期权价值及空间选址的影响"
+researchPurposeStatus: confirmed
+researchPurposeBaselineVersion: "2026-11-28"
+researchPurposeChangeReason: "立项确认：聚焦英国主干输电网南北阻塞背景下的异构储能多阶段随机扩建期权价值研究"
+minimumResearchObject: "输电网规划中的多阶段随机输电与储能协同扩建规划及期权价值评估"
+paperSpine: "在跨区输电新建长工期不可逆与远期源荷双侧不确定条件下，阻塞持续时间与造价交叉临界时长、源荷波动幅度比例及电池循环容量衰减如何共同决定送受端异构储能的延缓建线期权价值与最优空间配比"
+
+primaryInnovationAxis: discovery-mechanism
+secondaryInnovationAxes:
+  - technical-object
+  - engineering-decision-loop
+noveltyMode: one-to-hundred
+technicalObjectType: model-formulation
+narrativeArc: mechanism-first
+lifecycleStage: zero-to-one-explore
+manuscriptUse: conditional
+
+caseContract: new-mechanism
+requiredEvidenceRoles:
+  - scenario-setup
+  - sota-comparison
+  - sensitivity-ablation
+
+evidenceBoundary: "当前已完成节点式多阶段随机直流潮流建模、造价交叉临界时长解析判据与两节点两阶段算术校核；多节点环网算例、电池容量衰减线性约束实现及英国南北输电参数标定待数值实验完成。"
+canonicalTerms:
+  projectSpecific:
+    option_value: "期权价值"
+    transmission_expansion_planning: "输电扩建规划"
+    multistage_stochastic_programming: "多阶段随机规划"
+    non_anticipativity: "非预期性"
+    storage_duration: "持续放电时长"
+    long_duration_energy_storage: "长时储能"
+    wind_curtailment: "弃风有功功率"
+    involuntary_load_shedding: "非自愿切负荷"
+keyQuantities:
+  - "OV_ESS"
+  - "J"
+  - "D_star"
+  - "P_ij"
+  - "E_s"
+
+venuePolicy:
+  skillVersion: ""
+  checkedAt: "2026-11-28"
+
+lastConfirmedBrief:
+  engineeringPainPoint: "英国跨区受限输电断面面临连续强风弃风与远期源荷增速不确定性，新建线路工期长且不可逆，市场上大量涌入的短时锂电池难以化解跨多小时阻塞。"
+  mainInnovation: "在节点式多阶段随机输储扩建模型中联合刻画连续阻塞能量积分、短长时储能造价交叉、循环容量退化、输电工期滞后与源荷双侧不确定性比重，揭示时空选址迁移规律与统一电价选址期权损失。"
+  theoreticalValue: "建立阻塞持续时间、异构储能双单价结构、容量衰减与多阶段系统期权价值之间的解析与优化耦合关系。"
+  engineeringValue: "指导英国 NESO 在不同未来能源情景置信度下核定南北送受端不同持续放电时长的储能并网配额及长时储能保底规模。"
+  framingsToDrop:
+    - "单变电站 33/11 kV 配电开关更换合同履约草案"
+    - "微观发电商分时竞价双层博弈均衡"
+
+lastConsistencyVerdict:
+  checkedAt: ""
+  skillVersion: ""
+  verdict: not-run
+  report: 02_PAPER/01_storage_option_value/submission_consistency.md
