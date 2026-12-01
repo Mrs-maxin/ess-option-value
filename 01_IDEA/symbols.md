@@ -44,11 +44,17 @@
 | $\bar{P}_{i,n,t}^{\text{W}}$ | 节点 $n$ 时刻 $t$ 母线 $i$ 的风电最大可用有功出力 | 实数参数 | MW | `windAvailMW(i,n,t)` | 由装机容量与小时级气象出力系数相乘给定 |
 | $P_{i,n,t}^{\text{D}}$ | 节点 $n$ 时刻 $t$ 母线 $i$ 的有功负荷需求 | 实数参数 | MW | `loadDemandMW(i,n,t)` | 包含基准负荷与新增电气化负荷 |
 | $D_s$ | 第 $s$ 类储能额定持续放电时长 | 实数参数 | h | `essDurationHours(s)` | 固定能量功率比模式下满足 $\Delta \bar{E}_{s,i,n} = D_s \Delta \bar{P}_{s,i,n}$ |
-| $D^*$ | 短时锂电池与长时储能单位功率综合造价相等的临界持续放电时长 | 实数导出量 | h | `crossoverDurationHours` | $D^* = \left(c_{\text{LDES}}^{\text{P}} - c_{\text{BESS}}^{\text{P}}\right) / \left(c_{\text{BESS}}^{\text{E}} - c_{\text{LDES}}^{\text{E}}\right)$ |
+| $D^*$ | 无容量衰减假设下短时锂电池与长时储能单位功率综合造价相等的临界持续放电时长 | 实数导出量 | h | `crossoverDurationHours` | $D^* = \left(c_{\text{LDES}}^{\text{P}} - c_{\text{BESS}}^{\text{P}}\right) / \left(c_{\text{BESS}}^{\text{E}} - c_{\text{LDES}}^{\text{E}}\right)$ |
+| $D_{\text{deg}}^*$ | 计入锂电池容量衰减补偿系数 $\rho_{\text{deg}}$ 后的有效造价交叉临界持续放电时长 | 实数导出量 | h | `degCrossoverDurationHours` | $D_{\text{deg}}^* = \left(c_{\text{LDES}}^{\text{P}} - c_{\text{BESS}}^{\text{P}}\right) / \left((1 + \rho_{\text{deg}}) c_{\text{BESS}}^{\text{E}} - c_{\text{LDES}}^{\text{E}}\right)$ |
 | $\eta_s^{\text{ch}}, \eta_s^{\text{dis}}$ | 第 $s$ 类储能充电转换效率与放电转换效率 | 实数参数 | 无量纲 | `etaCharge(s)`, `etaDischarge(s)` | 取值区间 $(0, 1]$ |
 | $H$ | 单次连续输电阻塞事件的持续小时数 | 正整数参数 | h | `congestionHours` | $H = t_2 - t_1 + 1$ |
 | $\sigma_{\text{W}}, \sigma_{\text{D}}$ | 场景树中远期风电可用装机与尖峰负荷相对基准均值的波动幅度比例 | 实数参数 | 无量纲或 % | `sigmaWind`, `sigmaDemand` | 用于源荷双侧不确定性比重参数变化分析 |
-| $\gamma_s^{\text{cyc}}, \gamma_s^{\text{cal}}$ | 第 $s$ 类储能单位吞吐电量循环衰减系数与阶段日历衰减率 | 实数参数 | 1/MWh、1/阶段 | `cycleDegradRate(s)`, `calDegradRate(s)` | 预留用于第 5 单元容量退化方程【代码尚未实现】 |
+| $d_{k,n}$ | 投资节点 $k \in \mathcal{A}_n$ 至当前状态节点 $n$ 经历的规划阶段间隔数 | 非负整数参数 | 阶段数 | `stageSpan(k,n)` | $k = n$ 时 $d_{n,n} = 0$ |
+| $\gamma_s^{\text{cyc}}, \gamma_s^{\text{cal}}$ | 第 $s$ 类储能单位吞吐电量循环衰减系数与单阶段日历衰减率 | 实数参数 | 1/MWh、1/阶段 | `cycleDegradRate(s)`, `calDegradRate(s)` | 用于第 3.6 节容量衰减线性约束 |
+| $\rho_{\text{deg}}$ | 规划期内维持锂电池目标可用能量容量所需的等效能量扩容或补建折算比例 | 非负实数导出量 | 无量纲 | `degEnergyCostMultiplier` | 无衰减时 $\rho_{\text{deg}} = 0$，存在衰减时 $\rho_{\text{deg}} > 0$ |
+| $\bar{P}_i^{\text{bay}}$ | 母线或分区 $i$ 变电站升压间隔允许接入的最大储能总额定有功功率配额 | 实数参数 | MW | `maxBayStorageMW(i)` | 对应英国 NESO Gate 2 并网准入间隔容量上限 |
+| $c_i^{\text{conn}}$ | 母线 $i$ 储能单位额定功率并网接入与年化过网费折现单价 | 实数参数 | £/MW | `busConnTariffCost(i)` | 反映英国南北差异化输电网络使用费与接入成本 |
+| $\bar{P}_{\text{total}}^{\text{quota}}$ | 全网规划期内给定的储能并网总功率配额基准 | 实数参数 | MW | `totalStorageQuotaMW` | 用于集中最优选址与统一电价商业选址同规模对照 |
 
 ## 四、决策变量与状态变量
 
@@ -80,6 +86,9 @@
 | $J_{\text{stoch, with-ESS}}^*$ | 允许优化配置储能时的多阶段随机规划最优期望总成本 | £ | `optCostStochWithEss` |
 | $J_{\text{det, no-ESS}}^*, J_{\text{det, with-ESS}}^*$ | 单一确定性平均预测路径下无储能与允许配置储能的最优系统总成本 | £ | `optCostDetNoEss`, `optCostDetWithEss` |
 | $\text{OV}_{\text{ESS}}$ | 储能系统在多阶段不确定性扩建规划中的系统级期权价值，$\text{OV}_{\text{ESS}} = J_{\text{stoch, no-ESS}}^* - J_{\text{stoch, with-ESS}}^*$ | £ | `optionValueEss` |
+| $J_{\text{central}}^*, J_{\text{market}}^*$ | 相同储能总规模下电网集中最优异构选址与统一电价南部短时电池自发选址的多阶段期望系统总成本 | £ | `optCostCentral`, `optCostMarketSiting` |
+| $\text{OV}_{\text{central}}, \text{OV}_{\text{market}}$ | 集中最优异构选址与统一电价自发选址各自实现的系统期权价值 | £ | `ovCentral`, `ovMarketSiting` |
+| $\eta_{\text{loss}}$ | 统一电价空间与时长选址偏差造成的系统期权价值流失率，$\eta_{\text{loss}} = (\text{OV}_{\text{central}} - \text{OV}_{\text{market}}) / \text{OV}_{\text{central}}$ | % | `ovLossRatioPct` |
 
 ## 六、常用缩写
 

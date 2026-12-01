@@ -1,10 +1,10 @@
 contractVersion: "2026.07.12"
 profileVersion: "1.1"
-lastConfirmedAt: "2026-11-28"
+lastConfirmedAt: "2026-12-01"
 
-targetVenue: "International Journal of Electrical Power & Energy Systems / IEEE TPWRS"
+targetVenue: "IEEE Transactions on Sustainable Energy / Applied Energy / Energy"
 workingLanguage: "zh-CN"
-researchPurpose: "量化阻塞持续时间、电池容量衰减、输电建设工期滞后与源荷双侧不确定性波动幅度对短时锂离子电池和长时储能延缓输电扩建期权价值及空间选址的影响"
+researchPurpose: "量化输电断面持续受阻时长、电化学储能容量退化、输电工程建设周期及送受端源荷不确定性波动幅度对短时锂离子电池与长时储能延缓输电扩建期权价值及空间配置的影响"
 researchPurposeStatus: confirmed
 researchPurposeBaselineVersion: "2026-11-28"
 researchPurposeChangeReason: "立项确认：聚焦英国主干输电网南北阻塞背景下的异构储能多阶段随机扩建期权价值研究"

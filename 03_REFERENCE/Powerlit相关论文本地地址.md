@@ -8,7 +8,7 @@
 | 当前工程缺口 | 既有输储多阶段随机规划未联合刻画连续阻塞持续时间积分、短时锂电与长时储能造价交叉、电化学循环容量退化、送受端选址非对称性及英国统一电价下的空间选址期权损失 |
 | 检索日期 | 2026-11-28 |
 | 检索来源与关键词 | IEEE Xplore、Nature Portfolio、IET Digital Library、SciOpen 与 DOI 登记元数据；英文检索词包括 option value、energy storage、long-duration energy storage、transmission expansion planning、multistage stochastic programming、battery degradation、Great Britain transmission network；本机未挂载独立 PowerLit 全文 JSON/PDF 库 |
-| 已核查的高水平非中文文献数量 | 9 篇核心对标文献已完成逐字段核实；立项阶段继续扩充至 40 篇以上独立文献 |
+| 已核查的高水平非中文文献数量 | 13 篇核心对标文献已完成逐字段核实；立项阶段继续扩充至 40 篇以上独立文献 |
 | 具体项目最低要求 | 40 篇独立高水平非中文文献 |
 
 ---
@@ -26,6 +26,10 @@
 | R007 | 2021, Giorgia Pulazza, Ning Zhang, Chongqing Kang, Carlo Alberto Nucci | *Transmission Planning With Battery-Based Energy Storage Transportation for Power Systems With High Penetration of Renewable Energy*, IEEE TPWRS, vol. 36, no. 6, pp. 4928-4940 | https://doi.org/10.1109/TPWRS.2021.3069649 | 对照空间灵活性缓解动态阻塞与推迟建线的作用，区分移动转运与固定式送受端异构选址 |
 | R008 | 2022, Danny Pudjianto, Goran Strbac | *Whole system value of long-duration electricity storage in systems with high penetration of renewables*, iEnergy, vol. 1, no. 1, pp. 114-123 | https://doi.org/10.23919/IEN.2022.0004 | 支撑英国电网长时储能在低风电高负荷寒潮保供与消纳中的全系统价值背景，指出其采用确定性评估 |
 | R009 | 2022, Shuang Cheng, Chenghong Gu, Ignacio Hernando-Gil, Shuangqi Li, Furong Li | *Real option-based network investment assessment considering energy storage systems under long-term demand uncertainties*, IET RPG, vol. 16, no. 13, pp. 2778-2792 | https://doi.org/10.1049/rpg2.12532 | 对照英国巴斯大学团队最小二乘蒙特卡洛实物期权评估方法与多阶段场景树 MILP 的建模差异 |
+| R010 | 2018, Bolun Xu, Alexandre Oudalov, Andreas Ulbig, Göran Andersson, Daniel S. Kirschen | *Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment*, IEEE TSG, vol. 9, no. 2, pp. 1131-1140 | https://doi.org/10.1109/TSG.2016.2578950 | 支撑锂离子电池日历老化与循环充放电寿命损耗物理机理及其线性化退化建模依据 |
+| R011 | 2018, Spyros Giannelos, Ioannis Konstantelos, Goran Strbac | *Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty*, IEEE TPWRS, vol. 33, no. 5, pp. 5103-5113 | https://doi.org/10.1109/TPWRS.2018.2817454 | 对照传统网络扩容建设工期滞后与快速部署柔性资源在多阶段不确定性下的期权价值来源 |
+| R012 | 2021, Chad A. Hunter, Michael M. Penev, Evan P. Reznicek, Joshua Eichman, Neha Rustagi, Samuel F. Baldwin | *Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids*, Joule, vol. 5, no. 8, pp. 2077-2101 | https://doi.org/10.1016/j.joule.2021.06.018 | 对照静态全寿命周期度电成本下不同时长储能的造价交叉分析，说明其未计入输电延缓期权 |
+| R013 | 2020, Anselm Eicke, Tarun Khanna, Lion Hirth | *Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems?*, The Energy Journal, vol. 41, no. 6, pp. 281-304 | https://doi.org/10.5547/01956574.41.6.aeic | 支撑全国单一电价缺乏区位投资引导信号及输电过网费、分区配额影响资产选址的制度理论依据 |
 
 ---
 
@@ -318,6 +322,134 @@
 | 本文用途 | 在方法评述中对比连续随机过程最小二乘蒙特卡洛法与节点式多阶段场景树混合整数线性规划法的适用边界 |
 | 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2 节 |
 | 相关术语 | 期权价值、荷电状态 |
+
+### R010 Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment
+
+| 字段 | 内容 |
+| --- | --- |
+| 文献编号 | R010 |
+| 引用键 | `xu2018modeling` |
+| 题名 | Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment |
+| 全部作者 | Bolun Xu, Alexandre Oudalov, Andreas Ulbig, Göran Andersson, Daniel S. Kirschen |
+| 语言 | English |
+| 期刊或出版来源 | IEEE Transactions on Smart Grid |
+| 年份 | 2018 |
+| 卷号 | 9 |
+| 期号 | 2 |
+| 页码或文章编号 | 1131-1140 |
+| DOI | https://doi.org/10.1109/TSG.2016.2578950 |
+| 出版状态 | 正式出版 |
+| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-30 |
+| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
+| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
+| 对标用途 | 锂离子电池日历老化与循环退化半经验机理及规划优化线性化依据 |
+| 方法对比来源核查 | IEEE TSG 储能寿命评估高被引基础论文，为 R002 多阶段输储规划中的电池退化提供底层寿命模型 |
+| 项目内对标论文 PDF | 普通方法依据引用，按需获取 `03_REFERENCE/papers/2018-Xu-BatteryDegradation.pdf` |
+| 文件名中的方法简称 | `BatteryDegradation`，代表锂离子电池电芯寿命退化评估模型 |
+| PDF 获取来源与版本 | IEEE Xplore 或华盛顿大学 / 苏黎世联邦理工学院机构库 |
+| 原文下载地址 | https://doi.org/10.1109/TSG.2016.2578950 |
+| 原文获取日期与状态 | 2026-11-30 已核查全部作者与卷期页码，PDF 待获取 |
+| 研究问题与适用条件 | 电网不规则充放电功率曲线下锂离子电池日历衰减与循环衰减的定量折算 |
+| 主要成果与现有不足 | 结合固体电解质界面膜增长机理与雨流计数建立电池寿命损耗模型，可进一步分段线性化嵌入电力系统优化；本身针对单站运行寿命评估，不含电网扩建规划约束 |
+| 本文用途 | 解释为何不能将非凸雨流计数直接放入多阶段扩建 MILP，并支撑 `01_IDEA/derivation.md` 第 3.6 节的日历与吞吐电量线性衰减约束 |
+| 对应正文位置 | `01_IDEA/derivation.md` 第 3.6 节 |
+| 相关术语 | 电池储能系统、荷电状态 |
+
+### R011 Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty
+
+| 字段 | 内容 |
+| --- | --- |
+| 文献编号 | R011 |
+| 引用键 | `giannelos2018option` |
+| 题名 | Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty |
+| 全部作者 | Spyros Giannelos, Ioannis Konstantelos, Goran Strbac |
+| 语言 | English |
+| 期刊或出版来源 | IEEE Transactions on Power Systems |
+| 年份 | 2018 |
+| 卷号 | 33 |
+| 期号 | 5 |
+| 页码或文章编号 | 5103-5113 |
+| DOI | https://doi.org/10.1109/TPWRS.2018.2817454 |
+| 出版状态 | 正式出版 |
+| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-30 |
+| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
+| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
+| 对标用途 | 电网传统重资产建设工期滞后与柔性资源期权评估对照 |
+| 方法对比来源核查 | IEEE TPWRS 电力网络多阶段期权价值评估论文，刻画传统扩容施工滞后期的柔性替代收益 |
+| 项目内对标论文 PDF | 普通引用对照，按需获取 `03_REFERENCE/papers/2018-Giannelos-DSROptionValue.pdf` |
+| 文件名中的方法简称 | `DSROptionValue`，代表计及决策相关不确定性与工期差的柔性期权评估 |
+| PDF 获取来源与版本 | 帝国理工学院开放机构库或 IEEE Xplore |
+| 原文下载地址 | https://doi.org/10.1109/TPWRS.2018.2817454 |
+| 原文获取日期与状态 | 2026-11-30 已核查书目信息，PDF 待获取 |
+| 研究问题与适用条件 | 传统电网增容存在建设工期滞后时快速部署柔性方案的等待与过渡期权评估 |
+| 主要成果与现有不足 | 验证传统工程施工滞后期是柔性技术产生期权价值的独立来源；未对比短时退化锂电与长时储能异构组合 |
+| 本文用途 | 明确界定建设工期滞后产生期权属于本文沿用的公认基础，区分本文的异构时长与退化耦合新贡献 |
+| 对应正文位置 | `01_IDEA/derivation.md` 第 3.6 节 |
+| 相关术语 | 期权价值、多阶段随机规划 |
+
+### R012 Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids
+
+| 字段 | 内容 |
+| --- | --- |
+| 文献编号 | R012 |
+| 引用键 | `hunter2021techno` |
+| 题名 | Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids |
+| 全部作者 | Chad A. Hunter, Michael M. Penev, Evan P. Reznicek, Joshua Eichman, Neha Rustagi, Samuel F. Baldwin |
+| 语言 | English |
+| 期刊或出版来源 | Joule |
+| 年份 | 2021 |
+| 卷号 | 5 |
+| 期号 | 8 |
+| 页码或文章编号 | 2077-2101 |
+| DOI | https://doi.org/10.1016/j.joule.2021.06.018 |
+| 出版状态 | 正式出版 |
+| 书目信息核查来源 | Cell Press / Joule 与 OSTI 元数据，核查日期 2026-11-30 |
+| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
+| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
+| 对标用途 | 锂离子电池与多种长时储能全寿命周期造价与持续放电时长比较依据 |
+| 方法对比来源核查 | 能源系统权威期刊论文，对比锂离子电池、液流电池、压缩空气与抽水蓄能在不同放电时长及寿命周期下的平准化度电成本 |
+| 项目内对标论文 PDF | 普通引用对照，按需获取 `03_REFERENCE/papers/2021-Hunter-LDESTechnoEconomic.pdf` |
+| 文件名中的方法简称 | `LDESTechnoEconomic`，代表长时储能全寿命周期技术经济对比 |
+| PDF 获取来源与版本 | Cell Press / NREL 公开资料库 |
+| 原文下载地址 | https://doi.org/10.1016/j.joule.2021.06.018 |
+| 原文获取日期与状态 | 2026-11-30 已核查全部作者与卷期页码，PDF 待获取 |
+| 研究问题与适用条件 | 12 h 至 120 h 不同持续放电时长下锂电池、液流电池、压缩空气及抽水蓄能的资本造价、更换寿命与平准化成本对比 |
+| 主要成果与现有不足 | 定量给出电芯更换成本随放电时长拉长削弱锂电池经济性的静态曲线；属于无电网拓扑约束的单点技术经济核算，未纳入输电多阶段随机扩建期权 |
+| 本文用途 | 支撑锂电池寿命更换成本与长时储能零容量衰减的工程造价参数取值，对照静态成本交叉与动态电网延缓期权交叉的区别 |
+| 对应正文位置 | `01_IDEA/derivation.md` 第 3.6 节 |
+| 相关术语 | 长时储能、持续放电时长 |
+
+### R013 Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems?
+
+| 字段 | 内容 |
+| --- | --- |
+| 文献编号 | R013 |
+| 引用键 | `eicke2020locational` |
+| 题名 | Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems? |
+| 全部作者 | Anselm Eicke, Tarun Khanna, Lion Hirth |
+| 语言 | English |
+| 期刊或出版来源 | The Energy Journal |
+| 年份 | 2020 |
+| 卷号 | 41 |
+| 期号 | 6 |
+| 页码或文章编号 | 281-304 |
+| DOI | https://doi.org/10.5547/01956574.41.6.aeic |
+| 出版状态 | 正式出版 |
+| 书目信息核查来源 | IAEE / The Energy Journal 与公开机构库记录，核查日期 2026-11-30 |
+| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
+| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
+| 对标用途 | 电力市场空间价格信号缺失引发资产选址偏离电网最优位置的制度理论依据 |
+| 方法对比来源核查 | 电力经济代表性期刊论文，对比节点电价、分区电价、过网费与容量政策对电源及灵活性资产选址的引导能力 |
+| 项目内对标论文 PDF | 普通理论引用，按需获取 `03_REFERENCE/papers/2020-Eicke-LocationalSignals.pdf` |
+| 文件名中的方法简称 | `LocationalSignals`，代表电力系统区位投资信号分类评估 |
+| PDF 获取来源与版本 | 柏林赫尔梯学院 / EconStor 开放获取稿或出版商页面 |
+| 原文下载地址 | https://doi.org/10.5547/01956574.41.6.aeic |
+| 原文获取日期与状态 | 2026-11-30 已核查全部作者与卷期页码，PDF 待获取 |
+| 研究问题与适用条件 | 单一批发市场电价电力系统中如何通过网络费率、准入规则或分区信号引导灵活性与发电投资选址 |
+| 主要成果与现有不足 | 系统归纳五类区位引导工具并指出单一电价下重调度市场难以传递稳定长期选址信号；属于定性与制度比较，不含多阶段随机电网扩建期权数值模型 |
+| 本文用途 | 支撑英国全国统一批发市场电价下商业短时电池集中布局南部母线的现实设定及 `01_IDEA/derivation.md` 第 3.7 节期权流失率指标 |
+| 对应正文位置 | `01_IDEA/derivation.md` 第 3.7 节；`EssOptionValue_note.md` 第 1.2 节 |
+| 相关术语 | 输电扩建规划、期权价值 |
 
 ---
 
