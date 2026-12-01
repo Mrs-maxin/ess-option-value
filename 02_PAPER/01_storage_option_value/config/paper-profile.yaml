@@ -1,5 +1,5 @@
 contractVersion: "2026.07.12"
-profileVersion: "1.1"
+profileVersion: "1.2"
 lastConfirmedAt: "2026-12-01"
 
 targetVenue: "IEEE Transactions on Sustainable Energy / Applied Energy / Energy"
@@ -27,7 +27,7 @@ requiredEvidenceRoles:
   - sota-comparison
   - sensitivity-ablation
 
-evidenceBoundary: "当前已完成节点式多阶段随机直流潮流建模、造价交叉临界时长解析判据与两节点两阶段算术校核；多节点环网算例、电池容量衰减线性约束实现及英国南北输电参数标定待数值实验完成。"
+evidenceBoundary: "已建立节点式多阶段规划方程、投资造价交叉关系与零工期两节点算术校核。连续时序下的多节点投资、容量衰减和英国选址费用差待实现和计算。"
 canonicalTerms:
   projectSpecific:
     option_value: "期权价值"
@@ -51,7 +51,7 @@ venuePolicy:
 
 lastConfirmedBrief:
   engineeringPainPoint: "英国跨区受限输电断面面临连续强风弃风与远期源荷增速不确定性，新建线路工期长且不可逆，市场上大量涌入的短时锂电池难以化解跨多小时阻塞。"
-  mainInnovation: "在节点式多阶段随机输储扩建模型中联合刻画连续阻塞能量积分、短长时储能造价交叉、循环容量退化、输电工期滞后与源荷双侧不确定性比重，揭示时空选址迁移规律与统一电价选址期权损失。"
+  mainInnovation: "在节点式多阶段随机输储扩建模型中联合刻画连续阻塞能量积分、短长时储能造价交叉、循环容量退化、输电工期滞后与源荷双侧不确定性比重，计算各阶段母线配置和线路投资时点，并在同一投运规模下比较商业选址与集中配置。"
   theoreticalValue: "建立阻塞持续时间、异构储能双单价结构、容量衰减与多阶段系统期权价值之间的解析与优化耦合关系。"
   engineeringValue: "指导英国 NESO 在不同未来能源情景置信度下核定南北送受端不同持续放电时长的储能并网配额及长时储能保底规模。"
   framingsToDrop:

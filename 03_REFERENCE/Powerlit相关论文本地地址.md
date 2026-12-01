@@ -1,463 +1,104 @@
 # EssOptionValue 相关文献与 PowerLit 本地地址
 
-## 一、检索概况
+## 一、检索范围与核查方法
 
-| 项目 | 当前内容 |
-| --- | --- |
-| 研究对象 | 高比例可再生能源接入下的输电网多阶段随机输储协同扩建规划与异构储能期权价值评估 |
-| 当前工程缺口 | 既有输储多阶段随机规划未联合刻画连续阻塞持续时间积分、短时锂电与长时储能造价交叉、电化学循环容量退化、送受端选址非对称性及英国统一电价下的空间选址期权损失 |
-| 检索日期 | 2026-11-28 |
-| 检索来源与关键词 | IEEE Xplore、Nature Portfolio、IET Digital Library、SciOpen 与 DOI 登记元数据；英文检索词包括 option value、energy storage、long-duration energy storage、transmission expansion planning、multistage stochastic programming、battery degradation、Great Britain transmission network；本机未挂载独立 PowerLit 全文 JSON/PDF 库 |
-| 已核查的高水平非中文文献数量 | 13 篇核心对标文献已完成逐字段核实；立项阶段继续扩充至 40 篇以上独立文献 |
-| 具体项目最低要求 | 40 篇独立高水平非中文文献 |
+2026-12-01 核查 52 篇独立的英文期刊论文。检索主题包括多阶段随机输电与储能扩建、储能延缓输电投资、长时储能与电池全寿期费用、容量衰减、大不列颠输电阻塞及全国统一批发电价。优先检索 IEEE Transactions on Sustainable Energy、Applied Energy 和 Energy，并检索 IEEE Transactions on Power Systems、IEEE Transactions on Smart Grid、Renewable Energy 及相关期刊。
 
----
+每篇均按 DOI 登记核对题名、作者顺序和卷期页码或文章编号。卷内未分期的期刊以卷号和页码或文章号著录。出版商、机构库或原文更正了 R003 和 R009 的早期出版记录。R005 与 R011 的 DOI 已更正。本文相关性按已注明的全文位置或作者摘要判断。
 
-## 二、已核查文献汇总速览表
+PowerLit SQLite 索引检索了 IEEE TPWRS、IEEE TSG、Applied Energy 和 Energy，IEEE TSTE 未获本题检索结果。本机检查的全文 JSON 根目录为 `/Users/maxin/Library/Caches/PowerLit/share/literature/json`，同时检查了同级 PDF 路径 `/Users/maxin/Library/Caches/PowerLit/share/literature/pdf`，两处目录均不存在。以下各篇均无已核实的 PowerLit JSON 或 PDF 文件地址。题录以 Crossref 为主，并结合出版商、作者及机构库，开放版本按实际读取和下载结果登记。文献编号沿用原有记录，新增编号与检索条目对应。
 
-| 文献编号 | 年份与作者 | 英文题名与期刊卷期 | 已核实完整 DOI | 本项目核心对标用途 |
-| --- | --- | --- | --- | --- |
-| R001 | 2015, Ioannis Konstantelos, Goran Strbac | *Valuation of Flexible Transmission Investment Options Under Uncertainty*, IEEE TPWRS, vol. 30, no. 2, pp. 1047-1055 | https://doi.org/10.1109/TPWRS.2014.2363364 | 建立节点式多阶段场景树建模与系统级期权价值定义基准，提供英国南北输电扩建背景 |
-| R002 | 2017, Ting Qiu, Bolun Xu, Yishen Wang, Yury Dvorkin, Daniel S. Kirschen | *Stochastic Multistage Co-Planning of Transmission Expansion and Energy Storage*, IEEE TPWRS, vol. 32, no. 1, pp. 643-651 | https://doi.org/10.1109/TPWRS.2016.2553678 | 对照输电建设工期滞后与锂电池退化建模，指出其单一锂电与独立典型日未涉及长短时异构替代 |
-| R003 | 2017, Ioannis Konstantelos, Spyros Giannelos, Goran Strbac | *Strategic Valuation of Smart Grid Technology Options in Distribution Networks*, IEEE TPWRS, vol. 32, no. 2, pp. 1293-1303 | https://doi.org/10.1109/TPWRS.2016.2587999 | 核实柔性技术期权价值等于禁止配置与允许配置该技术时系统期望总成本之差的定义 |
-| R004 | 2018, Paola Falugi, Ioannis Konstantelos, Goran Strbac | *Planning With Multiple Transmission and Storage Investment Options Under Uncertainty: A Nested Decomposition Approach*, IEEE TPWRS, vol. 33, no. 4, pp. 3559-3572 | https://doi.org/10.1109/TPWRS.2017.2774367 | 对照多母线输储投资组合与直流潮流大 $M$ 方程，指出其固定放电时长且忽略容量退化 |
-| R005 | 2018, Xuan Zhang, Antonio J. Conejo | *Coordinated Investment in Transmission and Storage Systems Representing Long- and Short-Term Uncertainty*, IEEE TPWRS, vol. 33, no. 6, pp. 7143-7151 | https://doi.org/10.1109/TPWRS.2018.2855841 | 支撑多年期源荷增长长期不确定性与日内风光负荷短期波动双时间尺度建模 |
-| R006 | 2021, Nestor A. Sepulveda, Jesse D. Jenkins, Aurora Edington, Dharik S. Mallapragada, Richard K. Lester | *The design space for long-duration energy storage in decarbonized power systems*, Nature Energy, vol. 6, no. 5, pp. 506-516 | https://doi.org/10.1038/s41560-021-00796-8 | 支撑长时储能功率单价与能量单价分离建模及造价交叉推导，指出其未计入输电延缓期权 |
-| R007 | 2021, Giorgia Pulazza, Ning Zhang, Chongqing Kang, Carlo Alberto Nucci | *Transmission Planning With Battery-Based Energy Storage Transportation for Power Systems With High Penetration of Renewable Energy*, IEEE TPWRS, vol. 36, no. 6, pp. 4928-4940 | https://doi.org/10.1109/TPWRS.2021.3069649 | 对照空间灵活性缓解动态阻塞与推迟建线的作用，区分移动转运与固定式送受端异构选址 |
-| R008 | 2022, Danny Pudjianto, Goran Strbac | *Whole system value of long-duration electricity storage in systems with high penetration of renewables*, iEnergy, vol. 1, no. 1, pp. 114-123 | https://doi.org/10.23919/IEN.2022.0004 | 支撑英国电网长时储能在低风电高负荷寒潮保供与消纳中的全系统价值背景，指出其采用确定性评估 |
-| R009 | 2022, Shuang Cheng, Chenghong Gu, Ignacio Hernando-Gil, Shuangqi Li, Furong Li | *Real option-based network investment assessment considering energy storage systems under long-term demand uncertainties*, IET RPG, vol. 16, no. 13, pp. 2778-2792 | https://doi.org/10.1049/rpg2.12532 | 对照英国巴斯大学团队最小二乘蒙特卡洛实物期权评估方法与多阶段场景树 MILP 的建模差异 |
-| R010 | 2018, Bolun Xu, Alexandre Oudalov, Andreas Ulbig, Göran Andersson, Daniel S. Kirschen | *Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment*, IEEE TSG, vol. 9, no. 2, pp. 1131-1140 | https://doi.org/10.1109/TSG.2016.2578950 | 支撑锂离子电池日历老化与循环充放电寿命损耗物理机理及其线性化退化建模依据 |
-| R011 | 2018, Spyros Giannelos, Ioannis Konstantelos, Goran Strbac | *Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty*, IEEE TPWRS, vol. 33, no. 5, pp. 5103-5113 | https://doi.org/10.1109/TPWRS.2018.2817454 | 对照传统网络扩容建设工期滞后与快速部署柔性资源在多阶段不确定性下的期权价值来源 |
-| R012 | 2021, Chad A. Hunter, Michael M. Penev, Evan P. Reznicek, Joshua Eichman, Neha Rustagi, Samuel F. Baldwin | *Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids*, Joule, vol. 5, no. 8, pp. 2077-2101 | https://doi.org/10.1016/j.joule.2021.06.018 | 对照静态全寿命周期度电成本下不同时长储能的造价交叉分析，说明其未计入输电延缓期权 |
-| R013 | 2020, Anselm Eicke, Tarun Khanna, Lion Hirth | *Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems?*, The Energy Journal, vol. 41, no. 6, pp. 281-304 | https://doi.org/10.5547/01956574.41.6.aeic | 支撑全国单一电价缺乏区位投资引导信号及输电过网费、分区配额影响资产选址的制度理论依据 |
+## 二、英文期刊论文
 
----
 
-## 三、逐篇详细核查记录
+### 多阶段扩建、输储联合规划与运行时序
 
-### R001 Valuation of Flexible Transmission Investment Options Under Uncertainty
+| 编号与引用键 | 题名、作者及出版信息 | DOI 登记 | 研究问题、条件与结果 | 本文用途、对应位置及阅读依据 | 全文下载与归档 |
+| --- | --- | --- | --- | --- | --- |
+| R001 `konstantelos2015valuation` | *Valuation of Flexible Transmission Investment Options Under Uncertainty*. Ioannis Konstantelos, Goran Strbac. IEEE Transactions on Power Systems, 2015, vol. 30, no. 2, pp. 1047-1055. | [10.1109/tpwrs.2014.2363364](https://api.crossref.org/works/10.1109/tpwrs.2014.2363364) | 在 IEEE 24 母线可靠性测试系统中比较不确定风电投产下常规建线、移相变压器和储能投资；储能运行包含时段递推且采用给定功率和能量容量。 | 第 III 节和第 IV 节；对照规划适应性和延建，英国算例依据另见 R008、R014 和 R019。 对应方法，场景树、投资状态或运行约束。 | `03_REFERENCE/papers/2015-Konstantelos-FlexibleTEP.pdf`，[下载](https://spiral.imperial.ac.uk/server/api/core/bitstreams/3eb0555e-7599-40da-b982-12ff9dbf3d1b/content)。帝国理工学院录用稿，个人使用，Git 本地排除。2026-12-01 核对。 |
+| R002 `qiu2017stochastic` | *Stochastic Multistage Coplanning of Transmission Expansion and Energy Storage*. Ting Qiu, Bolun Xu, Yishen Wang, Yury Dvorkin, Daniel S. Kirschen. IEEE Transactions on Power Systems, 2017, vol. 32, no. 1, pp. 643-651. | [10.1109/tpwrs.2016.2553678](https://api.crossref.org/works/10.1109/tpwrs.2016.2553678) | 在风电和负荷增长场景下联合确定建线和电池建设，计及线路建设周期与电池容量衰减；算例采用相关风荷代表日。 | 第 II–IV 节；对照工期、投资造价和电池衰减，本文保留连续时序并比较多种储能技术。 对应方法，场景树、投资状态或运行约束。 | [原文或全文页](https://www.researchgate.net/publication/301571943_Stochastic_Multistage_Coplanning_of_Transmission_Expansion_and_Energy_Storage)。作者上传的出版全文可在线查阅，PDF 下载返回 403。 |
+| R003 `konstantelos2017strategic` | *Strategic Valuation of Smart Grid Technology Options in Distribution Networks*. Ioannis Konstantelos, Spyros Giannelos, Goran Strbac. IEEE Transactions on Power Systems, 2017, vol. 32, no. 2, pp. 1293-1303. | [10.1109/tpwrs.2016.2587999](https://api.crossref.org/works/10.1109/tpwrs.2016.2587999) / [出版或正式题录](https://www.imperial.ac.uk/electrical-engineering/research/control-and-power/publications/?id=788774&noscript=noscript&respub-t4-action=citation.html) | 在配电网不确定性下，通过多阶段决策测算智能电网技术的预期系统价值。 | 第 II–IV 节；支撑技术可选价值与等待价值的区分，输电潮流和长时储能由本文另行建模。 对应方法，场景树、投资状态或运行约束。 | `03_REFERENCE/papers/2017-Konstantelos-StrategicValuation.pdf`，[下载](https://spiral.imperial.ac.uk/server/api/core/bitstreams/96f85282-5c5d-44db-b7c6-0d3e2375c7c1/content)。帝国理工学院录用稿，个人使用，Git 本地排除。2026-12-01 核对。 |
+| R004 `falugi2018planning` | *Planning With Multiple Transmission and Storage Investment Options Under Uncertainty: A Nested Decomposition Approach*. Paola Falugi, Ioannis Konstantelos, Goran Strbac. IEEE Transactions on Power Systems, 2018, vol. 33, no. 4, pp. 3559-3572. | [10.1109/tpwrs.2017.2774367](https://api.crossref.org/works/10.1109/tpwrs.2017.2774367) | 以嵌套分解求解含输电和多个储能方案的多阶段扩建模型，并在 IEEE 118 母线系统比较求解过程。 | 第 III–V 节；对照阶段折现、建设周期和设备级功率与能量参数。 对应方法，场景树、投资状态或运行约束。 | `03_REFERENCE/papers/2018-Falugi-NestedTEP.pdf`，[下载](https://spiral.imperial.ac.uk/server/api/core/bitstreams/6582d1c8-4bee-4af2-887e-957bd46db4a3/content)。帝国理工学院录用稿，个人使用，Git 本地排除。2026-12-01 核对。 |
+| R005 `zhang2018coordinated` | *Coordinated Investment in Transmission and Storage Systems Representing Long- and Short-Term Uncertainty*. Xuan Zhang, Antonio J. Conejo. IEEE Transactions on Power Systems, 2018, vol. 33, no. 6, pp. 7143-7151. | [10.1109/tpwrs.2018.2842045](https://api.crossref.org/works/10.1109/tpwrs.2018.2842045) | 集中规划者联合协调输电和储能投资，分别考虑长期和短期不确定性。 | 摘要；支撑两类时间尺度的建模选择，英国区位政策和储能寿命采用本文的算例参数。 对应方法，场景树、投资状态或运行约束。 | [原文或全文页](https://doi.org/10.1109/TPWRS.2018.2842045)。已核对题录和摘要。 |
+| R020 `dvorkin2018planning` | *Co-Planning of Investments in Transmission and Merchant Energy Storage*. Yury Dvorkin, Ricardo Fernández-Blanco, Yishen Wang, Bolun Xu, Daniel S. Kirschen, Hrvoje Pandžić, Jean-Paul Watson, Cesar A. Silva-Monroy. IEEE Transactions on Power Systems, 2018, vol. 33, no. 1, pp. 245-256. | [10.1109/tpwrs.2017.2705187](https://api.crossref.org/works/10.1109/tpwrs.2017.2705187) | 在拥塞输电网上联合分析商业储能套利与集中输电扩建；三层模型反映扩建对价差的反馈。 | 摘要；用于界定本文统一电价选址方案与含节点价格反馈的均衡模型各能回答的问题。 对应方法，场景树、投资状态或运行约束。 | [原文入口](https://doi.org/10.1109/tpwrs.2017.2705187)。项目当前登记书目与摘要。 |
+| R021 `pandzic2015near` | *Near-Optimal Method for Siting and Sizing of Distributed Storage in a Transmission Network*. Hrvoje Pandžić, Yishen Wang, Ting Qiu, Yury Dvorkin, Daniel S. Kirschen. IEEE Transactions on Power Systems, 2015, vol. 30, no. 5, pp. 2288-2300. | [10.1109/tpwrs.2014.2364257](https://api.crossref.org/works/10.1109/tpwrs.2014.2364257) | 按储能对输电网络运行的作用确定分布式储能位置和规模，并以近似方法处理规划求解。 | 摘要；用作储能选址方法的参照，投资等待由多阶段模型计算。 对应方法，场景树、投资状态或运行约束。 | [原文入口](https://doi.org/10.1109/tpwrs.2014.2364257)。项目当前登记书目与摘要。 |
+| R022 `bagheri2017data` | *Data-Driven Stochastic Transmission Expansion Planning*. Ali Bagheri, Jianhui Wang, Chaoyue Zhao. IEEE Transactions on Power Systems, 2017, vol. 32, no. 5, pp. 3461-3470. | [10.1109/tpwrs.2016.2635098](https://api.crossref.org/works/10.1109/tpwrs.2016.2635098) | 由给定数据建立随机输电扩建模型，处理规划条件不确定性。 | 摘要；用于交代源荷场景的生成依据，储能技术选择由本文扩展。 对应方法，场景树、投资状态或运行约束。 | [原文入口](https://www.osti.gov/servlets/purl/1870057)。项目当前登记书目与摘要。 |
+| R054 `dehghan2016robust` | *Robust Transmission and Energy Storage Expansion Planning in Wind Farm-Integrated Power Systems Considering Transmission Switching*. Shahab Dehghan, Nima Amjady. IEEE Transactions on Sustainable Energy, 2016, vol. 7, no. 2, pp. 765-774. | [10.1109/tste.2015.2497336](https://api.crossref.org/works/10.1109/tste.2015.2497336) | 在风电接入条件下联合规划输电和储能，并允许运行中切换线路。 | 摘要；对照 IEEE TSTE 的鲁棒规划研究，本文按场景概率计算期望成本。 对应方法，场景树、投资状态或运行约束。 | [原文入口](https://doi.org/10.1109/tste.2015.2497336)。项目当前登记书目与摘要。 |
+| R061 `zhang2025average` | *An Average Power-Based Planning Framework of Transmission Expansion: A New Role for Energy Storage*. Qian Zhang, P. R. Kumar, Le Xie. IEEE Open Access Journal of Power and Energy, 2025, vol. 12, pp. 122-134. | [10.1109/oajpe.2025.3548911](https://api.crossref.org/works/10.1109/oajpe.2025.3548911) | 按连续功率序列调度受限线路两侧的储能，计算配对储能在给定时间内增加线路输电电量的条件。 | 第 II 节式 (1) 和算例；检查首末荷电平衡与两端储能作用。 对应方法，场景树、投资状态或运行约束。 | [项目 PDF](papers/2025-Zhang-AveragePowerPlanning.pdf)，[下载](https://artefacts-discovery.researcher.life/full_text/DA-2/e6/e607079c8e7730928563a86979c5c849/full_text/a25e2186c91bdee6c02cfa07af85559f.pdf)。IEEE 正式出版版公开副本，CC BY 4.0。2026-12-01 核对。 |
+| R062 `borozan2024machine` | *Machine Learning-Enhanced Benders Decomposition Approach for the Multi-Stage Stochastic Transmission Expansion Planning Problem*. Stefan Borozan, Spyros Giannelos, Paola Falugi, Alexandre Moreira, Goran Strbac. Electric Power Systems Research, 2024, vol. 237, 文章号 110985. | [10.1016/j.epsr.2024.110985](https://api.crossref.org/works/10.1016/j.epsr.2024.110985) | 在 IEEE 24 与 118 母线测试系统中研究包含储能选项的多阶段输电规划，并用学习辅助分解求解。 | 第 2、4 节；对照场景树计算规模和运行模型，本文算例按储能技术和阻塞时长设置。 对应方法，场景树、投资状态或运行约束。 | [项目 PDF](papers/2024-Borozan-NestedBenders.pdf)，[下载](https://spiral.imperial.ac.uk/server/api/core/bitstreams/36877c7f-3dde-4076-af31-cdd8685a3140/content)。帝国理工学院机构库出版版，CC BY 4.0。2026-12-01 核对。 |
+| R073 `peker2018benefits` | *Benefits of transmission switching and energy storage in power systems with high renewable energy penetration*. Meltem Peker, Ayse Selin Kocaman, Bahar Y. Kara. Applied Energy, 2018, vol. 228, pp. 1182-1197. | [10.1016/j.apenergy.2018.07.008](https://api.crossref.org/works/10.1016/j.apenergy.2018.07.008) | 联合比较输电线路切换与储能在高比例可再生能源系统中的运行和扩建作用。 | 期刊正文式 (8)–(19)；用于比较典型日循环约束和网络开断约束。 对应方法，场景树、投资状态或运行约束。 | [原文或全文页](https://repository.bilkent.edu.tr/bitstreams/727130f6-2ed6-45d8-98be-6f3e7af9de15/download)。已查阅期刊正文。 |
+| R082 `macrae2016benders` | *A Benders decomposition approach to transmission expansion planning considering energy storage*. C.A.G. MacRae, A.T. Ernst, M. Ozlen. Energy, 2016, vol. 112, pp. 795-803. | [10.1016/j.energy.2016.06.080](https://api.crossref.org/works/10.1016/j.energy.2016.06.080) | 在含多运行时段的规划中选择储能位置与容量，采用 Benders 分解评估负荷转移与输电升级延期。 | 摘要；用于对照高储能造价下延建费用的算例设计。 对应方法，场景树、投资状态或运行约束。 | [原文入口](https://doi.org/10.1016/j.energy.2016.06.080)。项目当前登记书目与摘要。 |
+| R083 `moradisepahvand2023secure` | *Secure expansion of energy storage and transmission lines considering bundling option under renewable penetration*. Mojtaba Moradi-Sepahvand, Turaj Amraee. Applied Energy, 2023, vol. 347, 文章号 121414. | [10.1016/j.apenergy.2023.121414](https://api.crossref.org/works/10.1016/j.apenergy.2023.121414) | 多阶段联合评估线路建设、现有线路分裂导线改造、储能和风电投资。 | 摘要；用于列举改变线路电抗和容量的规划选项，本文候选线路采用给定配置。 对应方法，场景树、投资状态或运行约束。 | [原文入口](https://doi.org/10.1016/j.apenergy.2023.121414)。项目当前登记书目与摘要。 |
 
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R001 |
-| 引用键 | `konstantelos2015valuation` |
-| 题名 | Valuation of Flexible Transmission Investment Options Under Uncertainty |
-| 全部作者 | Ioannis Konstantelos, Goran Strbac |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2015 |
-| 卷号 | 30 |
-| 期号 | 2 |
-| 页码或文章编号 | 1047-1055 |
-| DOI | https://doi.org/10.1109/TPWRS.2014.2363364 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 基准模型与系统级期权价值定义对照 |
-| 方法对比来源核查 | IEEE TPWRS 电力系统规划代表作，研究对象为含风电不确定性的输电扩建与储能、移相器柔性投资评估，与本文高度一致 |
-| 项目内对标论文 PDF | 待放入 `03_REFERENCE/papers/2015-Konstantelos-FlexibleTEP.pdf` |
-| 文件名中的方法简称 | `FlexibleTEP`，代表柔性输电投资期权评估方法 |
-| PDF 获取来源与版本 | 用户已线下精读原文，待归档正式出版版 PDF 至 `03_REFERENCE/papers/` |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2014.2363364 |
-| 原文获取日期与状态 | 2026-11-28 用户已阅读核实，项目内副本待归入 `papers/` |
-| 研究问题与适用条件 | 多年期风电增长不确定性下模块化储能与移相变压器推迟不可逆主干输电新建工程的期权价值评估，适用于高压输电网络 |
-| 主要成果与现有不足 | 建立基于祖先节点集合的场景树紧凑 MILP 模型，在三节点算例与英国南北输电断面验证确定性模型低估柔性资产价值；采用离散运行点且忽略阻塞持续时长积分、异构储能成本交叉与电池容量衰减 |
-| 本文用途 | 提供节点式场景树方程、无储能随机规划对比基准及英国跨区输电断面期权评估叙事起点 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1、2、5 节；`01_IDEA/derivation.md` 第 3.1 至 3.3 节 |
-| 相关术语 | 期权价值、输电扩建规划、多阶段随机规划、非预期性 |
+### 延缓输电投资及替代资源的期权价值
 
-### R002 Stochastic Multistage Co-Planning of Transmission Expansion and Energy Storage
+| 编号与引用键 | 题名、作者及出版信息 | DOI 登记 | 研究问题、条件与结果 | 本文用途、对应位置及阅读依据 | 全文下载与归档 |
+| --- | --- | --- | --- | --- | --- |
+| R007 `pulazza2021transmission` | *Transmission Planning With Battery-Based Energy Storage Transportation For Power Systems With High Penetration of Renewable Energy*. Giorgia Pulazza, Ning Zhang, Chongqing Kang, Carlo Alberto Nucci. IEEE Transactions on Power Systems, 2021, vol. 36, no. 6, pp. 4928-4940. | [10.1109/tpwrs.2021.3069649](https://api.crossref.org/works/10.1109/tpwrs.2021.3069649) | 用可转运的电池储能处理高比例可再生能源系统的输电规划与受阻弃电。 | 摘要；对照可迁移储能与本文在固定母线安装的储能。 对应引言和方法，规划选项与比较方案。 | [原文或全文页](https://cris.unibo.it/bitstream/11585/871080/4/2021_Pulazza_IEEE%20TPWRS_Transmission%20Planning%20with%20Battery-based%20Energy%20Storage%20Transportation%20%28002%29.pdf)。博洛尼亚大学录用稿可在线查阅，本机下载返回 403。 |
+| R009 `cheng2022real` | *Real option‐based network investment assessment considering energy storage systems under long‐term demand uncertainties*. Shuang Cheng, Chenghong Gu, Ignacio Hernando‐Gil, Shuangqi Li, Furong Li. IET Renewable Power Generation, 2022, vol. 16, no. 13, pp. 2778-2792. | [10.1049/rpg2.12532](https://api.crossref.org/works/10.1049/rpg2.12532) / [出版或正式题录](https://ietresearch.onlinelibrary.wiley.com/doi/abs/10.1049/rpg2.12532) | 用几何布朗运动和实物期权方法评估负荷增长不确定性下配置储能对配网投资的灵活性价值。 | 第 1.2、3、4 节；用作配网延期的对比背景，本文保留多母线输电潮流。 对应引言和方法，规划选项与比较方案。 | [项目 PDF](papers/2022-Cheng-RealOptions.pdf)，[下载](https://oskar-bordeaux.fr/bitstream/handle/20.500.12278/172690/ESTIA_IETRPG_2022_Cheng.pdf?sequence=1)。项目已有出版版，沿用已归档副本。2026-12-01 核对。 |
+| R011 `giannelos2018option` | *Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty*. Spyros Giannelos, Ioannis Konstantelos, Goran Strbac. IEEE Transactions on Power Systems, 2018, vol. 33, no. 5, pp. 5103-5113. | [10.1109/tpwrs.2018.2796076](https://api.crossref.org/works/10.1109/tpwrs.2018.2796076) | 需求响应对规划决策和不确定性的影响由多阶段方法表征，并计算其投资选择价值。 | 摘要；用于说明可推迟常规扩建的柔性资源还包括需求响应。 对应引言和方法，规划选项与比较方案。 | [原文入口](https://doi.org/10.1109/tpwrs.2018.2796076)。项目当前登记书目与摘要。 |
+| R040 `desisternes2016value` | *The value of energy storage in decarbonizing the electricity sector*. Fernando J. de Sisternes, Jesse D. Jenkins, Audun Botterud. Applied Energy, 2016, vol. 175, pp. 368-379. | [10.1016/j.apenergy.2016.05.014](https://api.crossref.org/works/10.1016/j.apenergy.2016.05.014) | 在低碳电力系统发储扩建中评估储能的系统经济价值，涉及发电组合与运行约束。 | 摘要；用于解释储能系统成本节省的来源及其与单项输电延期收益的区别。 对应引言和方法，规划选项与比较方案。 | [原文入口](https://www.sciencedirect.com/science/article/am/pii/S0306261916305967)。项目当前登记书目与摘要。 |
+| R053 `borozan2022strategic` | *Strategic network expansion planning with electric vehicle smart charging concepts as investment options*. Stefan Borozan, Spyros Giannelos, Goran Strbac. Advances in Applied Energy, 2022, vol. 5, 文章号 100077. | [10.1016/j.adapen.2021.100077](https://api.crossref.org/works/10.1016/j.adapen.2021.100077) | 把电动汽车智能充电的不同运行方式作为网络扩建投资选项并评估其价值。 | 结论；对照灵活需求和固定式储能在网络规划中的适用对象。 对应引言和方法，规划选项与比较方案。 | [原文入口](https://www.sciencedirect.com/science/article/pii/S266679242100069X/pdf)。项目当前登记书目与摘要。 |
+| R084 `larsen2021economic` | *Economic and emission impacts of energy storage systems on power-system long-term expansion planning when considering multi-stage decision processes*. Martín Larsen, Enzo Sauma. Journal of Energy Storage, 2021, vol. 33, 文章号 101883. | [10.1016/j.est.2020.101883](https://api.crossref.org/works/10.1016/j.est.2020.101883) | 在电力系统多阶段扩建中研究加入储能对系统支出和排放的影响。 | 摘要；用于对照规划期系统成本和指标范围。 对应引言和方法，规划选项与比较方案。 | [原文入口](https://doi.org/10.1016/j.est.2020.101883)。项目当前登记书目与摘要。 |
 
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R002 |
-| 引用键 | `qiu2017stochastic` |
-| 题名 | Stochastic Multistage Co-Planning of Transmission Expansion and Energy Storage |
-| 全部作者 | Ting Qiu, Bolun Xu, Yishen Wang, Yury Dvorkin, Daniel S. Kirschen |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2017 |
-| 卷号 | 32 |
-| 期号 | 1 |
-| 页码或文章编号 | 643-651 |
-| DOI | https://doi.org/10.1109/TPWRS.2016.2553678 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore、arXiv 作者稿记录与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 含建设工期滞后与单一锂电池退化的输储多阶段协同规划基线对比 |
-| 方法对比来源核查 | IEEE TPWRS 输电与储能联合扩展规划核心文献，直接建模支路建设滞后、各母线储能功率能量选址定容与电池寿命损耗 |
-| 项目内对标论文 PDF | 待放入 `03_REFERENCE/papers/2017-Qiu-MultistageCoPlanning.pdf` |
-| 文件名中的方法简称 | `MultistageCoPlanning`，代表多阶段随机输储协同规划模型 |
-| PDF 获取来源与版本 | 待从 IEEE Xplore 或华盛顿大学公开库获取归档 |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2016.2553678 |
-| 原文获取日期与状态 | 书目与模型结构已于 2026-11-28 核查，PDF 待获取 |
-| 研究问题与适用条件 | 风电增长不确定性下计及输电建设周期滞后与锂电池循环老化的多阶段输储联合规划 |
-| 主要成果与现有不足 | 证明电池快速投建可在输电施工滞后期内缓解阻塞并避免盲目建线；仅考虑单一锂离子电池且采用独立典型日运行层，未纳入长时储能与跨多小时连续强风阻塞下的成本交叉 |
-| 本文用途 | 对照建设工期滞后方程与电池退化建模，支撑本文引入短长时异构储能组合的增量贡献 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2、3.1 节；`01_IDEA/derivation.md` 第 3.2、3.6 节 |
-| 相关术语 | 输电扩建规划、电池储能系统、多阶段随机规划 |
+### 储能持续时长、全寿期成本和容量衰减
 
-### R003 Strategic Valuation of Smart Grid Technology Options in Distribution Networks
+| 编号与引用键 | 题名、作者及出版信息 | DOI 登记 | 研究问题、条件与结果 | 本文用途、对应位置及阅读依据 | 全文下载与归档 |
+| --- | --- | --- | --- | --- | --- |
+| R006 `sepulveda2021design` | *The design space for long-duration energy storage in decarbonized power systems*. Nestor A. Sepulveda, Jesse D. Jenkins, Aurora Edington, Dharik S. Mallapragada, Richard K. Lester. Nature Energy, 2021, vol. 6, no. 5, pp. 506-516. | [10.1038/s41560-021-00796-8](https://api.crossref.org/works/10.1038/s41560-021-00796-8) | 改变储能单位功率与能量容量成本、效率等参数，计算深度脱碳条件下的长时储能设计范围。 | 出版版图 1 和情景结果；用于解释单位功率与单位能量造价分开建模。 对应方法和算例，储能参数、时序或容量衰减。 | `03_REFERENCE/papers/2021-Sepulveda-LDESDesignSpace.pdf`，[下载](https://dspace.mit.edu/server/api/core/bitstreams/bce7d49e-d63f-4f4c-9360-101cb82251e0/content)。MIT 机构库作者终稿，机构库开放阅读，Git 本地排除。2026-12-01 核对。 |
+| R008 `pudjianto2022whole` | *Whole system value of long-duration electricity storage in systems with high penetration of renewables*. Danny Pudjianto, Goran Strbac. iEnergy, 2022, vol. 1, no. 1, pp. 114-123. | [10.23919/ien.2022.0004](https://api.crossref.org/works/10.23919/ien.2022.0004) | 联合优化电力系统与氢能系统，考察英国长时储能在连续低风等工况下的全系统价值。 | 第 2–3 节；用于对照长时保供、额定能量容量与案例范围。 对应方法和算例，储能参数、时序或容量衰减。 | [项目 PDF](papers/2022-Pudjianto-WholeSystemLDES.pdf)，[下载](https://www.sciopen.com/local/article_pdf/10.23919/IEN.2022.0004.pdf)。SciOpen 出版版，CC BY 4.0。2026-12-01 核对。 |
+| R010 `xu2018modeling` | *Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment*. Bolun Xu, Alexandre Oudalov, Andreas Ulbig, Göran Andersson, Daniel S. Kirschen. IEEE Transactions on Smart Grid, 2018, vol. 9, no. 2, pp. 1131-1140. | [10.1109/tsg.2016.2578950](https://api.crossref.org/works/10.1109/tsg.2016.2578950) | 依据电芯运行历史估算锂离子电池日历与循环老化，考虑温度、荷电状态及循环深度。 | 第 II–III 节；用于解释常系数吞吐电量近似的标定范围。 对应方法和算例，储能参数、时序或容量衰减。 | [原文或全文页](https://www.researchgate.net/publication/303890624_Modeling_of_Lithium-Ion_Battery_Degradation_for_Cell_Life_Assessment)。已查阅作者上传的文章正文。 |
+| R012 `hunter2021techno` | *Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids*. Chad A. Hunter, Michael M. Penev, Evan P. Reznicek, Joshua Eichman, Neha Rustagi, Samuel F. Baldwin. Joule, 2021, vol. 5, no. 8, pp. 2077-2101. | [10.1016/j.joule.2021.06.018](https://api.crossref.org/works/10.1016/j.joule.2021.06.018) | 比较支持高比例可变可再生电力系统的长时储能及灵活发电技术成本，给出随放电持续时间和技术参数变化的结果。 | 图表与方法；用于确定跨技术成本比较需共同列明的运行条件。 对应方法和算例，储能参数、时序或容量衰减。 | [原文或全文页](https://www.osti.gov/servlets/purl/1810728)。美国能源部机构库论文全文已读取，项目目录保存书目信息与来源。 |
+| R015 `ibacache2026bess` | *BESS degradation effects over operational and investment decisions in power system expansion planning*. Erick Ibacache, Enzo Sauma. Applied Energy, 2026, vol. 415, 文章号 127947. | [10.1016/j.apenergy.2026.127947](https://api.crossref.org/works/10.1016/j.apenergy.2026.127947) | 将分段线性衰减与迭代循环计数用于扩建规划，对比不同老化处理对投资和运行的影响。 | 出版商摘要与 Cost analysis 节；用于比较固定吞吐电量系数与循环深度模型。 对应方法和算例，储能参数、时序或容量衰减。 | [原文或全文页](https://www.sciencedirect.com/science/article/pii/S0306261926005994)。已核对出版商可见正文片段、摘要与书目信息。 |
+| R026 `xu2018factoring` | *Factoring the Cycle Aging Cost of Batteries Participating in Electricity Markets*. Bolun Xu, Jinye Zhao, Tongxin Zheng, Eugene Litvinov, Daniel S. Kirschen. IEEE Transactions on Power Systems, 2018, vol. 33, no. 2, pp. 2248-2259. | [10.1109/tpwrs.2017.2733339](https://api.crossref.org/works/10.1109/tpwrs.2017.2733339) | 在市场调度中按循环深度分段表示电池寿命损失的边际成本。 | 摘要；用作线性吞吐电量近似的对照，容量状态按本文跨阶段递推。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1109/tpwrs.2017.2733339)。项目当前登记书目与摘要。 |
+| R028 `schmidt2019projecting` | *Projecting the Future Levelized Cost of Electricity Storage Technologies*. Oliver Schmidt, Sylvain Melchior, Adam Hawkes, Iain Staffell. Joule, 2019, vol. 3, no. 1, pp. 81-100. | [10.1016/j.joule.2018.12.008](https://api.crossref.org/works/10.1016/j.joule.2018.12.008) | 采用平准化度电成本比较储能技术和使用方式，考虑功率、能量、循环等支出条件。 | 方法与表 1；用于界定全寿期成本与单位功率建设造价。 对应方法和算例，储能参数、时序或容量衰减。 | [项目 PDF](papers/2019-Schmidt-LCOS.pdf)，[下载](https://spiral.imperial.ac.uk/server/api/core/bitstreams/2eb0342c-190d-4dd0-b165-c6635293a333/content)。帝国理工学院机构库录用稿，CC BY-NC-ND 4.0，原样存档。2026-12-01 核对。 |
+| R031 `dowling2020role` | *Role of Long-Duration Energy Storage in Variable Renewable Electricity Systems*. Jacqueline A. Dowling, Katherine Z. Rinaldi, Tyler H. Ruggles, Steven J. Davis, Mengyao Yuan, Fan Tong, Nathan S. Lewis, Ken Caldeira. Joule, 2020, vol. 4, no. 9, pp. 1907-1928. | [10.1016/j.joule.2020.07.007](https://api.crossref.org/works/10.1016/j.joule.2020.07.007) | 在可变可再生电力系统中比较长时和短时储能在跨时间尺度供需平衡中的分工。 | 摘要；用于定义长时资源价值所需的天气和时序条件。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://www.cell.com/article/S2542435120303251/pdf)。项目当前登记书目与摘要。 |
+| R033 `kotzur2018impact` | *Impact of different time series aggregation methods on optimal energy system design*. Leander Kotzur, Peter Markewitz, Martin Robinius, Detlef Stolten. Renewable Energy, 2018, vol. 117, pp. 474-487. | [10.1016/j.renene.2017.10.017](https://api.crossref.org/works/10.1016/j.renene.2017.10.017) | 在能源系统最优设计中比较时间序列选取和聚合方式对容量计算的影响。 | 摘要；用于交代典型时段与容量估计之间的关系。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://arxiv.org/pdf/1708.00420)。项目当前登记书目与摘要。 |
+| R034 `kotzur2018time` | *Time series aggregation for energy system design: Modeling seasonal storage*. Leander Kotzur, Peter Markewitz, Martin Robinius, Detlef Stolten. Applied Energy, 2018, vol. 213, pp. 123-135. | [10.1016/j.apenergy.2018.01.023](https://api.crossref.org/works/10.1016/j.apenergy.2018.01.023) | 将各代表时段内部储能量与时段之间的储能量变化联合表示，使季节储能可跨代表时段转移电量。 | 第 2 节；用于说明全年首末等式和独立代表日等式的差别。 对应方法和算例，储能参数、时序或容量衰减。 | [原文或全文页](https://arxiv.org/pdf/1710.07593)。已读取作者预稿全文，引用期刊正式版。 |
+| R035 `pineda2018chronological` | *Chronological Time-Period Clustering for Optimal Capacity Expansion Planning With Storage*. Salvador Pineda, Juan M. Morales. IEEE Transactions on Power Systems, 2018, vol. 33, no. 6, pp. 7162-7170. | [10.1109/tpwrs.2018.2842093](https://api.crossref.org/works/10.1109/tpwrs.2018.2842093) | 按时间先后归并运行时段，以保留扩建规划中储能跨时段的电量转移。 | 摘要；用于构造连续小时计算的时序简化对照。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1109/tpwrs.2018.2842093)。项目当前登记书目与摘要。 |
+| R036 `merrick2024representation` | *On representation of energy storage in electricity planning models*. James H. Merrick, John E.T. Bistline, Geoffrey J. Blanford. Energy Economics, 2024, vol. 136, 文章号 107675. | [10.1016/j.eneco.2024.107675](https://api.crossref.org/works/10.1016/j.eneco.2024.107675) | 检查电力规划模型中的储能时序、数据聚合和期间连接问题。 | 摘要；用于核对首末储能量和多周期持有电量的假设。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://arxiv.org/pdf/2105.03707)。项目当前登记书目与摘要。 |
+| R037 `ruhnau2022storage` | *Storage requirements in a 100% renewable electricity system: extreme events and inter-annual variability*. Oliver Ruhnau, Staffan Qvist. Environmental Research Letters, 2022, vol. 17, no. 4, 文章号 044018. | [10.1088/1748-9326/ac4dc8](https://api.crossref.org/works/10.1088/1748-9326/ac4dc8) | 用多年气象序列评估高比例可再生电力系统中极端事件和年际变化对储能容量的要求。 | 摘要；用于设置连续低风事件和跨年灵敏度分析。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://iopscience.iop.org/article/10.1088/1748-9326/ac4dc8/pdf)。项目当前登记书目与摘要。 |
+| R038 `rahman2026bridging` | *Bridging Market Efficiency and System Resilience: Unified Multi-Service Operation of Long-Duration Energy Storage in Decarbonized Power Systems*. Airin Rahman, Wei Sun. IEEE Transactions on Sustainable Energy, 2026, vol. 17, no. 3, pp. 2759-2772. | [10.1109/tste.2026.3659001](https://api.crossref.org/works/10.1109/tste.2026.3659001) | 考虑长时储能在脱碳电力系统中的多项运行用途，比较市场效率与系统韧性目标。 | 摘要；用于界定本文仅纳入扩建、弃风与切负荷的价值范围。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1109/tste.2026.3659001)。项目当前登记书目与摘要。 |
+| R049 `cardenas2021short` | *Short-, Medium-, and Long-Duration Energy Storage in a 100% Renewable Electricity Grid: A UK Case Study*. Bruno Cárdenas, Lawrie Swinfen-Styles, James Rouse, Seamus D. Garvey. Energies, 2021, vol. 14, no. 24, 文章号 8524. | [10.3390/en14248524](https://api.crossref.org/works/10.3390/en14248524) | 在英国高比例可再生电力案例中比较短、中、长时储能的容量需求。 | 摘要；用于选择时长对照区间，本文另计输电工程开工和投运时点。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://www.mdpi.com/1996-1073/14/24/8524/pdf?version=1640014426)。项目当前登记书目与摘要。 |
+| R065 `ahmadi2025techno` | *Techno-economic planning of spatially-resolved battery storage systems in renewable-dominant grids under weather variability*. Seyed Ehsan Ahmadi, Elnaz Kabir, Mohammad Fattahi, Mousa Marzband, Dongjun Li. Applied Energy, 2025, vol. 401, 文章号 126706. | [10.1016/j.apenergy.2025.126706](https://api.crossref.org/works/10.1016/j.apenergy.2025.126706) | 在多个母线与天气条件下比较电池技术、储能额定功率和能量容量及运行费用。 | 第 3.1 节及算例；用于对照成本分项、持续放电时间和空间差异。 对应方法和算例，储能参数、时序或容量衰减。 | [项目 PDF](papers/2025-Ahmadi-SpatialStoragePlanning.pdf)，[下载](https://researchportal.northumbria.ac.uk/ws/portalfiles/portal/208049287/1-s2.0-S0306261925014369-main.pdf)。诺森比亚大学机构库出版版，CC BY 4.0。2026-12-01 核对。 |
+| R066 `sorourifar2020integrated` | *Integrated Multiscale Design, Market Participation, and Replacement Strategies for Battery Energy Storage Systems*. Farshud Sorourifar, Victor M. Zavala, Alexander W. Dowling. IEEE Transactions on Sustainable Energy, 2020, vol. 11, no. 1, pp. 84-92. | [10.1109/tste.2018.2884317](https://api.crossref.org/works/10.1109/tste.2018.2884317) | 结合电池设计、市场调度、能量吞吐与更换决策计算投资收益。 | 第 III 节；用于核对吞吐电量累计、折现和更换成本的区别。 对应方法和算例，储能参数、时序或容量衰减。 | [原文或全文页](https://dowlinglab.nd.edu/assets/447120/2020_integrated_multiscale_design_for_battery_energy_storage_systems.pdf)。已读取作者主页提供的期刊全文。 |
+| R067 `ochoabarragan2023long` | *Long-term energy transition planning: Integrating battery system degradation and replacement for sustainable power systems*. Rogelio Ochoa-Barragán, José María Ponce-Ortega, Javier Tovar-Facio. Sustainable Production and Consumption, 2023, vol. 42, pp. 335-350. | [10.1016/j.spc.2023.09.017](https://api.crossref.org/works/10.1016/j.spc.2023.09.017) | 在电力转型规划中引入电池衰减和更换并比较系统投资配置。 | 摘要；用于区分逐期补充容量与更换寿命到期设备。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1016/j.spc.2023.09.017)。项目当前登记书目与摘要。 |
+| R070 `julch2016comparison` | *Comparison of electricity storage options using levelized cost of storage (LCOS) method*. Verena Jülch. Applied Energy, 2016, vol. 183, pp. 1594-1606. | [10.1016/j.apenergy.2016.08.165](https://api.crossref.org/works/10.1016/j.apenergy.2016.08.165) | 在统一的平准化储能成本定义下比较电储能技术及其工况适用性。 | 摘要；用于列示充电费用、输出电量和折现的处理。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1016/j.apenergy.2016.08.165)。项目当前登记书目与摘要。 |
+| R072 `diesing2024exploring` | *Exploring the demand for inter-annual storage for balancing wind energy variability in 100% renewable energy systems*. Philipp Diesing, Dmitrii Bogdanov, Dominik Keiner, Rasul Satymov, David Toke, Christian Breyer. Energy, 2024, vol. 312, 文章号 133572. | [10.1016/j.energy.2024.133572](https://api.crossref.org/works/10.1016/j.energy.2024.133572) | 根据多年风电变化分析年际储能需求，研究面向全可再生电力条件的储能利用。 | 摘要；用于说明年度首末闭合假设的适用边界。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1016/j.energy.2024.133572)。项目当前登记书目与摘要。 |
+| R075 `tang2026optimal` | *Optimal Energy Storage Systems Sizing for High Renewable Penetration Systems Considering Mechanistic‐Empirical Degradation Model*. Junci Tang, Yuxin Jiang, Shun Yuan, Qun Yang, Yihang Ou Yang, Zhiyuan Cai, Yufeng Guo. IET Renewable Power Generation, 2026, vol. 20, no. 1, 文章号 e70247. | [10.1049/rpg2.70247](https://api.crossref.org/works/10.1049/rpg2.70247) | 在高比例可再生能源系统中比较不同衰减模型确定的电池容量。 | 出版商正文的模型与算例；用于选择计量边界和循环衰减的参照模型。 对应方法和算例，储能参数、时序或容量衰减。 | [原文入口](https://doi.org/10.1049/rpg2.70247)。项目当前登记书目与摘要。 |
 
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R003 |
-| 引用键 | `konstantelos2017strategic` |
-| 题名 | Strategic Valuation of Smart Grid Technology Options in Distribution Networks |
-| 全部作者 | Ioannis Konstantelos, Spyros Giannelos, Goran Strbac |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2017 |
-| 卷号 | 32 |
-| 期号 | 2 |
-| 页码或文章编号 | 1293-1303 |
-| DOI | https://doi.org/10.1109/TPWRS.2016.2587999 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-26 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 系统级技术期权价值数学定义依据 |
-| 方法对比来源核查 | IEEE TPWRS 电网柔性技术战略期权评估论文，明确给出系统级期权价值的数学差值定义 |
-| 项目内对标论文 PDF | 普通引用与定义依据，按需获取 `03_REFERENCE/papers/2017-Konstantelos-StrategicValuation.pdf` |
-| 文件名中的方法简称 | `StrategicValuation`，代表电网柔性技术战略期权评估 |
-| PDF 获取来源与版本 | 帝国理工学院开放资料库或 IEEE Xplore |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2016.2587999 |
-| 原文获取日期与状态 | 2026-11-26 已核查定义与元数据，PDF 待获取 |
-| 研究问题与适用条件 | 长期负荷增长不确定性下储能、需求响应与软常开点推迟传统电网增容的期权价值量化 |
-| 主要成果与现有不足 | 严格界定某项柔性技术的期权价值为无该技术与含该技术时多阶段随机规划最优期望总成本之差；面向配电变电站扩容而未涉及主干环网潮流与异构长时储能 |
-| 本文用途 | 支撑 `01_IDEA/derivation.md` 第 3.3 节系统期权价值 $\text{OV}_{\text{ESS}}$ 标准定义与非负性证明 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 2 节；`01_IDEA/derivation.md` 第 3.3 节 |
-| 相关术语 | 期权价值 |
+### 英国输电阻塞、市场定价与区位选择
 
-### R004 Planning With Multiple Transmission and Storage Investment Options Under Uncertainty: A Nested Decomposition Approach
+| 编号与引用键 | 题名、作者及出版信息 | DOI 登记 | 研究问题、条件与结果 | 本文用途、对应位置及阅读依据 | 全文下载与归档 |
+| --- | --- | --- | --- | --- | --- |
+| R013 `eicke2020locational` | *Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems?*. Anselm Eicke, Tarun Khanna, Lion Hirth. The Energy Journal, 2020, vol. 41, no. 6, pp. 281-304. | [10.5547/01956574.41.6.aeic](https://api.crossref.org/works/10.5547/01956574.41.6.aeic) | 比较新建发电所面对的地点相关价格与其他区位信号。 | 摘要；用于解释单一区域电价与并网费可能共同影响选址，电池结论由本文计算。 对应引言和英国算例，阻塞及市场比较条件。 | [原文入口](https://www.iaee.org/en/publications/download-instant.aspx?id=3575)。项目当前登记书目与摘要。 |
+| R014 `shafiekhani2025addressing` | *Addressing electricity transmission network congestions using battery energy storage systems – a case study of Great Britain*. Morteza Shafiekhani, Meysam Qadrdan. Applied Energy, 2025, vol. 384, 文章号 125418. | [10.1016/j.apenergy.2025.125418](https://api.crossref.org/works/10.1016/j.apenergy.2025.125418) | 用大不列颠电网模型筛查线路和变压器的 N−1 工况，并在南威尔士比较电池与工程扩建的等年成本。 | 第 2–4 节；用作英国输电网络和单期电池替代方案的近邻研究。 对应引言和英国算例，阻塞及市场比较条件。 | [原文或全文页](https://orca.cardiff.ac.uk/id/eprint/176715/1/1-s2.0-S0306261925001485-main.pdf)。Cardiff 出版版全文可在线查阅，直接下载本次返回 403。 |
+| R016 `astowiecki2026quantifying` | *Quantifying energy storage requirements to decarbonise the electricity grid in the United Kingdom—influence of the share of dispatchable generation, storage efficiency, and curtailment*. Jakub Łastowiecki, André Cabrera Serrenho. Applied Energy, 2026, vol. 412, 文章号 127692. | [10.1016/j.apenergy.2026.127692](https://api.crossref.org/works/10.1016/j.apenergy.2026.127692) | 按英国净零供需情景改变可调发电比例、储能效率与弃电假设，估算储能需求。 | 第 2.3 节；用于说明系统总体弃电假设与逐断面约束的差别。 对应引言和英国算例，阻塞及市场比较条件。 | [项目 PDF](papers/2026-Lastowiecki-GBStorageRequirements.pdf)，[下载](https://www.repository.cam.ac.uk/bitstreams/daf4fa6b-f85a-4383-9ef9-e21ca56f72f3/download)。剑桥大学机构库出版版，CC BY 4.0。2026-12-01 核对。 |
+| R017 `atherton2023british` | *British wind farm ESS attachments: curtailment reduction vs . price arbitrage*. John Atherton, Jethro Akroyd, Feroz Farazi, Sebastian Mosbach, Mei Qi Lim, Markus Kraft. Energy & Environmental Science, 2023, vol. 16, no. 9, pp. 4020-4040. | [10.1039/d3ee01355c](https://api.crossref.org/works/10.1039/d3ee01355c) | 用英国风电场数据比较同址储能吸收受阻风电和市场套利。 | 第 2–4 节；用于检查商业运行收入与减弃风目标的差异。 对应引言和英国算例，阻塞及市场比较条件。 | [项目 PDF](papers/2023-Atherton-CurtailmentArbitrage.pdf)，[下载](https://api.repository.cam.ac.uk/server/api/core/bitstreams/116975d4-3aff-472c-b361-3c40969d2cb0/content)。剑桥大学机构库排版全文，出版前页码，CC BY 4.0。2026-12-01 核对。 |
+| R018 `newbery2024marginal` | *Marginal curtailment of wind and solar PV: Transmission constraints, pricing and access regimes for efficient investment*. David M. Newbery, Darryl R. Biggar. Energy Policy, 2024, vol. 191, 文章号 114206. | [10.1016/j.enpol.2024.114206](https://api.crossref.org/works/10.1016/j.enpol.2024.114206) | 比较受限输电下可再生能源边际弃电和平均弃电，分析统一电价、节点价格和接入权安排。 | 第 2.2–2.4 节；用于建立统一电价选址对照的市场假设。 对应引言和英国算例，阻塞及市场比较条件。 | [项目 PDF](papers/2024-Newbery-MarginalCurtailment.pdf)，[下载](https://api.repository.cam.ac.uk/server/api/core/bitstreams/b3ae55ea-8b42-4d08-ac06-5c2e95f7dcba/content)。剑桥大学机构库出版版，CC BY 4.0。2026-12-01 核对。 |
+| R019 `joos2018short` | *Short-term integration costs of variable renewable energy: Wind curtailment and balancing in Britain and Germany*. Michael Joos, Iain Staffell. Renewable and Sustainable Energy Reviews, 2018, vol. 86, pp. 45-65. | [10.1016/j.rser.2018.01.009](https://api.crossref.org/works/10.1016/j.rser.2018.01.009) | 用运行数据比较英国和德国的风电弃电、平衡费用和输电阻塞管理。 | 第 2.3–2.5 节；用于解释英国约束管理支出与平衡市场费用的关系。 对应引言和英国算例，阻塞及市场比较条件。 | [项目 PDF](papers/2018-Joos-IntegrationCosts.pdf)，[下载](https://spiral.imperial.ac.uk/server/api/core/bitstreams/6f96d623-3a14-43f2-922e-c6007536639a/content)。帝国理工学院机构库出版版，CC BY 4.0。2026-12-01 核对。 |
+| R043 `ambrosius2020endogenous` | *Endogenous price zones and investment incentives in electricity markets: An application of multilevel optimization with graph partitioning*. Mirjam Ambrosius, Veronika Grimm, Thomas Kleinert, Frauke Liers, Martin Schmidt, Gregor Zöttl. Energy Economics, 2020, vol. 92, 文章号 104879. | [10.1016/j.eneco.2020.104879](https://api.crossref.org/works/10.1016/j.eneco.2020.104879) | 由网络约束和投资激励联合确定价格区，讨论价格区划分对长期投资的影响。 | 摘要；用于界定分区价格设计和本文统一电价比较各自的决策变量。 对应引言和英国算例，阻塞及市场比较条件。 | [原文入口](https://doi.org/10.1016/j.eneco.2020.104879)。项目当前登记书目与摘要。 |
+| R045 `canbulat2021techno` | *Techno-Economic Analysis of On-Site Energy Storage Units to Mitigate Wind Energy Curtailment: A Case Study in Scotland*. Seda Canbulat, Kutlu Balci, Onder Canbulat, I. Safak Bayram. Energies, 2021, vol. 14, no. 6, 文章号 1691. | [10.3390/en14061691](https://api.crossref.org/works/10.3390/en14061691) | 采用苏格兰风场数据评估就地储能减少风电受阻弃电的技术经济条件。 | 出版商正文；用于选择送端存储对比工况，结果适用于所研究风场。 对应引言和英国算例，阻塞及市场比较条件。 | [原文入口](https://www.mdpi.com/1996-1073/14/6/1691/pdf?version=1616483182)。项目当前登记书目与摘要。 |
+| R063 `brush2026can` | *Can battery deployment avoid network reinforcement in an unbundled electricity system? A Great Britain case study*. Susan Brush, Graeme Hawker, Keith Bell. Energy Reports, 2026, vol. 16, 文章号 109471. | [10.1016/j.egyr.2026.109471](https://api.crossref.org/works/10.1016/j.egyr.2026.109471) | 根据大不列颠不同运行和市场条件分析电池调度是否能替代网架扩建。 | 出版版第 3–6 节；用于区分全国价格响应、当地负荷和输电需要。 对应引言和英国算例，阻塞及市场比较条件。 | [项目 PDF](papers/2026-Brush-GBBatteryDeployment.pdf)，[下载](https://strathprints.strath.ac.uk/96627/7/Brush-etal-2026-ER-Can-battery-deployment-avoid-network-reinforcement-in-an-unbundled.pdf)。斯特拉斯克莱德大学机构库出版版，CC BY 4.0。2026-12-01 核对。 |
 
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R004 |
-| 引用键 | `falugi2018planning` |
-| 题名 | Planning With Multiple Transmission and Storage Investment Options Under Uncertainty: A Nested Decomposition Approach |
-| 全部作者 | Paola Falugi, Ioannis Konstantelos, Goran Strbac |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2018 |
-| 卷号 | 33 |
-| 期号 | 4 |
-| 页码或文章编号 | 3559-3572 |
-| DOI | https://doi.org/10.1109/TPWRS.2017.2774367 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与帝国理工学院机构库记录，核查日期 2026-11-26 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 多节点输储多阶段随机规划方程与英国电网算例规模对照 |
-| 方法对比来源核查 | IEEE TPWRS 输电与储能多期权联合规划论文，包含多节点直流潮流大 $M$ 方程与嵌套分解求解 |
-| 项目内对标论文 PDF | 待放入 `03_REFERENCE/papers/2018-Falugi-NestedTEP.pdf` |
-| 文件名中的方法简称 | `NestedTEP`，代表嵌套分解多阶段输储扩建规划 |
-| PDF 获取来源与版本 | 帝国理工学院 Spiral 开放机构库或 IEEE Xplore |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2017.2774367 |
-| 原文获取日期与状态 | 2026-11-26 已核查书目与方法定位，PDF 待获取 |
-| 研究问题与适用条件 | 大规模场景树与多候选支路条件下输电新建与储能部署的多阶段随机混合整数规划求解 |
-| 主要成果与现有不足 | 实现多节点系统上输电与储能投资组合期权价值的高效分解计算；假设储能持续放电时长固定且全寿命周期无容量衰减 |
-| 本文用途 | 支撑多节点直流潮流扩建建模，并作为固定时长无衰减输储期权评估的代表性对照方法 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2、5.5 节 |
-| 相关术语 | 多阶段随机规划、混合整数线性规划 |
+### 候选交流支路潮流约束
 
-### R005 Coordinated Investment in Transmission and Storage Systems Representing Long- and Short-Term Uncertainty
+| 编号与引用键 | 题名、作者及出版信息 | DOI 登记 | 研究问题、条件与结果 | 本文用途、对应位置及阅读依据 | 全文下载与归档 |
+| --- | --- | --- | --- | --- | --- |
+| R023 `pineda2024tight` | *Tight big-Ms for Optimal Transmission Switching*. Salvador Pineda, Juan Miguel Morales, Álvaro Porras, Concepción Domínguez. Electric Power Systems Research, 2024, vol. 234, 文章号 110620. | [10.1016/j.epsr.2024.110620](https://api.crossref.org/works/10.1016/j.epsr.2024.110620) | 针对线路开断后的可行潮流条件构造大 M 上界并改进线路开断模型的求解。 | 第 II–III 节；用于区分最小有效常数和由固定线路路径得到的安全上界。 对应方法，节点有功平衡与直流潮流约束。 | [项目 PDF](papers/2024-Pineda-TightBigM.pdf)，[下载](https://arxiv.org/pdf/2306.02784)。arXiv 作者稿，CC BY 4.0。2026-12-01 核对。 |
+| R060 `fattahi2019bound` | *A Bound Strengthening Method for Optimal Transmission Switching in Power Systems*. Salar Fattahi, Javad Lavaei, Alper Atamturk. IEEE Transactions on Power Systems, 2019, vol. 34, no. 1, pp. 280-291. | [10.1109/tpwrs.2018.2867999](https://api.crossref.org/works/10.1109/tpwrs.2018.2867999) | 在含固定线路的输电开断问题中推导固定支路最短路径界，并分析求取最强上界的难度。 | 第 III 节；用于给候选交流支路设置相角差上界。 对应方法，节点有功平衡与直流潮流约束。 | [原文或全文页](https://atamturk.ieor.berkeley.edu/pubs/ots.pdf)。已读取作者稿全文，引用期刊正式版。 |
 
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R005 |
-| 引用键 | `zhang2018coordinated` |
-| 题名 | Coordinated Investment in Transmission and Storage Systems Representing Long- and Short-Term Uncertainty |
-| 全部作者 | Xuan Zhang, Antonio J. Conejo |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2018 |
-| 卷号 | 33 |
-| 期号 | 6 |
-| 页码或文章编号 | 7143-7151 |
-| DOI | https://doi.org/10.1109/TPWRS.2018.2855841 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 多年期源荷长期不确定性与日内风光短期波动双尺度建模参考 |
-| 方法对比来源核查 | IEEE TPWRS 输电与储能协调投资规划论文，共同考虑峰值负荷增长与可再生能源出力不确定性 |
-| 项目内对标论文 PDF | 待放入 `03_REFERENCE/papers/2018-Zhang-CoordinatedTEP.pdf` |
-| 文件名中的方法简称 | `CoordinatedTEP`，代表计及长短期不确定性的输储协调规划 |
-| PDF 获取来源与版本 | IEEE Xplore |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2018.2855841 |
-| 原文获取日期与状态 | 2026-11-28 已核查书目与建模特征，PDF 待获取 |
-| 研究问题与适用条件 | 同时面临远期负荷与新能源装机增长不确定及短期运行波动时的输电与储能联合选址定容 |
-| 主要成果与现有不足 | 验证联合规划在多母线系统中兼顾减少弃风与保障负荷供电；未区分短时锂电与长时储能造价交叉，未研究源荷不确定性相对比重变化引发的空间迁移 |
-| 本文用途 | 支撑源荷双侧不确定性设定及送受端弃风与切负荷双重惩罚项建模 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2、3.1 节；`01_IDEA/derivation.md` 第 3.5 节 |
-| 相关术语 | 弃风有功功率、非自愿切负荷 |
+## 三、政策与中文术语来源
 
-### R006 The design space for long-duration energy storage in decarbonized power systems
+以下资料用于核实制度或中文表达，英文期刊论文数量按第二节统计。
 
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R006 |
-| 引用键 | `sepulveda2021design` |
-| 题名 | The design space for long-duration energy storage in decarbonized power systems |
-| 全部作者 | Nestor A. Sepulveda, Jesse D. Jenkins, Aurora Edington, Dharik S. Mallapragada, Richard K. Lester |
-| 语言 | English |
-| 期刊或出版来源 | Nature Energy |
-| 年份 | 2021 |
-| 卷号 | 6 |
-| 期号 | 5 |
-| 页码或文章编号 | 506-516 |
-| DOI | https://doi.org/10.1038/s41560-021-00796-8 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | Nature Energy 出版页与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 长时储能功率单价 $c^{\text{P}}$、能量单价 $c^{\text{E}}$ 与持续放电时长设计空间理论依据 |
-| 方法对比来源核查 | Nature Energy 能源电力系统容量扩建标志性研究，刻画长时储能相对短时锂电池的功率与能量成本结构边界 |
-| 项目内对标论文 PDF | 待放入 `03_REFERENCE/papers/2021-Sepulveda-LDESDesignSpace.pdf` |
-| 文件名中的方法简称 | `LDESDesignSpace`，代表长时储能技术经济设计空间分析 |
-| PDF 获取来源与版本 | Nature Energy 或麻省理工学院 / 普林斯顿大学开放稿 |
-| 原文下载地址 | https://doi.org/10.1038/s41560-021-00796-8 |
-| 原文获取日期与状态 | 2026-11-28 已核查全部五位作者姓名与卷期页码，PDF 待获取 |
-| 研究问题与适用条件 | 高比例风光电力系统中长时储能替代可控电源与短时锂电池所需的单位功率造价、单位能量造价与效率条件 |
-| 主要成果与现有不足 | 明确能量容量单价是决定长时储能竞争力的主导因素，必须采用全年连续小时时序建模跨日储能量；属于单阶段静态确定性电源扩建模型，未计及多阶段输电扩建延缓期权 |
-| 本文用途 | 支撑短长时储能双单价投资函数 $c_s^{\text{P}} \Delta \bar{P} + c_s^{\text{E}} \Delta \bar{E}$、临界交叉时长 $D^*$ 推导及连续时序运行层假设 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 2、3.1 节；`01_IDEA/derivation.md` 假设 A4、A5 及第 3.4 节 |
-| 相关术语 | 长时储能、持续放电时长 |
-
-### R007 Transmission Planning With Battery-Based Energy Storage Transportation for Power Systems With High Penetration of Renewable Energy
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R007 |
-| 引用键 | `pulazza2021transmission` |
-| 题名 | Transmission Planning With Battery-Based Energy Storage Transportation for Power Systems With High Penetration of Renewable Energy |
-| 全部作者 | Giorgia Pulazza, Ning Zhang, Chongqing Kang, Carlo Alberto Nucci |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2021 |
-| 卷号 | 36 |
-| 期号 | 6 |
-| 页码或文章编号 | 4928-4940 |
-| DOI | https://doi.org/10.1109/TPWRS.2021.3069649 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 储能空间位置灵活性缓解输电阻塞与推迟建线的文献对照 |
-| 方法对比来源核查 | IEEE TPWRS 高比例新能源输电规划论文，研究储能空间位置对阻塞缓解与建线投资的影响 |
-| 项目内对标论文 PDF | 普通引用对比，按需获取 `03_REFERENCE/papers/2021-Pulazza-StorageTransportTEP.pdf` |
-| 文件名中的方法简称 | `StorageTransportTEP`，代表计及电池空间转运的输电扩建规划 |
-| PDF 获取来源与版本 | IEEE Xplore |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2021.3069649 |
-| 原文获取日期与状态 | 2026-11-28 已核查书目信息，PDF 待获取 |
-| 研究问题与适用条件 | 高比例可再生能源电网中利用铁路或公路移动电池在不同母线间转移容量以缓解时空阻塞并减少新建线路 |
-| 主要成果与现有不足 | 验证储能空间位置随风光出力分布调整能够降低弃风与输电扩建费用；聚焦车载集装箱短时锂电池日常运输调度，未涉及固定式吉瓦级长短时异构储能多阶段期权 |
-| 本文用途 | 在文献评述中对照移动转运灵活性与固定式送受端分期选址期权的差异 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2 节 |
-| 相关术语 | 输电扩建规划、荷电状态 |
-
-### R008 Whole system value of long-duration electricity storage in systems with high penetration of renewables
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R008 |
-| 引用键 | `pudjianto2022whole` |
-| 题名 | Whole system value of long-duration electricity storage in systems with high penetration of renewables |
-| 全部作者 | Danny Pudjianto, Goran Strbac |
-| 语言 | English |
-| 期刊或出版来源 | iEnergy |
-| 年份 | 2022 |
-| 卷号 | 1 |
-| 期号 | 1 |
-| 页码或文章编号 | 114-123 |
-| DOI | https://doi.org/10.23919/IEN.2022.0004 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | SciOpen / IEEE Xplore 开放获取页面与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 英国净零电网长时储能全系统价值背景与确定性规划局限对照 |
-| 方法对比来源核查 | 帝国理工学院面向英国高比例可再生能源电力系统的长时储能价值评估论文，直接对应本文英国电网工程背景 |
-| 项目内对标论文 PDF | 开放获取论文，待下载保存至 `03_REFERENCE/papers/2022-Pudjianto-WholeSystemLDES.pdf` |
-| 文件名中的方法简称 | `WholeSystemLDES`，代表长时储能全系统价值评估模型 |
-| PDF 获取来源与版本 | SciOpen 开放获取正式出版版 |
-| 原文下载地址 | https://doi.org/10.23919/IEN.2022.0004 |
-| 原文获取日期与状态 | 2026-11-28 已核查书目与核心结论，开放获取 PDF 待保存 |
-| 研究问题与适用条件 | 英国 2050 净零排放目标下抽水蓄能、压缩空气及储氢等长时储能在减少风电弃电、替代顶峰机组与延缓网络投资中的全系统成本节省 |
-| 主要成果与现有不足 | 量化英国电网部署长时储能带来的十亿英镑级全系统年化净节省及低风寒潮保供作用；基于预设确定性情景对比，未建立多阶段随机序贯扩建期权模型 |
-| 本文用途 | 支撑英国电网长时储能工程紧迫性与参数量级，引出本文从多阶段随机期权视角深化评估的必要性 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2 节 |
-| 相关术语 | 长时储能、弃风有功功率 |
-
-### R009 Real option-based network investment assessment considering energy storage systems under long-term demand uncertainties
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R009 |
-| 引用键 | `cheng2022real` |
-| 题名 | Real option-based network investment assessment considering energy storage systems under long-term demand uncertainties |
-| 全部作者 | Shuang Cheng, Chenghong Gu, Ignacio Hernando-Gil, Shuangqi Li, Furong Li |
-| 语言 | English |
-| 期刊或出版来源 | IET Renewable Power Generation |
-| 年份 | 2022 |
-| 卷号 | 16 |
-| 期号 | 13 |
-| 页码或文章编号 | 2778-2792 |
-| DOI | https://doi.org/10.1049/rpg2.12532 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IET Digital Library、机构知识库原文 PDF 与 DOI 元数据，核查日期 2026-11-28 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 英国巴斯大学团队最小二乘蒙特卡洛实物期权评估方法与多阶段场景树 MILP 方法对比 |
-| 方法对比来源核查 | IET 电力系统期刊中含电池退化与需求不确定性的电网延缓投资实物期权代表作 |
-| 项目内对标论文 PDF | `03_REFERENCE/papers/2022-Cheng-RealOptions.pdf` |
-| 文件名中的方法简称 | `RealOptions`，代表基于实物期权的含储能电网延缓投资评估 |
-| PDF 获取来源与版本 | 开放获取正式出版版 PDF，已保存于 `03_REFERENCE/papers/2022-Cheng-RealOptions.pdf` |
-| 原文下载地址 | https://doi.org/10.1049/rpg2.12532 |
-| 原文获取日期与状态 | 2026-11-16 已获取并保存于项目目录，2026-11-28 复核 |
-| 研究问题与适用条件 | 长期负荷增长几何布朗运动不确定性下计及电池容量状态的电网增容推迟期权评估 |
-| 主要成果与现有不足 | 采用最小二乘蒙特卡洛美式期权回溯计算最优建线触发时机；单节点或辐射状受限点建模难以直接嵌入多节点环网直流潮流与多母线异构储能联合选址优化 |
-| 本文用途 | 在方法评述中对比连续随机过程最小二乘蒙特卡洛法与节点式多阶段场景树混合整数线性规划法的适用边界 |
-| 对应正文位置 | `EssOptionValue_note.md` 第 1.2、2 节 |
-| 相关术语 | 期权价值、荷电状态 |
-
-### R010 Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R010 |
-| 引用键 | `xu2018modeling` |
-| 题名 | Modeling of Lithium-Ion Battery Degradation for Cell Life Assessment |
-| 全部作者 | Bolun Xu, Alexandre Oudalov, Andreas Ulbig, Göran Andersson, Daniel S. Kirschen |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Smart Grid |
-| 年份 | 2018 |
-| 卷号 | 9 |
-| 期号 | 2 |
-| 页码或文章编号 | 1131-1140 |
-| DOI | https://doi.org/10.1109/TSG.2016.2578950 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-30 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 锂离子电池日历老化与循环退化半经验机理及规划优化线性化依据 |
-| 方法对比来源核查 | IEEE TSG 储能寿命评估高被引基础论文，为 R002 多阶段输储规划中的电池退化提供底层寿命模型 |
-| 项目内对标论文 PDF | 普通方法依据引用，按需获取 `03_REFERENCE/papers/2018-Xu-BatteryDegradation.pdf` |
-| 文件名中的方法简称 | `BatteryDegradation`，代表锂离子电池电芯寿命退化评估模型 |
-| PDF 获取来源与版本 | IEEE Xplore 或华盛顿大学 / 苏黎世联邦理工学院机构库 |
-| 原文下载地址 | https://doi.org/10.1109/TSG.2016.2578950 |
-| 原文获取日期与状态 | 2026-11-30 已核查全部作者与卷期页码，PDF 待获取 |
-| 研究问题与适用条件 | 电网不规则充放电功率曲线下锂离子电池日历衰减与循环衰减的定量折算 |
-| 主要成果与现有不足 | 结合固体电解质界面膜增长机理与雨流计数建立电池寿命损耗模型，可进一步分段线性化嵌入电力系统优化；本身针对单站运行寿命评估，不含电网扩建规划约束 |
-| 本文用途 | 解释为何不能将非凸雨流计数直接放入多阶段扩建 MILP，并支撑 `01_IDEA/derivation.md` 第 3.6 节的日历与吞吐电量线性衰减约束 |
-| 对应正文位置 | `01_IDEA/derivation.md` 第 3.6 节 |
-| 相关术语 | 电池储能系统、荷电状态 |
-
-### R011 Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R011 |
-| 引用键 | `giannelos2018option` |
-| 题名 | Option Value of Demand-Side Response Schemes Under Decision-Dependent Uncertainty |
-| 全部作者 | Spyros Giannelos, Ioannis Konstantelos, Goran Strbac |
-| 语言 | English |
-| 期刊或出版来源 | IEEE Transactions on Power Systems |
-| 年份 | 2018 |
-| 卷号 | 33 |
-| 期号 | 5 |
-| 页码或文章编号 | 5103-5113 |
-| DOI | https://doi.org/10.1109/TPWRS.2018.2817454 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IEEE Xplore 与 DOI 元数据，核查日期 2026-11-30 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 电网传统重资产建设工期滞后与柔性资源期权评估对照 |
-| 方法对比来源核查 | IEEE TPWRS 电力网络多阶段期权价值评估论文，刻画传统扩容施工滞后期的柔性替代收益 |
-| 项目内对标论文 PDF | 普通引用对照，按需获取 `03_REFERENCE/papers/2018-Giannelos-DSROptionValue.pdf` |
-| 文件名中的方法简称 | `DSROptionValue`，代表计及决策相关不确定性与工期差的柔性期权评估 |
-| PDF 获取来源与版本 | 帝国理工学院开放机构库或 IEEE Xplore |
-| 原文下载地址 | https://doi.org/10.1109/TPWRS.2018.2817454 |
-| 原文获取日期与状态 | 2026-11-30 已核查书目信息，PDF 待获取 |
-| 研究问题与适用条件 | 传统电网增容存在建设工期滞后时快速部署柔性方案的等待与过渡期权评估 |
-| 主要成果与现有不足 | 验证传统工程施工滞后期是柔性技术产生期权价值的独立来源；未对比短时退化锂电与长时储能异构组合 |
-| 本文用途 | 明确界定建设工期滞后产生期权属于本文沿用的公认基础，区分本文的异构时长与退化耦合新贡献 |
-| 对应正文位置 | `01_IDEA/derivation.md` 第 3.6 节 |
-| 相关术语 | 期权价值、多阶段随机规划 |
-
-### R012 Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R012 |
-| 引用键 | `hunter2021techno` |
-| 题名 | Techno-economic analysis of long-duration energy storage and flexible power generation technologies to support high-variable renewable energy grids |
-| 全部作者 | Chad A. Hunter, Michael M. Penev, Evan P. Reznicek, Joshua Eichman, Neha Rustagi, Samuel F. Baldwin |
-| 语言 | English |
-| 期刊或出版来源 | Joule |
-| 年份 | 2021 |
-| 卷号 | 5 |
-| 期号 | 8 |
-| 页码或文章编号 | 2077-2101 |
-| DOI | https://doi.org/10.1016/j.joule.2021.06.018 |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | Cell Press / Joule 与 OSTI 元数据，核查日期 2026-11-30 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 锂离子电池与多种长时储能全寿命周期造价与持续放电时长比较依据 |
-| 方法对比来源核查 | 能源系统权威期刊论文，对比锂离子电池、液流电池、压缩空气与抽水蓄能在不同放电时长及寿命周期下的平准化度电成本 |
-| 项目内对标论文 PDF | 普通引用对照，按需获取 `03_REFERENCE/papers/2021-Hunter-LDESTechnoEconomic.pdf` |
-| 文件名中的方法简称 | `LDESTechnoEconomic`，代表长时储能全寿命周期技术经济对比 |
-| PDF 获取来源与版本 | Cell Press / NREL 公开资料库 |
-| 原文下载地址 | https://doi.org/10.1016/j.joule.2021.06.018 |
-| 原文获取日期与状态 | 2026-11-30 已核查全部作者与卷期页码，PDF 待获取 |
-| 研究问题与适用条件 | 12 h 至 120 h 不同持续放电时长下锂电池、液流电池、压缩空气及抽水蓄能的资本造价、更换寿命与平准化成本对比 |
-| 主要成果与现有不足 | 定量给出电芯更换成本随放电时长拉长削弱锂电池经济性的静态曲线；属于无电网拓扑约束的单点技术经济核算，未纳入输电多阶段随机扩建期权 |
-| 本文用途 | 支撑锂电池寿命更换成本与长时储能零容量衰减的工程造价参数取值，对照静态成本交叉与动态电网延缓期权交叉的区别 |
-| 对应正文位置 | `01_IDEA/derivation.md` 第 3.6 节 |
-| 相关术语 | 长时储能、持续放电时长 |
-
-### R013 Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems?
-
-| 字段 | 内容 |
-| --- | --- |
-| 文献编号 | R013 |
-| 引用键 | `eicke2020locational` |
-| 题名 | Locational Investment Signals: How to Steer the Siting of New Generation Capacity in Power Systems? |
-| 全部作者 | Anselm Eicke, Tarun Khanna, Lion Hirth |
-| 语言 | English |
-| 期刊或出版来源 | The Energy Journal |
-| 年份 | 2020 |
-| 卷号 | 41 |
-| 期号 | 6 |
-| 页码或文章编号 | 281-304 |
-| DOI | https://doi.org/10.5547/01956574.41.6.aeic |
-| 出版状态 | 正式出版 |
-| 书目信息核查来源 | IAEE / The Energy Journal 与公开机构库记录，核查日期 2026-11-30 |
-| 本地 PowerLit PDF 地址 | 本机未检出本地 PowerLit PDF 根目录 |
-| 本地 PowerLit JSON 地址 | 本机未检出本地 PowerLit JSON 根目录 |
-| 对标用途 | 电力市场空间价格信号缺失引发资产选址偏离电网最优位置的制度理论依据 |
-| 方法对比来源核查 | 电力经济代表性期刊论文，对比节点电价、分区电价、过网费与容量政策对电源及灵活性资产选址的引导能力 |
-| 项目内对标论文 PDF | 普通理论引用，按需获取 `03_REFERENCE/papers/2020-Eicke-LocationalSignals.pdf` |
-| 文件名中的方法简称 | `LocationalSignals`，代表电力系统区位投资信号分类评估 |
-| PDF 获取来源与版本 | 柏林赫尔梯学院 / EconStor 开放获取稿或出版商页面 |
-| 原文下载地址 | https://doi.org/10.5547/01956574.41.6.aeic |
-| 原文获取日期与状态 | 2026-11-30 已核查全部作者与卷期页码，PDF 待获取 |
-| 研究问题与适用条件 | 单一批发市场电价电力系统中如何通过网络费率、准入规则或分区信号引导灵活性与发电投资选址 |
-| 主要成果与现有不足 | 系统归纳五类区位引导工具并指出单一电价下重调度市场难以传递稳定长期选址信号；属于定性与制度比较，不含多阶段随机电网扩建期权数值模型 |
-| 本文用途 | 支撑英国全国统一批发市场电价下商业短时电池集中布局南部母线的现实设定及 `01_IDEA/derivation.md` 第 3.7 节期权流失率指标 |
-| 对应正文位置 | `01_IDEA/derivation.md` 第 3.7 节；`EssOptionValue_note.md` 第 1.2 节 |
-| 相关术语 | 输电扩建规划、期权价值 |
-
----
-
-## 四、后续扩充至 40 篇以上高水平非中文文献的检索计划
-
-后续在推进第 5 至第 8 单元及撰写正式引言前，围绕以下四个子主题继续在 IEEE Transactions on Power Systems、IEEE Transactions on Smart Grid、IEEE Transactions on Sustainable Energy、Applied Energy、Renewable Energy 与 International Journal of Electrical Power & Energy Systems 检索并核实至少 31 篇补充文献，补足项目最低 40 篇独立核查文献要求。
-
-1. 含电池循环与日历退化的多阶段输配电扩建与容量置换规划文献，如 Mallapragada 等人 2020 年 Applied Energy、Gonzato 等人 2021 年 Applied Energy、Gan 等人 2019 年 Applied Energy 等工作。
-2. 英国输电网 B6 断面阻塞、TNUoS 输电过网费空间信号、REMA 分区电价改革与长时储能 Cap-and-Floor 保底评估相关的学术期刊文献。
-3. 多阶段随机规划、随机对偶动态规划 SDDP 与嵌套 Benders 分解在电网扩建规划中的建模与求解文献。
-4. 集中式社会福利最优输储协同规划与市场化独立储能私人选址偏差对比的双层或对比评估文献。
+| 编号 | 来源与位置 | 用途 |
+| --- | --- | --- |
+| P01 | [英国能源安全与净零部，Reformed National Pricing delivery plan](https://www.gov.uk/government/publications/reformed-national-pricing-rnp-delivery-plan/reformed-national-pricing-rnp-delivery-plan-accessible-webpage)，政策背景与阻塞管理章节 | 核实保留全国批发市场单一区域，区分区位规划措施与批发电价。 |
+| P02 | [NESO，Electricity Ten Year Statement，Scottish boundaries](https://www.neso.energy/publications/electricity-ten-year-statement-etys/electricity-transmission-network-requirements/scottish-boundaries)，Boundary B6 的 Boundary flows and base capability | 核实跨区断面的组成方向、基准输电能力及决定限值的线路。 |
+| P03 | [Ofgem，Long Duration Electricity Storage Technical Decision](https://www.ofgem.gov.uk/sites/default/files/2025-03/Long%20Duration%20Electricity%20Storage%20Technical%20Decision%20Document.pdf)，第 3.3 节 Minimum duration | 核实该轮长时储能支持制度的最低持续放电时间。 |
+| P04 | [NESO / Ofgem，Gate 2 Criteria Methodology](https://www.ofgem.gov.uk/sites/default/files/2025-04/Appendix-to-Decision-Gate-2-Criteria-Methodology.pdf)，第 5、6 节 | 核实项目就绪与战略符合性条件。 |
+| C01 | [《考虑调度决策非预期性的多阶段随机规划调度策略》](https://www.cepc.com.cn/CN/abstract/article/1000-7229/6237)，题名与摘要，DOI 10.12204/j.issn.1000-7229.2022.10.009 | 核实场景树、多阶段随机规划和非预期性。 |
+| C02 | [《计及多类型储能全寿期动态投资归算的高占比新能源系统爬坡灵活性协同规划》](https://www.tynxb.org.cn/CN/10.19912/j.0254-0096.tynxb.2024-0983)，题名与摘要，DOI 10.19912/j.0254-0096.tynxb.2024-0983 | 核实设备容量衰减、追加容量和全寿期投资表达。 |
+| C03 | [《基于电池老化评估与运行风险推演的配电网储能容量配置方法》](https://www.energystorage-journal.com/zh/article/doi/10.19799/j.cnki.2095-4239.2025.1170/)，摘要与模型部分，DOI 10.19799/j.cnki.2095-4239.2025.1170 | 核实容量衰减、荷电状态及电池老化表达。 |
+| C04 | [《含速度-功率耦合约束的两阶段港口微电网多岸桥柔性能量管理方法》](https://dgjsxb.ces-transaction.com/fileup/HTML/2026-17-5834.htm)，电池寿命模型段 | 核实日历老化和循环老化。 |
