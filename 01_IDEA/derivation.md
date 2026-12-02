@@ -1,236 +1,266 @@
-# 多阶段随机输电与储能扩建模型
+# 多阶段随机输电与异构储能协同扩建模型及理论推导
 
 ## 一、研究对象与符号
 
-模型在同一场景树上选择候选输电支路的开工时点，以及各母线储能的额定功率和能量容量。运行层计算投运设施在连续小时内的支路潮流、储能量、弃风和非自愿切负荷。变量及单位见 [symbols.md](symbols.md)，研究目的见 [story.md](story.md)。
+本模型在多阶段源荷不确定性场景树上协同优化候选交流输电线路与高压直流联络线的开工时点，以及各母线短时锂离子电池和长时储能的额定功率、能量容量与中期电芯补装规模。运行层按保留时间先后顺序的小时级序列计算支路有功潮流、内部储能量递推、常规机组顶替出力、弃风有功功率与非自愿切负荷。全部集合、参数与变量单位见 [symbols.md](symbols.md)，研究目的与范围边界见 [story.md](story.md)。
 
-## 二、建模假设
+## 二、建模条件与适用范围
 
-| 编号 | 模型采用的条件 | 对计算的影响 |
+| 编号 | 模型采用的条件 | 对物理计算与结果解释的影响 |
 | --- | --- | --- |
-| A1 | 交流网采用无损直流潮流近似。统一功率基准，交流线路电抗为正。基准运行模型采用既有交流网连通的算例。 | 计算有功潮流和给定输电能力约束下的扩建需求。交流电压、网损、故障状态和安全标准若影响断面限值，须在算例输入中给出对应的运行方式和限值来源。 |
-| A2 | 每个规划阶段开始时揭示该阶段的多年期源荷情景。节点的连续运行序列与该节点已知信息对应。 | 投资满足场景树上的非预期性。阶段内按给定小时序列调度，相当于已知该运行序列。 |
-| A3 | 候选支路整回开工，每条祖先路径至多开工一次。每种储能的建设工期按技术和算例给定。 | 支路及储能在达到工期的首个阶段可用。基础算例支出发生于开工年份，规划期末价值取零。 |
-| A4 | 每个节点由一条连续代表年序列表示阶段运行。年内小时保持时间先后关系，年序列在该阶段逐年重复。 | 同一代表年首末储能量相等，年内可跨日转移电量。多年连续事件需用相连的多年序列计算。 |
-| A5 | 储能投资由单位功率和单位内部能量容量造价组成。基础模型采用常数充放电效率和线性阶段容量衰减。 | 造价交叉取决于实际计量端和成本参数。本文的线性参数按技术与预期工况标定。 |
-| A6 | 所有规划方案采用相同的货币基准、源荷序列、网络参数和目标函数，选址比较采用同一储能功率规模。 | 费用差对应所改变的投资选择或布局，另报告投资、运行和弃风、切负荷差值。 |
+| A1 | 高压交流主干网采用无损直流潮流方程，可控高压直流联络线按两端换流站有功注入与通道限额独立建模，跨区关键断面施加故障后安全输电能力上限。 | 准确表征主干环网基尔霍夫电压相角耦合与并联支路有功分流；英国苏格兰至英格兰 B6 断面限值直接引用 NESO 按安全与质量标准核定的故障后输电能力，不另行展开故障后预防与校正控制迭代。 |
+| A2 | 多年期风电装机与电气化负荷增长离散化为不等长多阶段场景树，阶段边界与储能及输电工程建设工期匹配。 | 共享同一历史路径的场景引用同一组节点决策变量，严格满足非预期性；快速部署锂电池、中等工期长时储能与长工期输电工程在不同阶段投运生效。 |
+| A3 | 输电工程与储能电站本体按计及建设期资金时间价值的等额年化资本费用及年固定运维费用在役计费，阶段初电芯补装按现值计费。 | 在有限规划期内自动等价于在投运时点计入资本现值并扣除规划期末按经济折旧计算的剩余寿命残值，消除 40 年寿命输电线路与 15 年寿命锂电池之间的期末截断偏差。 |
+| A4 | 两母线与中等规模环网采用完整 8760 h 连续时序；大规模主干电网采用包含多日连续强风受阻周与冬季连续静风严寒周的多周连续代表时序块并连接块首末储能量。 | 完整保留跨多小时乃至跨日连续阻塞期间的储能量单向累积边界，避免负荷持续曲线或独立单日循环等式高估短时储能调节能力。 |
+| A5 | 纯资源成本基准下风电弃风本身燃料成本取零，北部受阻弃风引起的全系统代价由南部常规火电机组顶替发电成本与切负荷惩罚自然体现，储能计入微小正值单位吞吐变动运维费。 | 消除英国平衡市场风电补贴转移支付与火电报价的重复计费，并在不引入任何逐小时充放电二进制变量的前提下保证大多数运行点自动满足充放电互补。 |
+| A6 | 储能分投运批次跟踪日历老化与循环吞吐容量损失，在变流器寿命期内施加退役健康度下限 $\varepsilon_s^{\mathrm{EoL}}$，允许通过站内补装电芯恢复能量容量。 | 阻止模型将锂电池免费消耗至零剩余容量，消除已耗尽历史批次对后续新装电芯的跨批次误扣，保持运行子问题与主问题的线性规划可解性。 |
 
-## 三、规划模型与工程推导
+## 三、多阶段随机协同扩建规划模型
 
-### 3.1 场景树节点与非预期性
+### 3.1 不等长场景树与非预期性表示
 
-设根节点为 $1$，非根节点 $n$ 的父节点为 $p(n)$，根至 $n$ 的路径节点集合 $\mathcal A_n$ 含 $n$。令 $q_{n\mid p(n)}$ 为父节点发生后转入 $n$ 的条件概率。根节点概率 $\pi_1=1$，其余节点满足
+设场景树根节点为 $1$，非根节点 $n\in\mathcal N\setminus\{1\}$ 的唯一父节点为 $p(n)$，从根节点至节点 $n$ 的有序路径集合记为 $\mathcal A_n$ 且包含 $n$。给定父节点条件下转入子节点 $n$ 的条件概率为 $q_{n\mid p(n)}$，根节点无条件概率 $\pi_1=1$，其余节点满足
 
 $$\pi_n=\pi_{p(n)}q_{n\mid p(n)},\qquad \sum_{n:p(n)=k}q_{n\mid k}=1.$$
 
-同一阶段的节点共用起始年份，节点概率之和为 $1$。等价地，$\pi_n$ 为所有经过节点 $n$ 的完整场景路径概率之和。每个节点定义一组开工和新增容量决策，拥有相同已知历史的完整路径引用同一组决策。算例的末阶段及其结束年份由各路径共同采用。节点式表示和分期投资参照 [R001、R002、R004](../03_REFERENCE/Powerlit相关论文本地地址.md)。
+节点 $n$ 所属规划阶段在距基准时点第 $a_n$ 年年初开启，持续 $Y_n$ 个整年，总规划期长度为 $Y_{\mathrm{hor}}$ 年。为准确区分零至 1 年工期的模块化锂离子电池、2 年工期的压缩空气或液流长时储能以及 5 年以上工期的跨区 400 kV 架空线与海底高压直流工程，模型采用不等长阶段划分，例如取 $[0,2)$、$[2,5)$、$[5,10)$ 与 $[10,20)$ 年或 $[0,5)$、$[5,10)$ 与 $[10,25)$ 年，并将末阶段设为不新开长工期工程的在运结算阶段。按节点定义决策变量即可隐式施加非预期性约束，参照 [R001、R004](../03_REFERENCE/Powerlit相关论文本地地址.md)。
 
-### 3.2 目标函数、投运状态与运行约束
+给定固定期望均值下的场景树分支，定义风电装机与峰值负荷在末期阶段 $e_{\max}$ 相对各自期望均值的无量纲不确定性波动幅度为
 
-#### 1. 投资和运行费用折现
+$$\sigma_{\mathrm W}=\frac{1}{\mu_{\mathrm W}}\sqrt{\sum_{n\in\mathcal N_{e_{\max}}}\pi_n\bigl(\bar P_n^{\mathrm{W,cap}}-\mu_{\mathrm W}\bigr)^2},\qquad
+\sigma_{\mathrm D}=\frac{1}{\mu_{\mathrm D}}\sqrt{\sum_{n\in\mathcal N_{e_{\max}}}\pi_n\bigl(\bar P_n^{\mathrm{D,peak}}-\mu_{\mathrm D}\bigr)^2},$$
 
-以根节点的开工时点为基准。节点 $n$ 的阶段在第 $a_n$ 年年初开始，长度为 $Y_n$ 个整年。年实际折现率为 $r$，且 $r>-1$。投资现金流按阶段初发生，代表年运行现金流按每年年末发生。两类折现权重为
+其中 $\mu_{\mathrm W}=\sum_{n\in\mathcal N_{e_{\max}}}\pi_n\bar P_n^{\mathrm{W,cap}}$ 与 $\mu_{\mathrm D}=\sum_{n\in\mathcal N_{e_{\max}}}\pi_n\bar P_n^{\mathrm{D,peak}}$ 在参数灵敏度比较中保持恒定。
 
-$$\delta_n=(1+r)^{-a_n},\qquad
-W_n=\sum_{y=1}^{Y_n}(1+r)^{-(a_n+y)}.$$
+### 3.2 等额年化资本费用与目标函数
 
-因此，最小化基准年折现期望系统成本的目标为
+设年实际社会折现率为 $r>0$，节点 $n$ 阶段初现值因子与阶段内 $Y_n$ 个运行年的年末折现权重分别为
 
-$$\min J=\sum_{n\in\mathcal N}\pi_n\bigl(\delta_n C_n^{\mathrm{inv}}+W_n C_n^{\mathrm{oper}}\bigr).$$
+$$\delta_n=(1+r)^{-a_n},\qquad W_n=\sum_{y=1}^{Y_n}(1+r)^{-(a_n+y)}.$$
 
-$C_n^{\mathrm{inv}}$ 以英镑计，包含在 $n$ 开工的输电支路及储能新增功率、能量容量投资。$C_n^{\mathrm{oper}}$ 为该节点一个代表年的费用。按同一阶段运行序列计算发电、弃风和非自愿切负荷费用，每项 MW 乘 $\Delta t$ 换为 MWh 后按单位费用计价。
+对建设工期为 $L_\ell^{\mathrm L}$、经济寿命为 $T_\ell^{\mathrm L}$、开工资本支出为 $C_\ell^{\mathrm L}$ 的候选输电工程，计及建设期资金时间价值 $(1+r)^{L_\ell^{\mathrm L}}$ 与年固定运维费用 $c_\ell^{\mathrm{LFOM}}$ 后的等额年化费用为
 
-$$
-\begin{aligned}
-C_n^{\mathrm{inv}}
- &=\sum_{ij\in\mathcal L^+} C_{ij}^{\mathrm L}u_{ij,n}^{\mathrm L}
- +\sum_{i,s}\bigl(c_s^{\mathrm P}\Delta\bar P_{s,i,n}+c_s^{\mathrm E}\Delta\bar E_{s,i,n}\bigr),\\
-C_n^{\mathrm{oper}}
- &=\sum_{t=1}^{T}\Delta t\left(
- \sum_g c_g^{\mathrm{gen}}P_{g,n,t}^{\mathrm G}
- +\sum_i c^{\mathrm{curt}}P_{i,n,t}^{\mathrm{curt}}
- +\sum_i c^{\mathrm{shed}}P_{i,n,t}^{\mathrm{shed}}\right).
-\end{aligned}
-$$
+$$A_\ell^{\mathrm L}=C_\ell^{\mathrm L}(1+r)^{L_\ell^{\mathrm L}}\frac{r}{1-(1+r)^{-T_\ell^{\mathrm L}}}+c_\ell^{\mathrm{LFOM}}.$$
 
-$r=0$ 时 $W_n=Y_n$。存在分年施工支付或期末残值的算例可使用经逐年折现的现金流，并对各比较方案采用同一费用范围。以节点发生概率计入每项费用一次。容量衰减使用实际重复次数 $Y_n$，其作用与运行费用折现权重 $W_n$ 分别计算。
+同理，第 $s$ 类储能单位额定功率与单位原始内部能量容量的等额年化费用分别为
 
-#### 2. 开工、在建与投运
+$$a_s^{\mathrm P}=\bigl(c_s^{\mathrm{Pch}}+c_s^{\mathrm{Pdis}}\bigr)(1+r)^{L_s}\frac{r}{1-(1+r)^{-T_s^{\mathrm{life}}}}+c_s^{\mathrm{PFOM}},\qquad
+a_s^{\mathrm E}=c_s^{\mathrm E}(1+r)^{L_s}\frac{r}{1-(1+r)^{-T_s^{\mathrm{life}}}}.$$
 
-$L_{ij}^{\mathrm L}$ 和 $L_s$ 分别为线路和储能技术的建设工期，单位为年。节点 $k$ 开工的工程在 $a_n-a_k\ge L$ 的第一个后续阶段开始时可用。工期为零时可在开工阶段投运。令 $\mathcal K_n(L)=\{k\in\mathcal A_n:a_n-a_k\ge L\}$。对各候选支路及储能容量施加
+对任意投运年份 $c_k=a_k+L_x<Y_{\mathrm{hor}}$，在规划期剩余在运年份内累加折现年金满足等比恒等式
 
-$$\sum_{k\in\mathcal A_n}u_{ij,k}^{\mathrm L}\le1,\qquad
-z_{ij,n}^{\mathrm L}=\sum_{k\in\mathcal K_n(L_{ij}^{\mathrm L})}u_{ij,k}^{\mathrm L},\qquad
-u_{ij,k}^{\mathrm L}\in\{0,1\},$$
+$$\sum_{y=c_k+1}^{Y_{\mathrm{hor}}}(1+r)^{-y}C_x(1+r)^{L_x}\frac{r}{1-(1+r)^{-T_x}}
+=(1+r)^{-a_k}C_x\left[1-\frac{(1+r)^{-(Y_{\mathrm{hor}}-c_k)}-(1+r)^{-T_x}}{1-(1+r)^{-T_x}}\right],$$
 
-$$\bar P_{s,i,n}=\sum_{k\in\mathcal K_n(L_s)}\Delta\bar P_{s,i,k},\qquad
-0\le \Delta\bar P_{s,i,k},\qquad
-\underline D_s\Delta\bar P_{s,i,k}\le \eta_s^{\mathrm{dis}}\Delta\bar E_{s,i,k}\le\overline D_s\Delta\bar P_{s,i,k}.$$
+右侧括号第二项恰好为资产在规划期末 $Y_{\mathrm{hor}}$ 按经济折旧折算的剩余寿命残值比例。因此按在运状态计收等额年金与固定运维费，能够消除不同寿命资产在有限规划期末的截断扭曲，且与 [R001、R004](../03_REFERENCE/Powerlit相关论文本地地址.md) 的目标函数形式保持一致。
 
-$0<\underline D_s\le \overline D_s<\infty$ 为额定交流输出侧的持续放电时长范围，两界相同则得到固定时长。能量增量为非负。分期加装电芯而沿用既有变流器时，需另定义补装投资，并受现有站址和交流侧功率配额约束。基础配置采用同时新增功率和能量的方案。
+集中式输储协同扩建规划以全场景树折现期望系统总成本最小为目标
 
-路径上至多开工一次的约束包括在建工程。根节点开始时假定候选项目均未开工，因此 $L>0$ 时根节点无新增可用容量。若项目日期落在阶段内部，基础模型从下一满足工期的阶段开始纳入容量。可在实际投运年份设置阶段边界以减少时间近似。最后一个阶段开始后才可投运的新增工程不进入当期模型，开工变量固定为零。需要在规划期含已开工工程时，按已知投运年份和剩余现金流将其作为输入。储能可用能量按第 3.6 节计算。
+$$\min J=\sum_{n\in\mathcal N}\pi_n\Bigl[W_n\bigl(C_n^{\mathrm{cap}}+C_n^{\mathrm{oper}}\bigr)+\delta_n C_n^{\mathrm{aug}}\Bigr],$$
 
-#### 3. 母线有功功率平衡与候选交流支路大 M 常数
-
-以支路首端流出为正，$A_{i,\ell}$ 为母线 $i$ 与支路 $\ell$ 的关联矩阵元素。并联支路按回路分别编号。母线功率平衡为
-
-$$
-\sum_{g\in\mathcal G_i}P_{g,n,t}^{\mathrm G}
- +\bar P_{i,n,t}^{\mathrm W}-P_{i,n,t}^{\mathrm{curt}}
- +\sum_s(P_{s,i,n,t}^{\mathrm{dis}}-P_{s,i,n,t}^{\mathrm{ch}})
- -\sum_{\ell\in\mathcal L_0\cup\mathcal L^+}A_{i,\ell}P_{\ell,n,t}
- =P_{i,n,t}^{\mathrm D}-P_{i,n,t}^{\mathrm{shed}}.
-$$
-
-$P^{\mathrm G}$、$P^{\mathrm{curt}}$ 和 $P^{\mathrm{shed}}$ 的下限为零，上限分别为机组最大出力、当时可用风电出力和负荷需求。交流支路的 $x_{ij}$ 用系统功率基准 $S_{\mathrm{base}}$ 上的标幺值。令 $b_{ij}=S_{\mathrm{base}}/x_{ij}$，使相角差乘 $b_{ij}$ 后有功潮流单位为 MW。既有交流支路满足
-
-$$P_{ij,n,t}=b_{ij}(\theta_{i,n,t}-\theta_{j,n,t}),\qquad
--\bar P_{ij}\le P_{ij,n,t}\le\bar P_{ij}.$$
-
-固定一个参考母线相角。候选交流支路 $ij$ 满足
-
-$$-z_{ij,n}^{\mathrm L}\bar P_{ij}\le P_{ij,n,t}\le z_{ij,n}^{\mathrm L}\bar P_{ij},$$
-
-$$-M_{ij}^{-}(1-z_{ij,n}^{\mathrm L})\le P_{ij,n,t}-b_{ij}(\theta_{i,n,t}-\theta_{j,n,t})\le M_{ij}^{+}(1-z_{ij,n}^{\mathrm L}).$$
-
-支路投运时恢复交流支路直流潮流等式。支路尚未投运时潮流为零。若该支路未投运的全部可行状态中，相角差下、上界为 $\underline\Theta_{ij}$、$\overline\Theta_{ij}$，可取 $M_{ij}^{-}=\max(0,b_{ij}\overline\Theta_{ij})$、$M_{ij}^{+}=\max(0,-b_{ij}\underline\Theta_{ij})$；采用真实极值时，两侧分别得到最小的非负有效常数。
-
-任一始终投运的交流路径 $\mathcal P_{ij}$ 给出安全界
-
-$$|\theta_i-\theta_j|\le
- \sum_{\ell\in\mathcal P_{ij}}\bar P_\ell/b_\ell.$$
-
-相邻母线相角差可沿路径相加，绝对值受各支路由有功限值换算的相角差上限之和约束。采用这些非负权重的最短路径，得到所有固定交流路径中最小的上界。用支路未投运条件下的其余网络约束求两个相角差极值，可进一步缩小上界。若固定交流网缺少连接路径，应使用经过论证的母线相角界或求解器的指示约束，并检查各交流孤岛参考角。候选支路自身的传输限额只适用于其投运状态。相关界的推导见 R023、R060。
-
-若英国算例包含可控高压直流联络线，按换流站和通道给定功率限值。无损简化下，线路功率分别计入两端母线的平衡，既有联络线按给定有功范围约束，候选联络线用投运状态启用该约束。交流相角关系仅用于交流支路。
-
-#### 4. 储能运行序列与首末状态
-
-$P^{\mathrm{ch}}$、$P^{\mathrm{dis}}$ 在交流侧计量，$E$ 按设备内部储能量计。对每个节点和技术，在 $t=1,\ldots,T$ 上施加
-
-$$E_{s,i,n,t}=E_{s,i,n,t-1}
- +\left(\eta_s^{\mathrm{ch}}P_{s,i,n,t}^{\mathrm{ch}}-\frac{P_{s,i,n,t}^{\mathrm{dis}}}{\eta_s^{\mathrm{dis}}}\right)\Delta t,$$
-
-$$0\le E_{s,i,n,t}\le\bar E_{s,i,n}\quad(t=0,\ldots,T),\qquad E_{s,i,n,0}=E_{s,i,n,T}.$$
-
-该等式用于连续代表年，约束整年净储能量变化为零。允许求解器在此边界条件下选择年初储能量。给定短事件时应将事件前后的充电或放电时段纳入序列，或明确给定可获得的事件初始储能量。新投运设备若给定充电前为零储能量，应对首次运行年单独设置投运时的储能量和从电网充电的费用。若采用多个相邻的代表时段，按原顺序连接其储能量。分别对每日首末量取相等会取消跨日电量转移。实际连续多年运行应以实测或约定的初始储能量开始并跨年递推，末端条件依其研究用途设定。
-
-令 $h_{s,i,n,t}\in\{0,1\}$ 表示充电状态。$U_i$ 是母线接入容量或设备配置范围给出的有限功率上界，对各阶段有 $\bar P_{s,i,n}\le U_i$。充、放电功率分别服从
+其中在运资产年化费用、代表年运行费用与阶段初电芯补装现值费用分别为
 
 $$
 \begin{aligned}
-0\le P_{s,i,n,t}^{\mathrm{ch}}&\le\bar P_{s,i,n},&
-P_{s,i,n,t}^{\mathrm{ch}}&\le U_i h_{s,i,n,t},\\
-0\le P_{s,i,n,t}^{\mathrm{dis}}&\le\bar P_{s,i,n},&
-P_{s,i,n,t}^{\mathrm{dis}}&\le U_i(1-h_{s,i,n,t}).
+C_n^{\mathrm{cap}}&=\sum_{\ell\in\mathcal L_+^{\mathrm{AC}}\cup\mathcal L_+^{\mathrm{DC}}}A_\ell^{\mathrm L}z_{\ell,n}^{\mathrm L}
++\sum_{i\in\mathcal B}\sum_{s\in\mathcal S}\sum_{k\in\mathcal K_n^{\mathrm{act}}(s)}\bigl(a_s^{\mathrm P}\Delta\bar P_{s,i,k}+a_s^{\mathrm E}\Delta\bar E_{s,i,k}\bigr),\\
+C_n^{\mathrm{oper}}&=\sum_{b\in\mathcal B_{\mathrm{rep}}}\omega_b\sum_{t=1}^{T_b}\Delta t\left(
+\sum_{g\in\mathcal G}c_g^{\mathrm{gen}}P_{g,n,b,t}^{\mathrm G}
++\sum_{i\in\mathcal B}\sum_{s\in\mathcal S}c_s^{\mathrm{thr}}\bigl(P_{s,i,n,b,t}^{\mathrm{ch}}+P_{s,i,n,b,t}^{\mathrm{dis}}\bigr)
++\sum_{i\in\mathcal B}c^{\mathrm{curt}}P_{i,n,b,t}^{\mathrm{curt}}
++\sum_{i\in\mathcal B}c^{\mathrm{shed}}P_{i,n,b,t}^{\mathrm{shed}}
+\right),\\
+C_n^{\mathrm{aug}}&=\sum_{i\in\mathcal B}\sum_{s\in\mathcal S}\sum_{k\in\mathcal K_n^{\mathrm{act}}(s)}c_s^{\mathrm{aug}}\Delta\bar E_{s,i,k,n}^{\mathrm{aug}}.
 \end{aligned}
 $$
 
-该条件用于避免同一设备在同一时段通过充放电损耗吸收电量。若研究明确采用可在一个时间步内先后充放电的功率平均模型，应报告该近似及其对弃风结果的影响。
+在全社会纯资源成本基准下取 $c^{\mathrm{curt}}=0$，北部风电受阻弃电的真实经济损失通过南部高边际成本燃气机组增发 $\sum_g c_g^{\mathrm{gen}}P_{g,n,b,t}^{\mathrm G}$ 自动计入；仅在考核可再生能源强制消纳罚款的灵敏度算例中赋予 $c^{\mathrm{curt}}>0$。
 
-### 3.3 技术可选价值与延建价值
+### 3.3 建设工期滞后、在役批次与对称破除约束
 
-令 $J_{\mathrm{stoch,no-ESS}}^*$ 为禁止新增储能时的最优期望系统成本，$J_{\mathrm{stoch,with-ESS}}^*$ 为允许新增时的最优值。其余输入与约束一致，允许新增方案中保留零新增量，因此
+记 $\mathcal K_n(L)=\{k\in\mathcal A_n\mid a_n-a_k\ge L\}$ 为节点 $n$ 处已完成建设的祖先开工节点集合，储能经济寿命内在役批次集合为 $\mathcal K_n^{\mathrm{act}}(s)=\{k\in\mathcal K_n(L_s)\mid a_n+Y_n-(a_k+L_s)\le T_s^{\mathrm{life}}\}$。候选输电支路与各母线储能容量满足
 
-$$\mathrm{OV}_{\mathrm{ESS}}=J_{\mathrm{stoch,no-ESS}}^*-J_{\mathrm{stoch,with-ESS}}^*\ge0.$$
+$$\sum_{k\in\mathcal A_n}u_{\ell,k}^{\mathrm L}\le 1,\qquad
+z_{\ell,n}^{\mathrm L}=\sum_{k\in\mathcal K_n(L_\ell^{\mathrm L})}u_{\ell,k}^{\mathrm L},\qquad
+u_{\ell,k}^{\mathrm L}\in\{0,1\},\quad\forall\ell\in\mathcal L_+^{\mathrm{AC}}\cup\mathcal L_+^{\mathrm{DC}},$$
 
-该差值包括运行费用降低及输电投资时点、规模或路径变化。单独报告两方案的线路开工和投运时点及按路径分解的费用，才能判断哪些线路延后。若另需度量适应未来信息的价值，可在同一场景树上以允许储能的预定投资计划对比允许按节点信息调整的投资计划。两方案具有相同的运行信息与资源约束。在均值路径上求得的投资方案，应在原场景树上固定相应决策并重新计算费用后再作比较。均值路径的目标值采用不同的输入，无法由其与随机方案的差值单独识别等待价值。
+$$\bar P_{s,i,n}=\sum_{k\in\mathcal K_n^{\mathrm{act}}(s)}\Delta\bar P_{s,i,k},\qquad
+\Delta\bar P_{s,i,k}\ge 0,\qquad
+\underline D_s\Delta\bar P_{s,i,k}\le\eta_s^{\mathrm{dis}}\varepsilon_s^{\mathrm{EoL}}\Delta\bar E_{s,i,k},\qquad
+\eta_s^{\mathrm{dis}}\Delta\bar E_{s,i,k}\le\overline D_s\Delta\bar P_{s,i,k}.$$
 
-### 3.4 连续阻塞所需储能量与成本交叉
+上式倒数第二项要求储能即使退化至健康度下限 $\varepsilon_s^{\mathrm{EoL}}$ 时，其交流侧额定功率连续放电时长仍不低于技术或政策下限 $\underline D_s$。对连接相同首末母线且参数相同的多回并联候选线路 $\ell_1,\ell_2$，施加对称破除不等式
 
-对只有一条送出联络线的两母线系统，设联络线在时间集合 $\mathcal I=\{t_1,\ldots,t_2\}$ 内按给定方向满载，阻塞时长 $H=|\mathcal I|\Delta t$，送端有 $\Delta P_{ij,t}>0$ MW 风电待吸收。假定当地没有其他负荷或出力调节可替代这部分充电，储能需满足
+$$u_{\ell_2,n}^{\mathrm L}\le\sum_{k\in\mathcal A_n}u_{\ell_1,k}^{\mathrm L},$$
 
-$$\bar P_s\ge \max_{t\in\mathcal I}\Delta P_{ij,t},\qquad
-\bar E_s-E_{s,t_1-1}\ge\eta_s^{\mathrm{ch}}\sum_{t\in\mathcal I}\Delta P_{ij,t}\Delta t.$$
+消去分支定界树中的等价排列解。若某节点开工的新建工程满足 $a_n+L\ge Y_{\mathrm{hor}}$，其开工变量直接固定为零。
 
-若受端有 $\Delta P_{ij,t}$ MW 未供负荷需要由本地储能支撑，功率下界相同，事件开始时的储能量须满足 $E_{s,t_1-1}\ge\sum_{t\in\mathcal I}\Delta P_{ij,t}\Delta t/\eta_s^{\mathrm{dis}}$。完整运行序列还应满足事件后的放电或回充条件。
+### 3.4 母线有功平衡、紧大 $M$ 直流潮流与跨区断面约束
 
-下式的 $\mathrm{BESS}$ 表示比较中的锂离子电池技术，$\mathrm{LDES}$ 表示长时储能技术。对相同内部能量与功率比 $D=\Delta\bar E_s/\Delta\bar P_s$，单位功率初始造价为 $c_s^{\mathrm P}+c_s^{\mathrm E}D$。在 $c_{\mathrm{LDES}}^{\mathrm P}>c_{\mathrm{BESS}}^{\mathrm P}$ 且 $c_{\mathrm{BESS}}^{\mathrm E}>c_{\mathrm{LDES}}^{\mathrm E}$ 时，造价相等的能量功率比为
+对任意节点 $n$、代表块 $b$、时段 $t$ 与母线 $i\in\mathcal B$，母线有功功率平衡方程为
 
-$$D^*=\frac{c_{\mathrm{LDES}}^{\mathrm P}-c_{\mathrm{BESS}}^{\mathrm P}}{c_{\mathrm{BESS}}^{\mathrm E}-c_{\mathrm{LDES}}^{\mathrm E}}.$$
+$$\sum_{g\in\mathcal G_i}P_{g,n,b,t}^{\mathrm G}
++\bigl(\bar P_{i,n,b,t}^{\mathrm W}-P_{i,n,b,t}^{\mathrm{curt}}\bigr)
++\sum_{s\in\mathcal S}\bigl(P_{s,i,n,b,t}^{\mathrm{dis}}-P_{s,i,n,b,t}^{\mathrm{ch}}\bigr)
+-\sum_{\ell\in\mathcal L_0^{\mathrm{AC}}\cup\mathcal L_+^{\mathrm{AC}}\cup\mathcal L_0^{\mathrm{DC}}\cup\mathcal L_+^{\mathrm{DC}}}A_{i,\ell}P_{\ell,n,b,t}
+=P_{i,n,b,t}^{\mathrm D}-P_{i,n,b,t}^{\mathrm{shed}},$$
 
-额定交流端持续放电时长为 $\eta_s^{\mathrm{dis}}D$。对于任意时变阻塞，所需 $D$ 由超出输电能力的累计电量、功率峰值、效率和事件前的储能量共同确定。采用相同效率、相同初始可用空间和矩形阻塞功率时，可以将 $H$ 换算为对应的能量功率比。造价交叉只比较给定功率和能量比例下的支出。技术选择和延建仍需比较储能运行、弃风或切负荷费用与线路支出。
+$$0\le P_{g,n,b,t}^{\mathrm G}\le\bar P_{g,n}^{\mathrm G},\qquad
+0\le P_{i,n,b,t}^{\mathrm{curt}}\le\bar P_{i,n,b,t}^{\mathrm W},\qquad
+0\le P_{i,n,b,t}^{\mathrm{shed}}\le P_{i,n,b,t}^{\mathrm D}.$$
 
-**两节点两阶段手算。** 该例采用零建设工期、单位效率、零衰减与零折现，且仅计第 1 阶段储能减少的弃风费用。候选支路投资为 160 百万英镑，既有联络线第 1 阶段阻塞损失 90 百万英镑。第 2 阶段两分支各以 $0.5$ 概率发生，未建线路时的损失为 500 和 0 百万英镑。两类储能功率单价分别为 0.06 和 0.20 百万英镑/MW，能量单价分别为 0.06 和 0.015 百万英镑/MWh，故 $D^*=3.11$ h。过剩风电为 200 MW，序列中另设足够的无阻塞时段供送端储能放电。每种技术可按事件时长定容，弃风费用随剩余弃风电量线性变化。
+既有交流支路 $\ell=(i,j)\in\mathcal L_0^{\mathrm{AC}}$ 采用 $b_{ij}=S_{\mathrm{base}}/x_{ij}$ 建立直流潮流与容量限额
 
-| 单次阻塞时长 | 事件电量 | 无储能成本 | 仅允许锂电池的成本及期权价值 | 仅允许长时技术的成本及期权价值 |
+$$P_{\ell,n,b,t}=b_{ij}\bigl(\theta_{i,n,b,t}-\theta_{j,n,b,t}\bigr),\qquad
+-\bar P_\ell\le P_{\ell,n,b,t}\le\bar P_\ell.$$
+
+候选交流支路 $\ell=(i,j)\in\mathcal L_+^{\mathrm{AC}}$ 采用析取大 $M$ 约束
+
+$$-z_{\ell,n}^{\mathrm L}\bar P_\ell\le P_{\ell,n,b,t}\le z_{\ell,n}^{\mathrm L}\bar P_\ell,\qquad
+-M_{ij}^-\bigl(1-z_{\ell,n}^{\mathrm L}\bigr)\le P_{\ell,n,b,t}-b_{ij}\bigl(\theta_{i,n,b,t}-\theta_{j,n,b,t}\bigr)\le M_{ij}^+\bigl(1-z_{\ell,n}^{\mathrm L}\bigr).$$
+
+当既有交流网连通时，沿连接母线 $i,j$ 的最短电抗限额比路径 $\mathcal P_{ij}\subseteq\mathcal L_0^{\mathrm{AC}}$ 计算紧上界 $M_{ij}^-=M_{ij}^+=b_{ij}\sum_{e\in\mathcal P_{ij}}\bar P_e/b_e$，推导依据见 [R023、R060](../03_REFERENCE/Powerlit相关论文本地地址.md)。既有与候选可控高压直流联络线不耦合交流母线相角，仅施加有功输送上下界
+
+$$-\bar P_m\le P_{m,n,b,t}\le\bar P_m\quad(\forall m\in\mathcal L_0^{\mathrm{DC}}),\qquad
+-z_{m,n}^{\mathrm L}\bar P_m\le P_{m,n,b,t}\le z_{m,n}^{\mathrm L}\bar P_m\quad(\forall m\in\mathcal L_+^{\mathrm{DC}}).$$
+
+针对由多回交流线路共同受故障后热稳定与暂态稳定限制的跨区输电断面，以英国苏格兰至英格兰 B6 断面为例，对断面组成集合 $\mathcal L_{\mathrm{B6}}$ 施加合流安全限额
+
+$$-\bar F_{\mathrm{B6},n}\le\sum_{\ell\in\mathcal L_{\mathrm{B6}}}P_{\ell,n,b,t}\le\bar F_{\mathrm{B6},n},\qquad
+\bar F_{\mathrm{B6},n}=\bar F_{\mathrm{B6},0}+\sum_{\ell\in\mathcal L_+^{\mathrm{AC}}\cap\mathcal L_{\mathrm{B6}}}\Delta\bar F_\ell z_{\ell,n}^{\mathrm L},$$
+
+而与 B6 交流断面并联运行的既有 Western HVDC 及候选 Eastern Green Link 海底高压直流工程则按各自独立可控通道变量 $P_{m,n,b,t}$ 计入南北功率输送。
+
+### 3.5 线性运行层充放电互补条件与事后对偶核验
+
+对任意节点 $n$、母线 $i$、储能类型 $s$ 与运行点 $(b,t)$，施加连续线性运行约束
+
+$$E_{s,i,n,b,t}=E_{s,i,n,b,t-1}+\left(\eta_s^{\mathrm{ch}}P_{s,i,n,b,t}^{\mathrm{ch}}-\frac{P_{s,i,n,b,t}^{\mathrm{dis}}}{\eta_s^{\mathrm{dis}}}\right)\Delta t,$$
+
+$$0\le E_{s,i,n,b,t}\le\bar E_{s,i,n},\qquad E_{s,i,n,b,0}=E_{s,i,n,b,T_b},$$
+
+$$P_{s,i,n,b,t}^{\mathrm{ch}}\ge 0,\qquad P_{s,i,n,b,t}^{\mathrm{dis}}\ge 0,\qquad
+P_{s,i,n,b,t}^{\mathrm{ch}}+P_{s,i,n,b,t}^{\mathrm{dis}}\le\bar P_{s,i,n}.$$
+
+当采用跨季节多代表周联合建模长时跨周储能时，可按 [R034](../03_REFERENCE/Powerlit相关论文本地地址.md) 将 $E_{s,i,n,b,t}$ 拆分为周内循环偏差与跨周宏观储能量状态以衔接全年序列。
+
+记母线有功平衡约束的对偶乘子为 $\lambda_{i,n,b,t}$。对固定投资状态下的线性运行子问题写出拉格朗日驻点条件可知，若同一时刻出现严格同充同放 $P_{s,i,n,b,t}^{\mathrm{ch}}>0$ 且 $P_{s,i,n,b,t}^{\mathrm{dis}}>0$，消去储能量状态对偶变量后必须满足
+
+$$\lambda_{i,n,b,t}\le -c_s^{\mathrm{thr}}\frac{1+\eta_s^{\mathrm{rt}}}{1-\eta_s^{\mathrm{rt}}}.$$
+
+在基准设置 $c^{\mathrm{curt}}=0$ 且 $c_s^{\mathrm{thr}}>0$ 下，具备可弃风电源或常规可调机组的母线均满足 $\lambda_{i,n,b,t}\ge 0$，上式恒不成立，因此充放电互补 $P_{s,i,n,b,t}^{\mathrm{ch}}P_{s,i,n,b,t}^{\mathrm{dis}}=0$ 在连续线性松弛下严格精确成立，见 [R085、R086](../03_REFERENCE/Powerlit相关论文本地地址.md)。对于多节点环网中受电抗耦合影响在极端阻塞时刻偶发负节点边际电价的无风电负荷母线，以 $\eta_{\mathrm{BESS}}^{\mathrm{rt}}=0.9025$、$c_{\mathrm{BESS}}^{\mathrm{thr}}=1\text{ £/MWh}$ 计，仅当 $\lambda_{i,n,b,t}\le -19.5\text{ £/MWh}$ 时才可能触发同充同放。求解器完成无二进制运行层优化后，自动逐时段检查并统计 $\min(P_{s,i,n,b,t}^{\mathrm{ch}},P_{s,i,n,b,t}^{\mathrm{dis}})>10^{-4}\text{ MW}$ 的样本数；若存在越限点，仅针对触发的极少数四元组 $(s,i,n,b,t)$ 惰性添加互斥约束并复算，从而避免百万量级二进制变量进入主模型。
+
+### 3.6 分批次容量动态衰减、退役下界与站内补装方程
+
+对节点 $n$ 处在役的每个储能投运批次 $k\in\mathcal K_n^{\mathrm{act}}(s)$，记其首次达到建设工期投运的祖先节点为 $n_{\mathrm{comm}}(k)=\arg\min\{m\in\mathcal A_n\mid a_m-a_k\ge L_s\}$。批次 $k$ 在阶段 $n$ 内的等效内部吞吐电量 $Q_{s,i,k,n}\ge 0$ 与站级总吞吐电量满足
+
+$$Q_{s,i,n}=\frac{Y_n}{2}\sum_{b\in\mathcal B_{\mathrm{rep}}}\omega_b\sum_{t=1}^{T_b}
+\left(\eta_s^{\mathrm{ch}}P_{s,i,n,b,t}^{\mathrm{ch}}+\frac{P_{s,i,n,b,t}^{\mathrm{dis}}}{\eta_s^{\mathrm{dis}}}\right)\Delta t,\qquad
+\sum_{k\in\mathcal K_n^{\mathrm{act}}(s)}Q_{s,i,k,n}=Q_{s,i,n}.$$
+
+在役批次 $k$ 的阶段初可用容量 $\bar E_{s,i,k,n}^{\mathrm{beg}}$ 与阶段末可用容量 $\bar E_{s,i,k,n}^{\mathrm{end}}$ 按以下线性方程递推
+
+$$
+\bar E_{s,i,k,n}^{\mathrm{beg}}=
+\begin{cases}
+\Delta\bar E_{s,i,k}, & n=n_{\mathrm{comm}}(k),\\
+\bar E_{s,i,k,p(n)}^{\mathrm{end}}+\Delta\bar E_{s,i,k,n}^{\mathrm{aug}}, & n\neq n_{\mathrm{comm}}(k),
+\end{cases}
+$$
+
+$$\bar E_{s,i,k,n}^{\mathrm{end}}=\bar E_{s,i,k,n}^{\mathrm{beg}}-\gamma_s^{\mathrm{cal}}Y_n\Delta\bar E_{s,i,k}-\gamma_s^{\mathrm{cyc}}Q_{s,i,k,n},$$
+
+$$\varepsilon_s^{\mathrm{EoL}}\Delta\bar E_{s,i,k}\le\bar E_{s,i,k,n}^{\mathrm{end}}\le\bar E_{s,i,k,n}^{\mathrm{beg}}\le\Delta\bar E_{s,i,k},\qquad
+\Delta\bar E_{s,i,k,n}^{\mathrm{aug}}\ge 0.$$
+
+站级运行层在阶段 $n$ 内采用在役各批次初末可用容量的梯形均值
+
+$$\bar E_{s,i,n}=\sum_{k\in\mathcal K_n^{\mathrm{act}}(s)}\frac{\bar E_{s,i,k,n}^{\mathrm{beg}}+\bar E_{s,i,k,n}^{\mathrm{end}}}{2}.$$
+
+上述分批次线性公式兼具三项性质。第一，逐小时运行变量无需携带批次索引 $k$，每个状态节点仅增加 $|\mathcal K_n^{\mathrm{act}}(s)|\le 3$ 个标量容量变量，计算开销可忽略。第二，健康度下界 $\varepsilon_s^{\mathrm{EoL}}\in[0.75,0.80]$ 约束锂电池在掉入非线性急剧老化区前必须通过站内补装电芯 $\Delta\bar E_{s,i,k,n}^{\mathrm{aug}}$ 恢复容量，补装复用既有变流器与并网间隔，仅支付电芯单价 $c_s^{\mathrm{aug}}$；抽水蓄能与压缩空气等机械长时储能取 $\gamma_{\mathrm{LDES}}^{\mathrm{cyc}}\approx 0$。第三，当批次服役年限超过 $T_s^{\mathrm{life}}$ 时自动移出 $\mathcal K_n^{\mathrm{act}}(s)$，完全消除已退役批次对后续新建批次的跨期误扣。
+
+---
+
+## 四、核心解析命题与工程机理推导
+
+### 4.1 交流侧充放电效率非对称与全周期造价交叉时长
+
+考虑单次持续时长为 $H$ 小时的连续阻塞事件，峰值受阻功率为 $\Delta P>0$。在送端风电母线，为在连续 $H$ 小时内全额吸收 $\Delta P$ 的交流侧过剩风电，所需额定充电功率为 $\Delta\bar P_s=\Delta P$，所需内部可用能量空间为 $\Delta\bar E_s=\eta_s^{\mathrm{ch}}\Delta P H$；吸收的电量在非阻塞时段以往返效率 $\eta_s^{\mathrm{rt}}=\eta_s^{\mathrm{ch}}\eta_s^{\mathrm{dis}}$ 送出以顶替受端边际成本为 $c_{\mathrm{rep}}$ 的燃气机组，设每年发生 $m_{\mathrm{ev}}$ 次同类事件，计入电池折现补装乘子 $\rho_{\mathrm{deg}}\ge 0$ 后，送端单位交流功率等效年净成本相等的临界持续受阻时长 $H_{\mathrm{abs}}^*$ 为
+
+$$H_{\mathrm{abs}}^*=\frac{a_{\mathrm{LDES}}^{\mathrm P}-a_{\mathrm{BESS}}^{\mathrm P}}
+{(1+\rho_{\mathrm{deg}})a_{\mathrm{BESS}}^{\mathrm E}\eta_{\mathrm{BESS}}^{\mathrm{ch}}-a_{\mathrm{LDES}}^{\mathrm E}\eta_{\mathrm{LDES}}^{\mathrm{ch}}
+-m_{\mathrm{ev}}c_{\mathrm{rep}}\bigl(\eta_{\mathrm{BESS}}^{\mathrm{rt}}-\eta_{\mathrm{LDES}}^{\mathrm{rt}}\bigr)}.$$
+
+在受端负荷母线，为在连续 $H$ 小时内维持 $\Delta P$ 的交流侧顶峰放电出力以消除非自愿切负荷，所需内部可用能量为 $\Delta\bar E_s=\Delta P H/\eta_s^{\mathrm{dis}}$；两类技术减少相同的切负荷损失，设非阻塞谷段回充电价均值为 $c_{\mathrm{chg}}$，受端保供临界持续时长 $H_{\mathrm{sup}}^*$ 为
+
+$$H_{\mathrm{sup}}^*=\frac{a_{\mathrm{LDES}}^{\mathrm P}-a_{\mathrm{BESS}}^{\mathrm P}}
+{\dfrac{(1+\rho_{\mathrm{deg}})a_{\mathrm{BESS}}^{\mathrm E}}{\eta_{\mathrm{BESS}}^{\mathrm{dis}}}-\dfrac{a_{\mathrm{LDES}}^{\mathrm E}}{\eta_{\mathrm{LDES}}^{\mathrm{dis}}}
++m_{\mathrm{ev}}c_{\mathrm{chg}}\left(\dfrac{1}{\eta_{\mathrm{BESS}}^{\mathrm{rt}}}-\dfrac{1}{\eta_{\mathrm{LDES}}^{\mathrm{rt}}}\right)}.$$
+
+当分母为正时，受阻时长 $H$ 低于临界值时锂离子电池年化总成本更低，高于临界值时长时储能年化总成本更低。代入英国 2025 年典型参数 $r=3.5\%$，锂电池取 $c_{\mathrm{BESS}}^{\mathrm P}=120\text{ £/kW}$、$c_{\mathrm{BESS}}^{\mathrm E}=150\text{ £/kWh}$、$T_{\mathrm{BESS}}^{\mathrm{life}}=15\text{ 年}$、$L_{\mathrm{BESS}}=0\text{ 年}$、$\eta_{\mathrm{BESS}}^{\mathrm{ch}}=\eta_{\mathrm{BESS}}^{\mathrm{dis}}=0.95$，压缩空气类长时储能取 $c_{\mathrm{LDES}}^{\mathrm P}=850\text{ £/kW}$、$c_{\mathrm{LDES}}^{\mathrm E}=35\text{ £/kWh}$、$T_{\mathrm{LDES}}^{\mathrm{life}}=35\text{ 年}$、$L_{\mathrm{LDES}}=2\text{ 年}$、$\eta_{\mathrm{LDES}}^{\mathrm{ch}}=0.82$、$\eta_{\mathrm{LDES}}^{\mathrm{dis}}=0.85$。仅比较年化资本与固定运维时，$H_{\mathrm{abs}}^*=3.79\text{ h}$，$H_{\mathrm{sup}}^*=3.57\text{ h}$；计入锂电池 $\rho_{\mathrm{deg}}=0.25$ 的中期电芯补装现值比例后，临界时长分别下移至 $2.95\text{ h}$ 与 $2.75\text{ h}$。若长时技术替换为低往返效率氢储能 $\eta_{\mathrm{ch}}=0.70,\eta_{\mathrm{dis}}=0.55$，送端往返损耗惩罚项增大，临界时长右移至 $7\text{ h}$ 以上，定量表明高效率机械或液流长时储能与氢储能在延缓建线任务中的适用时长区间截然不同。
+
+### 4.2 命题 1 两母线含建设工期延缓建线期权价值的闭式判据
+
+考虑由阶段 1 $[0,Y_1)$、阶段 2 $[Y_1,Y_1+Y_2)$ 与阶段 3 $[Y_1+Y_2,Y_{\mathrm{hor}})$ 构成的三阶段两母线送受端系统。阶段 1 既有断面满足输电需求；阶段 2 以概率 $p\in(0,1)$ 进入高增长分支并在无扩建时每年产生未缓解阻塞损失 $L_{\mathrm{hi}}$，以概率 $1-p$ 进入零阻塞低增长分支。候选输电线路年化费用为 $A^{\mathrm L}$，建设工期恰好跨越 1 个规划阶段 $L^{\mathrm L}=Y_1=Y_2$，投运后完全消除阻塞；候选储能建设工期为零，在高增长分支阶段 2 部署功率 $\Delta P$ 与对应时长容量即可消除阶段 2 施工窗口期阻塞，其全周期折现净成本记为 $S_s(H)=(a_s^{\mathrm P}\Delta P+a_s^{\mathrm E}\Delta\bar E_s(H))(W_2+W_3)+C_{s,\mathrm{loss}}(H)W_2$。
+
+1. 禁止配置储能时，提前在根节点 1 开工建线的期望成本为 $J_{\mathrm{pre}}=A^{\mathrm L}(W_2+W_3)$，等待至节点 2 高增长分支再开工建线的期望成本为 $J_{\mathrm{wait}}=p(L_{\mathrm{hi}}W_2+A^{\mathrm L}W_3)$。当且仅当
+   $$L_{\mathrm{hi}}>A^{\mathrm L}\frac{W_2+(1-p)W_3}{pW_2}$$
+   时，无储能规划被迫在根节点 1 提前建线，最优无储能成本 $J_{\mathrm{stoch,no-ESS}}^*=A^{\mathrm L}(W_2+W_3)$。
+2. 允许配置异构储能时，规划者在根节点 1 选择等待，仅在节点 2 高增长分支同时开工新建线路并投运快速储能度过阶段 2 的 5 年施工窗口期，系统期权价值闭式解为
+   $$\mathrm{OV}_{\mathrm{ESS}}=\max\Bigl\{0,\;\min\bigl\{A^{\mathrm L}(W_2+(1-p)W_3),\;pL_{\mathrm{hi}}W_2\bigr\}-p\min_{s\in\mathcal S}S_s(H)\Bigr\}.$$
+3. 期权价值存在与储能造价无关的理论上限 $\overline{\mathrm{OV}}=A^{\mathrm L}(W_2+(1-p)W_3)$，由规避低增长分支概率 $1-p$ 下的线路搁浅成本与推迟高增长分支阶段 2 年金支出两部分组成；随着线路建设工期窗口 $W_2$ 拉长，锂电池循环吞吐与补装成本斜率增大，最优过渡技术由短时锂电切换为长时储能，继续延长 $H$ 直至 $\min_s S_s(H)$ 超过阈值后，$\mathrm{OV}_{\mathrm{ESS}}$ 降为零并恢复根节点提前建线。
+
+**含工期三阶段算术校核。** 取 $r=3.5\%$，$Y_1=5\text{ 年}$，$Y_2=5\text{ 年}$，$Y_3=15\text{ 年}$，折现权重为 $W_1=4.5151$、$W_2=3.8016$、$W_3=8.1649$。取高增长概率 $p=0.45$，500 MW 跨区通道年化费用 $A^{\mathrm L}=50.0\text{ 百万英镑/年}$，受端尖峰缺口未缓解损失 $L_{\mathrm{hi}}=260.0\text{ 百万英镑/年}$，谷段回充基准电费每年 $13.5/\eta_s^{\mathrm{rt}}\text{ 百万英镑}$。无储能提前建线成本 $J_{\mathrm{pre}}=598.32\text{ 百万英镑}$，无储能等待成本 $J_{\mathrm{wait}}=628.49\text{ 百万英镑}$，故 $J_{\mathrm{stoch,no-ESS}}^*=598.32\text{ 百万英镑}$。
+
+| 单次阻塞持续时长 $H$ | 无储能最优成本 | 仅允许锂离子电池的总成本与期权价值 | 仅允许长时储能的总成本与期权价值 | 最优根节点与阶段 2 决策 |
 | --- | --- | --- | --- | --- |
-| 2 h | 400 MWh | 160 百万英镑 | 116、44 百万英镑 | 126、34 百万英镑 |
-| 8 h | 1,600 MWh | 160 百万英镑 | 160、0 百万英镑 | 144、16 百万英镑 |
+| $2.0\text{ h}$ | $598.32\text{ 百万英镑}$ | $340.38$、$257.94\text{ 百万英镑}$ | $377.60$、$220.72\text{ 百万英镑}$ | 根节点等待，高增长分支投运 $2\text{ h}$ 锂电池并开工建线 |
+| $8.0\text{ h}$ | $598.32\text{ 百万英镑}$ | $612.46$、$0.00\text{ 百万英镑}$ | $415.61$、$182.71\text{ 百万英镑}$ | 根节点等待，高增长分支投运 $8\text{ h}$ 长时储能并开工建线 |
 
-无储能若等待，期望支出为 $90+0.5\times160=170$ 百万英镑，故第 1 阶段建线。允许储能等待时，期望线路支出为 80 百万英镑，另计配储和剩余弃风费用。2 h 工况下两技术全额吸收需 36、46 百万英镑。8 h 工况下全额吸收需 108、64 百万英镑，锂电池的单位电量成本高于减少的弃风费用。采用线性成本时，部分吸收的费用介于零吸收和全额吸收之间。2 h 行允许长时技术的成本参数在 2 h 设计上用于计算，属于造价对照。应用 Ofgem 资格条件的英国政策算例另用规定的时长约束。
+### 4.3 命题 2 环网潮流重分布及储能与新建支路的替代互补判据
 
-### 3.5 送受端布局与环网潮流
+在连通交流环网中固定参考母线，记降阶节点电抗矩阵为 $\mathbf X=\mathbf B_{\mathrm{red}}^{-1}$，既有受限瓶颈支路 $\ell=(u,v)$ 的关联列向量为 $\mathbf e_\ell=\mathbf e_u-\mathbf e_v$，初始功率转移分布因子为 $\varphi_{\ell,k}=b_\ell\mathbf e_\ell^\top\mathbf X\mathbf e_k$。
 
-在单联络线满载外送的工况，送端储能充电可吸收当地过剩风电，受端储能放电可补充本地供电。可吸收或供给的电量同时受本地储能量状态、额定功率和后续调度条件限制。多节点环网应计算相同拓扑和有功平衡方式下，改变某母线净注入引起的各受限支路潮流变化，再检查其余支路余量。固定拓扑下可参考功率转移分布因子。
+1. 在拓扑固定阶段，母线 $k$ 储能净放电功率增加 $\Delta P_k>0$ 且由参考母线平衡时，瓶颈支路 $\ell$ 的有功潮流变化量为 $\Delta P_\ell=\varphi_{\ell,k}\Delta P_k$。若受端枢纽母线 $k$ 满足 $\varphi_{\ell,k}<0$ 且输电方向以正流向满载，母线 $k$ 储能放电同时承担本地供电并按 $|\varphi_{\ell,k}|$ 比例扣减瓶颈支路潮流，从而释放与瓶颈支路并联的其余未饱和通道输电裕度；缓解单位 MW 支路过载所需的储能额定功率与 $1/|\varphi_{\ell,k}|$ 成正比。
+2. 当候选交流支路 $m=(i,j)$ 建成投运、串联电纳为 $b_m$、关联向量为 $\mathbf e_m=\mathbf e_i-\mathbf e_j$ 时，由矩阵求逆引理可得投运后瓶颈支路 $\ell$ 对母线 $k$ 的新功率转移分布因子为
+   $$\varphi'_{\ell,k}=\varphi_{\ell,k}-\frac{b_m\bigl(b_\ell\mathbf e_\ell^\top\mathbf X\mathbf e_m\bigr)\bigl(\mathbf e_m^\top\mathbf X\mathbf e_k\bigr)}{1+b_m\mathbf e_m^\top\mathbf X\mathbf e_m}.$$
+   由于 $\mathbf X$ 正定，分母 $1+b_m\mathbf e_m^\top\mathbf X\mathbf e_m>1$ 恒成立。当新建支路 $m$ 与瓶颈支路 $\ell$ 同向分担潮流使得 $|\varphi'_{\ell,k}|<|\varphi_{\ell,k}|$ 时，新建线路削弱母线 $k$ 储能的潮流疏解灵敏度，二者表现为跨期替代关系；当新建支路增强上游电源汇集能力使得 $|\varphi'_{\ell,k}|>|\varphi_{\ell,k}|$ 时，新建线路放大母线 $k$ 储能对下游断面的调节作用，二者表现为协同互补关系。
 
-$\sigma_{\mathrm W}$ 与 $\sigma_{\mathrm D}$ 表示风电装机和用电负荷在场景树中相对基准的波动幅度。算例改变其取值并报告送端与受端新增容量、弃风、切负荷以及线路时间。两者的比例可用于设计灵敏度分析，最优布局还取决于概率、阻塞方向、相邻支路限额和单位费用。离散建线可使最优方案随参数跨过临界值而改变。
+### 4.4 英国统一批发电价双层对照模型与命题 3 选址损失分解
 
-### 3.6 储能容量衰减与施工期运行
+英国批发电力市场实行全国单一电价区出清，同时通过基于直流潮流边际增量传输成本法计算的输电网络使用费 $\tau_{z(i)}^{\mathrm{TNUoS}}$ 及各变电站并网工程费 $c_i^{\mathrm{conn}}$ 提供长期区位价格信号，政策规则见 [P01、R018、R063](../03_REFERENCE/Powerlit相关论文本地地址.md)。为在不预设外部人为电价序列的前提下刻画商业选址行为，建立两步福利等价评估模型。
 
-对于节点 $n$ 内连续运行 $Y_n$ 次的代表年，定义内部等效吞吐电量
+**第一步 单母线统一出清与分区收费商业选址子问题。** 删去内部交流支路与跨区断面潮流限额，仅保留全国总有功平衡方程，并在目标函数中纳入商业投资者面对的分区输电网络使用费 $C_n^{\mathrm{tar}}$ 与并网工程费 $C_n^{\mathrm{conn}}$
 
-$$Q_{s,i,n}=\frac{Y_n}{2}\sum_{t=1}^{T}
- \left(\eta_s^{\mathrm{ch}}P_{s,i,n,t}^{\mathrm{ch}}
- +\frac{P_{s,i,n,t}^{\mathrm{dis}}}{\eta_s^{\mathrm{dis}}}\right)\Delta t.$$
+$$C_n^{\mathrm{tar}}=\sum_{i\in\mathcal B}\sum_{s\in\mathcal S_{\mathrm{mkt}}}\tau_{z(i)}^{\mathrm{TNUoS}}\bar P_{s,i,n},\qquad
+C_n^{\mathrm{conn}}=\sum_{i\in\mathcal B}\sum_{s\in\mathcal S_{\mathrm{mkt}}}c_i^{\mathrm{conn}}\Delta\bar P_{s,i,n},$$
 
-以内部充入与放出电量之和的一半计量。首末储能量相等时，该值等于累积内部放出电量，也等于累积内部充入电量。$\gamma_s^{\mathrm{cyc}}\ge0$ 的单位为 MWh 容量损失/MWh 吞吐电量。$\gamma_s^{\mathrm{cal}}\ge0$ 为原始投运能量容量的单位年损失率。令 $N_{s,i,n}=\sum_{k\in\mathcal K_n(L_s)}\Delta\bar E_{s,i,k}$ 为当前已投运各批次原始能量容量之和。设 $N_{s,i,0}=\bar E_{s,i,0}^{\mathrm{end}}=0$ 表示根节点之前无新增储能。阶段初、末可用能量容量满足
+$$\sum_{i\in\mathcal B}P_{i,n}^{\mathrm{stor}}\le\bar P_i^{\mathrm{bay}}\quad\text{或按母线约束}\quad\sum_{s\in\mathcal S}\bar P_{s,i,n}\le\bar P_i^{\mathrm{bay}}.$$
 
-$$
-\begin{aligned}
-\bar E_{s,i,n}^{\mathrm{beg}}&=\bar E_{s,i,p(n)}^{\mathrm{end}}
-       +N_{s,i,n}-N_{s,i,p(n)},\\
-\bar E_{s,i,n}^{\mathrm{end}}&=\bar E_{s,i,n}^{\mathrm{beg}}-
-       \gamma_s^{\mathrm{cal}}Y_n N_{s,i,n}-\gamma_s^{\mathrm{cyc}}Q_{s,i,n},\\
-0&\le\bar E_{s,i,n}^{\mathrm{end}}\le \bar E_{s,i,n}^{\mathrm{beg}},\qquad
-\bar E_{s,i,n}=\bar E_{s,i,n}^{\mathrm{end}}.
-\end{aligned}
-$$
+由凸线性规划强对偶定理可知，最小化包含 $C_n^{\mathrm{tar}}$ 与 $C_n^{\mathrm{conn}}$ 的单母线全系统成本，在数学上等价于各母线价格接受型储能投资者面对由模型自身机组边际成本生成的全国统一出清电价 $\lambda_{n,b,t}^{\mathrm{uncon}}$ 最大化套利净现值。统一电价下各母线单位功率套利毛利相同，商业投资按综合区位成本系数 $\kappa_{i,n}=W_n\tau_{z(i)}^{\mathrm{TNUoS}}+\delta_n c_i^{\mathrm{conn}}$ 由低到高依次填满母线并网配额 $\bar P_i^{\mathrm{bay}}$；同一收费分区内存在并列母线时按可用接入容量比例分配并报告成本上下界。由于苏格兰北部发电端 $\tau_{z(i)}^{\mathrm{TNUoS}}$ 为高额正值而英格兰南部负荷中心为负值或低值，纯商业优化结果自然驱动短时电池向南部母线集聚。
 
-根节点取 $p(1)=0$。本阶段运行统一采用期末可用容量，因阶段内容量随老化递减，该约束使重复的代表年在该阶段的各年份均满足容量上限。阶段末非负约束也用于叶节点，累计容量损失至多扣完该阶段可用容量，后续投运的电芯只增加后续阶段容量。按最长服役龄检查各批次日历保有率以及参数标定范围。基础模型假定同类已投运电芯的剩余能量容量可在站内合计，采用相同单位吞吐电量衰减系数和恒定额定功率。若寿命终点会在规划期内达到，应按批次加入退出和更换时间，或缩短阶段重新计算。固定系数忽略循环深度、温度和荷电状态对老化速率的改变，相关标定和对照方法见 R010、R015、R026 与 R066。
+**第二步 受限电网回代重优化与两组政策对照。** 将第一步求得的储能选址定容方案固定代入含全部交流潮流、B6 断面与高压直流约束的主模型，重新优化输电线路开工时点与系统运行，剔除属于转移支付的 $C_n^{\mathrm{tar}}$ 后核算真实全系统总成本。算例并行设置两组市场与政策对照方案。
+- **方案 M1 纯商业统一电价基准** 允许商业子问题在 $\mathcal S_{\mathrm{mkt}}=\{\mathrm{BESS},\mathrm{LDES}\}$ 中自由选择技术与母线，检验统一电价日内价差与南北输电费差异是否自发抑制长时储能投资并导致南部短时电池集聚，所得回代总成本记为 $J_{\mathrm{M1}}^*$。
+- **方案 M2 现行监管修正基准** 在商业短时锂电池选址基础上，叠加 Ofgem 首轮 $\underline D_{\mathrm{LDES}}=8\text{ h}$ 保底长时储能规划容量及 NESO Gate 2 分区容量配额上限 $\bar P_i^{\mathrm{bay}}$，所得回代总成本记为 $J_{\mathrm{M2}}^*$。
 
-当只比较等功率服务且计入电池补装能量的一项折现费用时，可用给定比例 $\rho_{\mathrm{deg}}\ge0$ 乘初始能量造价。该比例取决于运营安排和补装年份。两技术在相同内部能量功率比下的成本交叉为
+定义方案 $m\in\{\mathrm{M1},\mathrm{M2}\}$ 相对集中协同规划最优总成本 $J_{\mathrm{central}}^*=J_{\mathrm{stoch,with-ESS}}^*$ 的期权价值损失金额与损失比例为
 
-$$D_{\mathrm{deg}}^*=\frac{c_{\mathrm{LDES}}^{\mathrm P}-c_{\mathrm{BESS}}^{\mathrm P}}
-{(1+\rho_{\mathrm{deg}})c_{\mathrm{BESS}}^{\mathrm E}-c_{\mathrm{LDES}}^{\mathrm E}}.$$
+$$\Delta\mathrm{OV}_{\mathrm{loss},m}=J_m^*-J_{\mathrm{central}}^*\ge 0,\qquad
+\eta_{\mathrm{loss},m}=100\frac{J_m^*-J_{\mathrm{central}}^*}{J_{\mathrm{stoch,no-ESS}}^*-J_{\mathrm{central}}^*}\ \%\quad\bigl(J_{\mathrm{stoch,no-ESS}}^*>J_{\mathrm{central}}^*\bigr).$$
 
-沿用第 3.4 节单价，取补装现值比例 $0.30$，所得比值为 $2.22$ h，基准为 $3.11$ h。这一比较保持长时技术成本和电池的功率造价，反映补装支出对初始投资比较的影响。全寿期费用另取决于运维、充电、退役或更换及期末价值。
+**命题 3 统一电价选址损失的一阶影子价格分解。** 若商业配置与集中最优配置具有相同的总功率时序且未改变输电线路投运状态，记集中方案与商业方案的母线净注入分布差异为 $P_{k^{\mathrm c},n,b,t}-P_{k^{\mathrm m},n,b,t}$，受限支路或断面 $\ell$ 的阻塞影子价格为 $\mu_{\ell,n,b,t}\ge 0$，则由包络定理可得选址错位引起的系统成本增量一阶近似为
 
-检验电池衰减对建线的影响时，在同一含衰减运行模型上分别计算无衰减规划所得投资和以衰减条件重新优化所得投资。如允许后续调整，明确固定的早期决策和可调整的后续决策。比较首次开工年份、受限电量、补装费用及总成本。方向和幅度由给定退化参数、工期和替代资源决定。
+$$\Delta\mathrm{OV}_{\mathrm{loss}}\approx\sum_{n\in\mathcal N}\pi_n W_n\sum_{b\in\mathcal B_{\mathrm{rep}}}\omega_b\sum_{t=1}^{T_b}\Delta t
+\sum_\ell\mu_{\ell,n,b,t}\bigl(\varphi_{\ell,k^{\mathrm c}}-\varphi_{\ell,k^{\mathrm m}}\bigr)P_{n,b,t}^{\mathrm{stor}}.$$
 
-### 3.7 大不列颠输电与统一批发电价比较
+上式表明，英国现行基于年峰值潮流计算的静态 $\tau_{z(i)}^{\mathrm{TNUoS}}$ 排序与全年多小时阻塞影子价格加权分布因子 $\sum_{b,t}\omega_b\mu_{\ell,n,b,t}\varphi_{\ell,i}$ 之间的偏离幅度，直接决定了商业选址流失的系统期权价值大小。
 
-NESO 的《Electricity Ten Year Statement》在其基准网架与运行条件下给出 B6 由苏格兰至英格兰方向的基准输电能力 6.7 GW，并指出限制来自 Harker–Moffat 400 kV 回路。英国算例应记录所用年份、工程投运情况、断面构成、方向和相应输电能力。新建高压直流联络线采用独立的项目功率和工期输入。全系统目标函数中的发电支出与未利用风电费用应与历史再调度结算支出的计量边界对应，避免对同一项付款重复计价。参见 R014、R019 与 P02。
+---
 
-在配额情景下，节点 $n$ 的累计已投运储能功率满足 $\sum_s\bar P_{s,i,n}\le\bar P_i^{\mathrm{bay}}$。接入上限由算例按母线或分区的可用容量给定。Gate 2 同时涉及项目就绪及战略符合性，配额仅表示本文选择的接入容量约束。Ofgem 首轮长时储能制度采用的 8 h 最低时长是政策对照方案的输入，以额定交流输出功率下的持续放电时间为比较依据。
+## 五、求解规模与数值验证校核清单
 
-集中方案允许优化母线和技术。商业选址比较按同一个给定的储能总功率与投运时点，首先在单一区域批发价序列、区位相关接入成本和技术限制下，按商业收益选择储能配置。采用给定价格并忽略个体对批发价格的反馈。设 $\lambda_{n,t}$ 为统一批发电价，$C_n^{\mathrm{stor}}$ 为储能开工投资，$C_n^{\mathrm{conn}}$ 为一次性并网支出，$C_n^{\mathrm{tar}}$ 为代表年输电使用费。商业配置对照通过最大化下列净收入求得
-
-$$
-\sum_{n\in\mathcal N}\pi_n\left[
- W_n\left(\sum_{i,s,t}\lambda_{n,t}
- (P_{s,i,n,t}^{\mathrm{dis}}-P_{s,i,n,t}^{\mathrm{ch}})\Delta t-C_n^{\mathrm{tar}}\right)
- -\delta_n(C_n^{\mathrm{stor}}+C_n^{\mathrm{conn}})
-\right].
-$$
-
-商业问题保留储能运行、容量、工期和衰减约束。各地点的收入与成本比较取决于并网支出、可接入容量和输电使用费。统一电价按小时变化，地点间采用相同的价格。若总功率或阶段分配由算例给定，应报告取值与依据。存在相同最优收入的布局时，给出可重复的选择规则或系统成本范围。第二步固定商业配置，在原网络约束下重新优化线路投资和运行。集中与商业配置的系统成本均按前述资源费用计算。若并网工程占用实际资源，可在两方案共同目标中计入相应工程支出，输电使用费则计入商业账目。统一批发电价的制度背景见 P01，比较的工程含义见 R017、R018、R020 和 R063。
-
-在市场配置可行并且属于集中方案的可行域时，$J_{\mathrm{market}}^*\ge J_{\mathrm{central}}^*$。两者共同引用无新增储能的比较基准 $J_{\mathrm{stoch,no-ESS}}^*$，定义
-
-$$\Delta\mathrm{OV}_{\mathrm{loss}}=J_{\mathrm{market}}^*-J_{\mathrm{central}}^*,\qquad
-\eta_{\mathrm{loss}}=100\frac{\Delta\mathrm{OV}_{\mathrm{loss}}}{J_{\mathrm{stoch,no-ESS}}^*-J_{\mathrm{central}}^*}\ \%.$$
-
-分母为正时报告相对差值。强制安装的集中或商业方案均可能高于无新增储能方案的费用，故需同时报告绝对成本。当商业功率、技术组合和位置均可改变时，联合差值包含区位和持续放电时长的共同影响。若要分别归因，需增加固定技术比较位置和固定位置比较技术的方案。
-
-## 四、模型复核与代码状态
-
-| 对象 | 复核条件 |
-| --- | --- |
-| 概率与现金流 | 路径计价和节点计价相等。零折现时运行权重等于阶段代表年的重复次数。 |
-| 建设工期 | 检查工期为零、阶段初恰好达到工期、根节点尚未投运、交叠在建申请和末阶段开工。 |
-| 大 M 常数 | 检查已投运时恢复潮流等式、未投运时潮流为零、总相角差上界，以及不存在固定交流路径的候选支路。 |
-| 首末储能量 | 检查代表年净电量平衡和 $t=0,\ldots,T$ 的约束。 |
-| 衰减 | 检查零衰减、零投运容量、阶段末恰好耗尽、叶节点容量界及补装投运。 |
-| 结果来源 | 第 3.4 节为给定工况下的手算。正式多节点 MATLAB 模型与英国算例属于代码尚未实现，入口与计算需求见 [evidence_map.md](evidence_map.md)。 |
+| 算例规模与检查项 | 采用的时间表示与求解方式 | 模型正确性校核判据 |
+| --- | --- | --- |
+| 算例 1 两母线跨区通道基准系统 | 完整 $T=8760\text{ h}$ 小时序列，Gurobi 直接求解扩展型 MILP | 零折现退化验证；数值解与第 4.2 节三阶段手算表误差小于 $10^{-4}$；检验 $H$ 跨越 $H_{\mathrm{abs}}^*$ 与 $H_{\mathrm{sup}}^*$ 时的技术切换。 |
+| 算例 2 六母线环网测试系统 | 完整 $T=8760\text{ h}$ 或四季连续多周序列，Gurobi 直接求解扩展型 MILP | 检验命题 2 中 $\varphi_{\ell,k}$ 与 $\varphi'_{\ell,k}$ 符号变化对母线选址的作用；检验固定均值下改变 $\sigma_{\mathrm W}/\sigma_{\mathrm D}$ 时的送受端装机比例。 |
+| 算例 3 英国南北简化主干输电系统 | 包含冬季多日强风阻塞周与冬季静风严寒周的连续多周代表块并衔接块间储能量，必要时启用多割 Benders 分解 | 事后逐时段检查 $\min(P^{\mathrm{ch}},P^{\mathrm{dis}})>10^{-4}\text{ MW}$ 触发次数；对比集中最优、忽略衰减规划、纯商业 M1 与监管修正 M2 的线路开工时点及 $\eta_{\mathrm{loss}}$。 |

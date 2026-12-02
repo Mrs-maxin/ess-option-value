@@ -1,0 +1,3 @@
+# result/01_storage_option_value/case_gb_transmission/figures
+
+保存英国南北主干输电系统与政策对照算例的正式导出图件、原始绘图数据与图件审计清单。

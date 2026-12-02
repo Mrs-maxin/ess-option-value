@@ -1,14 +1,14 @@
 # 证据索引映射
 
-本文件记录可验证研究结论编号与推导位置、算例入口脚本、`run_manifest.json` 及正式结果文件的对应关系。
+本文件记录可验证研究结论编号与推导命题、算例入口脚本、`run_manifest.json` 及正式结果文件的对应关系。
 
 ## 一、证据登记表
 
 | 证据编号 | 支撑结论编号 | 生成入口 | 原始结果文件 | 证据类型 | 关键指标或数值 | 求解器与配置 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E01 | C1 | `EssOptionValue_case33bw.m` | `01_IDEA/derivation.md` 第 3.4 节；`result/01_storage_option_value/case33bw/summary.txt`；`result/01_storage_option_value/case33bw/run_manifest.json` | 理论推导与主算例占位 | 临界时长 $D^* = 3.11\text{ h}$；$H = 2\text{ h}$ 时 $\text{OV}_{\text{BESS}} = 44$ 百万英镑；$H = 8\text{ h}$ 时 $\text{OV}_{\text{BESS}} = 0$、$\text{OV}_{\text{LDES}} = 16$ 百万英镑 | 给定零工期和单位效率的手算；MATLAB 模型待实现 | scaffold | 后续将算例网络重构为送受端联络线与三节点环网系统 |
-| E02 | C2 | `EssOptionValue_case123.m` | `result/01_storage_option_value/case123/summary.txt`；`result/01_storage_option_value/case123/run_manifest.json`；`result/01_storage_option_value/case123/figures/` | 扩展网架算例占位 | 待填写南北送受端装机功率占比、弃风电量与切负荷电量 | MATLAB + Gurobi MILP 待配置 | scaffold | 后续对应多节点环网与简化英国南北输电网算例 |
-| E03 | C3 | `EssOptionValue.m`；`+EssOptionValue_utils/+plotting/export_project_figures.m` | `result/01_storage_option_value/project_summary.txt`；`result/01_storage_option_value/project/figures/` | 退化对比与政策错位汇总占位 | 待填写计及与忽略容量衰减的期权价值差值及统一电价商业选址期权价值损失比例 | MATLAB + Gurobi MILP 待配置 | scaffold | 跨方案对比汇总 |
+| E01 | C1 | `EssOptionValue_case2bus_corridor.m` | `01_IDEA/derivation.md` 第 4.1–4.2 节；`result/01_storage_option_value/case2bus_corridor/summary.txt`；`result/01_storage_option_value/case2bus_corridor/run_manifest.json` | 解析命题校核与两母线正式算例 | 送受端年化临界时长 $H_{\mathrm{abs}}^*=3.79\text{ h}$、$H_{\mathrm{sup}}^*=3.57\text{ h}$，含补装下移至 $2.95\text{ h}$、$2.75\text{ h}$；三阶段含 5 年工期折现校核下 $H=2\text{ h}$ 时 $\mathrm{OV}_{\mathrm{BESS}}=257.94$ 百万英镑，$H=8\text{ h}$ 时 $\mathrm{OV}_{\mathrm{BESS}}=0$、$\mathrm{OV}_{\mathrm{LDES}}=182.71$ 百万英镑 | 三阶段解析手算已完成；完整 8760 h MATLAB + Gurobi MILP 待运行 | scaffold | 检验连续受阻时长、工期窗口与分批次退化补装 |
+| E02 | C2 | `EssOptionValue_case6bus_meshed.m` | `01_IDEA/derivation.md` 第 4.3 节；`result/01_storage_option_value/case6bus_meshed/summary.txt`；`result/01_storage_option_value/case6bus_meshed/run_manifest.json`；`result/01_storage_option_value/case6bus_meshed/figures/` | 环网分布因子判据与六母线算例 | 待填写各母线 $\varphi_{\ell,k}$、$\varphi'_{\ell,k}$ 与随 $\sigma_{\mathrm W}/\sigma_{\mathrm D}$ 变化的短长时储能装机功率、弃风电量及切负荷电量 | MATLAB + Gurobi MILP 待运行 | scaffold | 检验命题 2 环网潮流重分布及源荷不确定性离差比例 |
+| E03 | C3 | `EssOptionValue_case_gb_transmission.m`；`EssOptionValue.m` | `01_IDEA/derivation.md` 第 4.4 节；`result/01_storage_option_value/case_gb_transmission/summary.txt`；`result/01_storage_option_value/project_summary.txt` | 英国主干网扩建与 M1/M2 政策对照 | 待填写集中协同规划、忽略退化方案、纯商业选址 M1 与叠加 Ofgem 8 h 保底及 Gate 2 配额方案 M2 的期望总成本及 $\eta_{\mathrm{loss}}$ | MATLAB + Gurobi MILP 待运行 | scaffold | 同步检验母线接入配额 $\bar P_i^{\mathrm{bay}}$ 灵敏度与负电价互补核验 |
 
 ## 二、图表证据包规范
 
@@ -27,9 +27,9 @@
 
 | 证据编号 | 支持的具体判断 | 工程场景和比较条件 | 论文中可使用的图表或数字 | 需要同步更新的文件 |
 | --- | --- | --- | --- | --- |
-| E01 | 在第 3.4 节的矩形功率和成本条件下，2 h 与 8 h 工况的两类储能价值排序不同 | 保持尖峰过载功率与总阻塞损失不变，对比确定性规划、无储能随机规划、仅短时锂电与仅长时储能随机规划 | 两阶段基准参数与期权价值对比三线表、期权价值随连续阻塞时长变化曲线 | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
-| E02 | 比较源荷不确定性变化前后各母线储能功率、能量容量与支路潮流 | 保持风电与负荷期望均值不变，固定 $\sigma_{\text{D}}$ 并改变 $\sigma_{\text{W}}$，在多节点环网下联合优化母线选址与时长 | 送受端装机占比与系统期权价值随 $\sigma_{\text{W}}$ 变化曲线 | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
-| E03 | 用相同的衰减运行模型比较早期投资方案，并在相同投运功率下比较商业选址和集中规划的系统成本 | 相同多阶段场景树下对比无退化假设方案、计及循环衰减方案与按全国统一批发价及地点相关费用确定的商业布局方案 | 各方案分阶段建线概率、折现期望总成本与期权价值保留比例对比柱状图及表格 | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
+| E01 | 连续受阻时长跨越效率非对称临界时长时最优延建技术发生切换，且循环退化与补装收窄短时锂电池的经济时长区间 | 保持受阻峰值功率、无扩建再调度燃料成本基准与年化折现参数不变，对比无储能随机规划、仅短时锂电、仅长时储能、异构组合与忽略退化五组方案 | 三阶段含工期折现期权价值三线表、期权价值随连续受阻时长变化曲线 `FP-C1` | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
+| E02 | 环网母线装机规模与功率转移分布因子及 $\sigma_{\mathrm W}/\sigma_{\mathrm D}$ 呈定量对应，新建支路改变母线储能的阻塞缓解灵敏度 | 保持风荷末期期望均值 $\mu_{\mathrm W}$、$\mu_{\mathrm D}$ 不变，固定 $\sigma_{\mathrm D}$ 并改变 $\sigma_{\mathrm W}$，联合优化六母线环网异构储能选址定容与支路扩建 | 送受端与枢纽母线装机配比及期权价值随 $\sigma_{\mathrm W}$ 变化图 `FP-C2` | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
+| E03 | 英国全国统一批发电价与静态输电网络使用费诱导短时电池向南部集聚并抑制长时储能，8 h 保底与分区配额可部分挽回流失的系统期权价值 | 在含 B6 安全断面与并联高压直流通道的同一英国网架与纯资源成本目标下对比集中最优、忽略退化、纯商业 M1 与监管修正 M2 | 各方案期望总成本分项、期权价值保留比例与建线概率对比图 `FP-C3` | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
 
 ## 四、状态约定
 

@@ -55,8 +55,9 @@ Template Base Version: 2026.11.26
 1. 从 GitHub 使用这个模板创建新仓库，或复制本目录作为项目起点。
 2. 把 `EssOptionValue` 替换为项目简称：
    - `EssOptionValue.m`
-   - `EssOptionValue_case33bw.m`
-   - `EssOptionValue_case123.m`
+   - `EssOptionValue_case2bus_corridor.m`
+   - `EssOptionValue_case6bus_meshed.m`
+   - `EssOptionValue_case_gb_transmission.m`
    - `EssOptionValue_note.md`
    - `EssOptionValue_blog.md`
    - `EssOptionValue_changelog.md`
@@ -77,7 +78,7 @@ Template Base Version: 2026.11.26
 11. 作者明确选择运行算例后，在 MATLAB 中进入项目根目录，执行对应入口，例如：
 
 ```matlab
-EssOptionValue_case33bw
+EssOptionValue_case2bus_corridor
 ```
 
 12. 有正式结果后，同步更新：
@@ -292,21 +293,23 @@ grep -rn --exclude-dir=.git 'EssOptionValue' .
 ├── EssOptionValue_blog.md       # 对外叙事参考：范围、证据和证据状态受研究档案约束
 ├── EssOptionValue_changelog.md  # 研究内容版本：按日期倒序记录实质修改
 ├── EssOptionValue.m             # 项目级入口：串联登记算例并生成跨算例汇总
-├── EssOptionValue_case33bw.m    # case33bw 正式流程入口
-├── EssOptionValue_case123.m     # case123 正式流程入口
+├── EssOptionValue_case2bus_corridor.m    # 两母线跨区通道正式流程入口
+├── EssOptionValue_case6bus_meshed.m      # 六母线交流环网正式流程入口
+├── EssOptionValue_case_gb_transmission.m # 英国南北主干电网正式流程入口
 ├── +EssOptionValue_core/        # 核心模型、算法、求解和指标函数
 ├── +EssOptionValue_utils/       # IO、MC、绘图、缓存、日志和流程工具
 ├── +EssOptionValue_sota/        # 对比方法和基线实现
 ├── data/                     # 完整复现输入：原始数据、算例、参数表和必要外部输入
 ├── cache/                    # 可删除中间缓存，不作为从零开始运行的必需输入
 ├── result/                   # 各篇论文的结果
-│   └── 01_voltage_violations/
-│       ├── case33bw/
-│       └── case123/
+│   └── 01_storage_option_value/
+│       ├── case2bus_corridor/
+│       ├── case6bus_meshed/
+│       └── case_gb_transmission/
 ├── tests/                    # 调参、局部验证和临时检查
 ├── 01_IDEA/                  # 故事线、待验证结论、推导、符号、证据索引、研究轨迹
 ├── 02_PAPER/                 # 各篇论文的稿件目录
-│   └── 01_voltage_violations/ # Markdown 草稿、LaTeX 正式稿、配置与返修材料
+│   └── 01_storage_option_value/ # Markdown 草稿、LaTeX 正式稿、配置与返修材料
 ├── 03_REFERENCE/             # 文献目录、原文和专业术语表
 │   └── corpus/               # 各篇稿件的写作语料
 ├── AGENTS.md                 # 全局表达、论文写作、MATLAB、求解器和验证规则
@@ -332,7 +335,7 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 | `config/case_list.json` | 当前论文的算例入口及运行顺序 |
 | `config/`、`revision/` | 论文配置和返修材料 |
 
-“写论文”和“修改稿件”均按 Markdown 阶段处理。先写 `02_PAPER/<paper>/manuscript/paper_CN.md`，作者明确确认中文稿后，再写 `02_PAPER/<paper>/manuscript/paper_EN.md`；确认前英文稿仅保留章节结构。英文正文开始撰写后，每次修改同步中英文稿的技术内容、公式、符号、图表编号、数值、引用键、成立条件和结论。只有用户明确要求组织 LaTeX 稿件时，才依据已确认的英文稿转稿或修改 LaTeX 正文；已有 LaTeX 文件、Overleaf 配置或 Markdown 草稿完成均不自动触发转稿。转稿后继续同步维护中英文 Markdown 稿件，LaTeX 正文的实质修改同步回两份稿件，模型、公式和结论的重要变化同步到研究笔记和 `01_IDEA/`。具体约定见 [02_PAPER/01_voltage_violations/README.md](02_PAPER/01_voltage_violations/README.md)。
+“写论文”和“修改稿件”均按 Markdown 阶段处理。先写 `02_PAPER/<paper>/manuscript/paper_CN.md`，作者明确确认中文稿后，再写 `02_PAPER/<paper>/manuscript/paper_EN.md`；确认前英文稿仅保留章节结构。英文正文开始撰写后，每次修改同步中英文稿的技术内容、公式、符号、图表编号、数值、引用键、成立条件和结论。只有用户明确要求组织 LaTeX 稿件时，才依据已确认的英文稿转稿或修改 LaTeX 正文；已有 LaTeX 文件、Overleaf 配置或 Markdown 草稿完成均不自动触发转稿。转稿后继续同步维护中英文 Markdown 稿件，LaTeX 正文的实质修改同步回两份稿件，模型、公式和结论的重要变化同步到研究笔记和 `01_IDEA/`。具体约定见 [02_PAPER/01_storage_option_value/README.md](02_PAPER/01_storage_option_value/README.md)。
 
 `latex/` 包含独立编译所需的正文、文献、图片和期刊模板文件，使用相对路径引用。稿件图片从 `result/<paper>/<case>/figures/` 的正式导出文件中选取，在证据索引中记录来源和稿件路径。建立 Overleaf Git 同步时，明确本地 `latex/` 与 Overleaf 项目根目录的对应关系及同步范围。
 
@@ -355,11 +358,11 @@ GitHub 不保存空目录，所以模板用少量 README 文件保留关键目�
 - `evidence_map.md`：待验证结论到入口脚本、运行 manifest、结果文件和证据状态的索引。
 - `research_trace.yaml`：关键决策、分叉探索、失败路径、路线转向和未解决问题。
 
-`EssOptionValue_case33bw.m` 和 `EssOptionValue_case123.m` 是算例级正式入口。每个入口负责编排本算例的完整流程：配置、输入检查、终端步骤跟踪、数据加载、本文方法、对比算法、指标汇总、结果写入和正式图导出。入口文件只组织流程，具体计算、IO、指标、绘图和对比算法放入对应 MATLAB 包目录。
+`EssOptionValue_case2bus_corridor.m`、`EssOptionValue_case6bus_meshed.m` 和 `EssOptionValue_case_gb_transmission.m` 是算例级正式入口。每个入口负责编排本算例的完整流程：配置、输入检查、终端步骤跟踪、数据加载、本文方法、对比算法、指标汇总、结果写入和正式图导出。入口文件只组织流程，具体计算、IO、指标、绘图和对比算法放入对应 MATLAB 包目录。
 
-在 `02_PAPER/<paper>/config/case_list.json` 中按运行顺序填写算例函数名，格式为 JSON 字符串数组，函数名无需附加 `.m`。增加论文或调整算例时，编辑该论文的清单。 [示例算例清单](02_PAPER/01_voltage_violations/config/case_list.json)
+在 `02_PAPER/<paper>/config/case_list.json` 中按运行顺序填写算例函数名，格式为 JSON 字符串数组，函数名无需附加 `.m`。增加论文或调整算例时，编辑该论文的清单。 [示例算例清单](02_PAPER/01_storage_option_value/config/case_list.json)
 
-在 MATLAB 项目根目录调用 `EssOptionValue("01_voltage_violations")`。入口先核对所选论文的清单，再依次运行其中登记的算例，将汇总写入 `result/<paper>/project_summary.txt`。`EssOptionValue` 不带参数时使用模板示例论文。需要单独运行一个算例时，可调用 `EssOptionValue_case33bw(pwd, "01_voltage_violations")`。
+在 MATLAB 项目根目录调用 `EssOptionValue("01_storage_option_value")`。入口先核对所选论文的清单，再依次运行其中登记的算例，将汇总写入 `result/<paper>/project_summary.txt`。`EssOptionValue` 不带参数时使用默认登记论文。需要单独运行一个算例时，可调用 `EssOptionValue_case2bus_corridor(pwd, "01_storage_option_value")`。
 
 `EssOptionValue.m` 是项目级汇总入口。它串联模板登记的算例入口，并预留跨算例汇总表和全局图表出口，例如规模扩展对比、总体性能对比和跨算例结果摘要。
 
@@ -610,8 +613,9 @@ EssOptionValue
 也可以单独运行指定算例：
 
 ```matlab
-EssOptionValue_case33bw
-EssOptionValue_case123
+EssOptionValue_case2bus_corridor
+EssOptionValue_case6bus_meshed
+EssOptionValue_case_gb_transmission
 ```
 
 每个算例入口负责创建自己的结果目录、缓存目录和图表目录，并调用包内函数完成该算例的正式流程。`EssOptionValue.m` 负责串联模板登记算例并生成跨算例汇总。核心算法放入 `+EssOptionValue_core/`，对比算法放入 `+EssOptionValue_sota/`，流程、IO、绘图和局部长耗时进度条放入 `+EssOptionValue_utils/`。

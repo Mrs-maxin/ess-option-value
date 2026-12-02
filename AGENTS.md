@@ -166,8 +166,9 @@ PowerLit 交接读取 `.cursor/contracts/project-template-handoff.schema.yaml`�
 
 ```matlab
 EssOptionValue
-EssOptionValue_case33bw
-EssOptionValue_case123
+EssOptionValue_case2bus_corridor
+EssOptionValue_case6bus_meshed
+EssOptionValue_case_gb_transmission
 ```
 
 提交或交接前，按作者选择的检查验证清空或改名缓存后的冷启动、真实输入和输出完整性。Git 提交前检查变更范围和格式，将相关 `AGENTS.md` 与模板内容一同提交；用户要求推送时核对远端及分支后推送。

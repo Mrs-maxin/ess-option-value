@@ -1,15 +1,15 @@
 contractVersion: "2026.07.12"
-profileVersion: "1.2"
-lastConfirmedAt: "2026-12-01"
+profileVersion: "1.3"
+lastConfirmedAt: "2026-12-02"
 
 targetVenue: "IEEE Transactions on Sustainable Energy / Applied Energy / Energy"
 workingLanguage: "zh-CN"
 researchPurpose: "量化输电断面持续受阻时长、电化学储能容量退化、输电工程建设周期及送受端源荷不确定性波动幅度对短时锂离子电池与长时储能延缓输电扩建期权价值及空间配置的影响"
 researchPurposeStatus: confirmed
 researchPurposeBaselineVersion: "2026-11-28"
-researchPurposeChangeReason: "立项确认：聚焦英国主干输电网南北阻塞背景下的异构储能多阶段随机扩建期权价值研究"
-minimumResearchObject: "输电网规划中的多阶段随机输电与储能协同扩建规划及期权价值评估"
-paperSpine: "在跨区输电新建长工期不可逆与远期源荷双侧不确定条件下，阻塞持续时间与造价交叉临界时长、源荷波动幅度比例及电池循环容量衰减如何共同决定送受端异构储能的延缓建线期权价值与最优空间配比"
+researchPurposeChangeReason: "聚焦英国主干输电网南北受限断面与并联直流通道扩建背景下的异构储能多阶段随机期权价值研究"
+minimumResearchObject: "输电网规划中的多阶段随机输电与异构储能协同扩建规划及期权价值评估"
+paperSpine: "在跨区输电新建长工期与远期源荷双侧不确定条件下，交流侧效率非对称造价交叉时长、分批次容量退化补装、环网功率转移分布因子及英国分区输电费信号如何共同决定异构储能的延缓建线期权价值与空间配置"
 
 primaryInnovationAxis: discovery-mechanism
 secondaryInnovationAxes:
@@ -27,7 +27,7 @@ requiredEvidenceRoles:
   - sota-comparison
   - sensitivity-ablation
 
-evidenceBoundary: "已建立节点式多阶段规划方程、投资造价交叉关系与零工期两节点算术校核。连续时序下的多节点投资、容量衰减和英国选址费用差待实现和计算。"
+evidenceBoundary: "已完成等额年化资本计费、无整数线性运行互补、分批次 80% 健康度退化补装、三大解析命题及含 5 年工期三阶段折现手算校核；两母线通道、六母线环网与英国主干网 MATLAB 算例待实现和计算。"
 canonicalTerms:
   projectSpecific:
     option_value: "期权价值"
@@ -41,22 +41,24 @@ canonicalTerms:
 keyQuantities:
   - "OV_ESS"
   - "J"
-  - "D_star"
-  - "P_ij"
-  - "E_s"
+  - "H_abs_star"
+  - "H_sup_star"
+  - "phi_lk"
+  - "eta_loss"
 
 venuePolicy:
   skillVersion: ""
-  checkedAt: "2026-11-28"
+  checkedAt: "2026-12-02"
 
 lastConfirmedBrief:
-  engineeringPainPoint: "英国跨区受限输电断面面临连续强风弃风与远期源荷增速不确定性，新建线路工期长且不可逆，市场上大量涌入的短时锂电池难以化解跨多小时阻塞。"
-  mainInnovation: "在节点式多阶段随机输储扩建模型中联合刻画连续阻塞能量积分、短长时储能造价交叉、循环容量退化、输电工期滞后与源荷双侧不确定性比重，计算各阶段母线配置和线路投资时点，并在同一投运规模下比较商业选址与集中配置。"
-  theoreticalValue: "建立阻塞持续时间、异构储能双单价结构、容量衰减与多阶段系统期权价值之间的解析与优化耦合关系。"
-  engineeringValue: "指导英国 NESO 在不同未来能源情景置信度下核定南北送受端不同持续放电时长的储能并网配额及长时储能保底规模。"
+  engineeringPainPoint: "英国苏格兰至英格兰 B6 断面受 6.7 GW 安全输电能力限制面临强风弃电与燃气顶替支出，新建跨区线路与海底直流工期达五年以上，全国统一批发电价与输电网络使用费诱导南部短时锂电聚集而缺乏北部长时消纳资源。"
+  mainInnovation: "在计及等额年化资本计费与不等长工期的节点式多阶段随机输储扩建模型中联合刻画效率非对称造价交叉、分批次 80% 健康度循环退化补装与环网分布因子替代互补关系，并通过单母线福利等价模型对比纯商业选址 M1 与叠加 8 h 保底及 Gate 2 配额方案 M2。"
+  theoreticalValue: "导出两母线含工期延建期权价值闭式上界、环网新建支路前后分布因子变化判据与统一电价选址损失的一阶阻塞影子价格分解。"
+  engineeringValue: "支撑英国 NESO 在 Gate 2 分区容量配额核定与 Ofgem 8 h 长时储能保底制度中定量评估南北异构储能的延缓建线价值。"
   framingsToDrop:
     - "单变电站 33/11 kV 配电开关更换合同履约草案"
-    - "微观发电商分时竞价双层博弈均衡"
+    - "微观发电商分时战略竞价双层博弈均衡"
+    - "百万量级逐小时充放电二进制变量与零残值一次性资本计价"
 
 lastConsistencyVerdict:
   checkedAt: ""

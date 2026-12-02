@@ -1,29 +1,16 @@
-function runSummary = EssOptionValue_case123(projectRoot, paperId)
-%% EssOptionValue_case123
-% Formal case workflow for the case123 network.
+function runSummary = EssOptionValue_case6bus_meshed(projectRoot, paperId)
+%% EssOptionValue_case6bus_meshed
+% 六母线交流环网测试系统算例入口，支撑结论 C2 与证据 E02。
 %
-% This root entry orchestrates the full case123 formal workflow. Package
-% functions implement data loading, proposed-method computation, baselines,
-% metrics, output writing, and figure export. PROJECTROOT is optional and is
-% used to isolate contract tests from the working tree.
-%
-% Workflow steps:
-% 1. Define case configuration.
-% 2. Prepare directories, seed, and run state.
-% 3. Load and validate data inputs.
-% 4. Run the proposed method.
-% 5. Run SOTA or baseline methods.
-% 6. Evaluate case metrics.
-% 7. Write tables and summary.
-% 8. Export formal case figures.
-% 9. Finalize the run, write run manifest, and report evidence registration status.
+% 本入口组织六母线环网系统的多阶段随机输储扩建流程，检验功率转移分布因子
+% 替代与互补判据以及风电与峰值负荷相对不确定性离差比例对异构储能空间选址的影响。
 
 if nargin < 1
     projectRoot = string(fileparts(mfilename("fullpath")));
 else
     projectRoot = string(projectRoot);
     if ~isscalar(projectRoot) || strlength(projectRoot) == 0
-        error("EssOptionValue:case123:InvalidProjectRoot", ...
+        error("EssOptionValue:case6bus_meshed:InvalidProjectRoot", ...
             "projectRoot must be a nonempty scalar path.");
     end
 end
@@ -131,12 +118,12 @@ function caseConfig = local_case_config(projectRoot, paperId)
 caseConfig = struct();
 caseConfig.projectRoot = string(projectRoot);
 caseConfig.paperId = paperId;
-caseConfig.name = "case123";
-caseConfig.network = "case123";
-caseConfig.description = "Proposed method and registered baselines on the case123 network";
-caseConfig.entryFunction = "EssOptionValue_case123";
+caseConfig.name = "case6bus_meshed";
+caseConfig.network = "six_bus_meshed";
+caseConfig.description = "Six-bus meshed AC transmission network co-planning under varying wind-to-demand uncertainty dispersion";
+caseConfig.entryFunction = "EssOptionValue_case6bus_meshed";
 caseConfig.command = string(sprintf('%s(pwd, "%s")', caseConfig.entryFunction, paperId));
-caseConfig.seed = 123;
+caseConfig.seed = 602;
 caseConfig.dataDir = fullfile(projectRoot, "data");
 caseConfig.cacheDir = fullfile(projectRoot, "cache", caseConfig.name);
 caseConfig.resultDir = fullfile(paperResultDir, caseConfig.name);
@@ -144,10 +131,10 @@ caseConfig.figureDir = fullfile(caseConfig.resultDir, "figures");
 caseConfig.claim = "C2";
 caseConfig.evidenceId = "E02";
 caseConfig.contractVersion = "2026.07.12";
-caseConfig.lifecycleStage = "one-to-hundred-evidence";
-caseConfig.caseContract = "new-method";
+caseConfig.lifecycleStage = "zero-to-one-explore";
+caseConfig.caseContract = "new-mechanism";
 caseConfig.figurePlanId = "FP-C2";
-caseConfig.optimizerPriority = ["cvx_mosek", "gurobi", "mosek_direct"];
+caseConfig.optimizerPriority = ["gurobi", "mosek_direct", "cvx_mosek"];
 caseConfig.showTaskWaitbar = usejava("desktop");
 caseConfig.workflowStatus = "scaffold";
 end

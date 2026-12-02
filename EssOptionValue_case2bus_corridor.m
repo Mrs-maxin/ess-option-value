@@ -1,29 +1,17 @@
-function runSummary = EssOptionValue_case33bw(projectRoot, paperId)
-%% EssOptionValue_case33bw
-% Formal case workflow for the case33bw network.
+function runSummary = EssOptionValue_case2bus_corridor(projectRoot, paperId)
+%% EssOptionValue_case2bus_corridor
+% 两母线跨区受限输电通道基准算例入口，支撑结论 C1 与证据 E01。
 %
-% This root entry orchestrates the full case33bw formal workflow. Package
-% functions implement data loading, proposed-method computation, baselines,
-% metrics, output writing, and figure export. PROJECTROOT is optional and is
-% used to isolate contract tests from the working tree.
-%
-% Workflow steps:
-% 1. Define case configuration.
-% 2. Prepare directories, seed, and run state.
-% 3. Load and validate data inputs.
-% 4. Run the proposed method.
-% 5. Run SOTA or baseline methods.
-% 6. Evaluate case metrics.
-% 7. Write tables and summary.
-% 8. Export formal case figures.
-% 9. Finalize the run, write run manifest, and report evidence registration status.
+% 本入口组织两母线送受端系统的多阶段随机输电与异构储能协同扩建流程，
+% 检验连续受阻时长、交流侧充放电效率非对称、输电建设工期滞后及分批次
+% 电芯容量退化补装对系统期权价值的影响。
 
 if nargin < 1
     projectRoot = string(fileparts(mfilename("fullpath")));
 else
     projectRoot = string(projectRoot);
     if ~isscalar(projectRoot) || strlength(projectRoot) == 0
-        error("EssOptionValue:case33bw:InvalidProjectRoot", ...
+        error("EssOptionValue:case2bus_corridor:InvalidProjectRoot", ...
             "projectRoot must be a nonempty scalar path.");
     end
 end
@@ -131,12 +119,12 @@ function caseConfig = local_case_config(projectRoot, paperId)
 caseConfig = struct();
 caseConfig.projectRoot = string(projectRoot);
 caseConfig.paperId = paperId;
-caseConfig.name = "case33bw";
-caseConfig.network = "case33bw";
-caseConfig.description = "Proposed method and registered baselines on the case33bw network";
-caseConfig.entryFunction = "EssOptionValue_case33bw";
+caseConfig.name = "case2bus_corridor";
+caseConfig.network = "two_bus_corridor";
+caseConfig.description = "Two-bus sending-receiving corridor multistage co-planning with congestion duration and cohort degradation";
+caseConfig.entryFunction = "EssOptionValue_case2bus_corridor";
 caseConfig.command = string(sprintf('%s(pwd, "%s")', caseConfig.entryFunction, paperId));
-caseConfig.seed = 33;
+caseConfig.seed = 201;
 caseConfig.dataDir = fullfile(projectRoot, "data");
 caseConfig.cacheDir = fullfile(projectRoot, "cache", caseConfig.name);
 caseConfig.resultDir = fullfile(paperResultDir, caseConfig.name);
@@ -144,10 +132,10 @@ caseConfig.figureDir = fullfile(caseConfig.resultDir, "figures");
 caseConfig.claim = "C1";
 caseConfig.evidenceId = "E01";
 caseConfig.contractVersion = "2026.07.12";
-caseConfig.lifecycleStage = "one-to-hundred-evidence";
-caseConfig.caseContract = "new-method";
+caseConfig.lifecycleStage = "zero-to-one-explore";
+caseConfig.caseContract = "new-mechanism";
 caseConfig.figurePlanId = "FP-C1";
-caseConfig.optimizerPriority = ["cvx_mosek", "gurobi", "mosek_direct"];
+caseConfig.optimizerPriority = ["gurobi", "mosek_direct", "cvx_mosek"];
 caseConfig.showTaskWaitbar = usejava("desktop");
 caseConfig.workflowStatus = "scaffold";
 end
