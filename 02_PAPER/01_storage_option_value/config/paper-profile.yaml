@@ -19,7 +19,7 @@ noveltyMode: one-to-hundred
 technicalObjectType: model-formulation
 narrativeArc: mechanism-first
 lifecycleStage: zero-to-one-explore
-manuscriptUse: conditional
+manuscriptUse: ready
 
 caseContract: new-mechanism
 requiredEvidenceRoles:
@@ -27,7 +27,7 @@ requiredEvidenceRoles:
   - sota-comparison
   - sensitivity-ablation
 
-evidenceBoundary: "已完成等额年化资本计费、无整数线性运行互补、分批次 80% 健康度退化补装、三大解析命题及含 5 年工期三阶段折现手算校核；两母线通道、六母线环网与英国主干网 MATLAB 算例待实现和计算。"
+evidenceBoundary: "三个正式算例共 127 次混合整数与线性规划求解已全部由 MATLAB R2026b 调用 Gurobi 14.0.0 完成，第 4.2 节五工况校核最大绝对差为 1.25e-9 百万英镑，六母线分布因子最大绝对差为 2.22e-16，全算例零同充同放越限。"
 canonicalTerms:
   projectSpecific:
     option_value: "期权价值"

@@ -60,6 +60,10 @@ manifest.projectRoot = projectRoot;
 manifest.git = inspect_git(projectRoot);
 manifest.environment = inspect_environment();
 manifest.solverVisibility = inspect_solver_visibility(caseConfig);
+manifest.solverRuns = metrics.solver;
+if isfield(metrics,"section42")
+    manifest.section42 = metrics.section42;
+end
 manifest.config = caseConfig;
 manifest.reproducibilityBoundary = struct( ...
     "dataPolicy", "Formal case runs must be able to start from code plus data/ after existing cache files are removed.", ...

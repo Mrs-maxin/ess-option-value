@@ -210,12 +210,12 @@ $$H_{\mathrm{sup}}^*=\frac{a_{\mathrm{LDES}}^{\mathrm P}-a_{\mathrm{BESS}}^{\mat
    $$\mathrm{OV}_{\mathrm{ESS}}=\max\Bigl\{0,\;\min\bigl\{A^{\mathrm L}(W_2+(1-p)W_3),\;pL_{\mathrm{hi}}W_2\bigr\}-p\min_{s\in\mathcal S}S_s(H)\Bigr\}.$$
 3. 期权价值存在与储能造价无关的理论上限 $\overline{\mathrm{OV}}=A^{\mathrm L}(W_2+(1-p)W_3)$，由规避低增长分支概率 $1-p$ 下的线路搁浅成本与推迟高增长分支阶段 2 年金支出两部分组成；随着线路建设工期窗口 $W_2$ 拉长，锂电池循环吞吐与补装成本斜率增大，最优过渡技术由短时锂电切换为长时储能，继续延长 $H$ 直至 $\min_s S_s(H)$ 超过阈值后，$\mathrm{OV}_{\mathrm{ESS}}$ 降为零并恢复根节点提前建线。
 
-**含工期三阶段算术校核。** 取 $r=3.5\%$，$Y_1=5\text{ 年}$，$Y_2=5\text{ 年}$，$Y_3=15\text{ 年}$，折现权重为 $W_1=4.5151$、$W_2=3.8016$、$W_3=8.1649$。取高增长概率 $p=0.45$，500 MW 跨区通道年化费用 $A^{\mathrm L}=50.0\text{ 百万英镑/年}$，受端尖峰缺口未缓解损失 $L_{\mathrm{hi}}=260.0\text{ 百万英镑/年}$，谷段回充基准电费每年 $13.5/\eta_s^{\mathrm{rt}}\text{ 百万英镑}$。无储能提前建线成本 $J_{\mathrm{pre}}=598.32\text{ 百万英镑}$，无储能等待成本 $J_{\mathrm{wait}}=628.49\text{ 百万英镑}$，故 $J_{\mathrm{stoch,no-ESS}}^*=598.32\text{ 百万英镑}$。
+**含工期三阶段算术校核。** 取 $r=3.5\%$，$Y_1=5\text{ 年}$，$Y_2=5\text{ 年}$，$Y_3=15\text{ 年}$，未舍入折现权重按式计算并保留两位小数展示为 $W_1=4.52$、$W_2=3.80$、$W_3=8.16$。取高增长概率 $p=0.45$，500 MW 跨区通道年化费用 $A^{\mathrm L}=50.0\text{ 百万英镑/年}$，受端尖峰缺口未缓解损失 $L_{\mathrm{hi}}=260.0\text{ 百万英镑/年}$，谷段回充基准电费每年 $13.5/\eta_s^{\mathrm{rt}}\text{ 百万英镑}$，两类储能功率与含补装能量年化单价取 $a_{\mathrm{BESS}}^{\mathrm P}=15,000\text{ £/(MW·年)}$、$a_{\mathrm{BESS}}^{\mathrm E}=16,000\text{ £/(MWh·年)}$、$a_{\mathrm{LDES}}^{\mathrm P}=55,000\text{ £/(MW·年)}$、$a_{\mathrm{LDES}}^{\mathrm E}=2,000\text{ £/(MWh·年)}$。无储能提前建线期望成本 $J_{\mathrm{pre}}=598.32\text{ 百万英镑}$，无储能等待成本 $J_{\mathrm{wait}}=628.49\text{ 百万英镑}$，故 $J_{\mathrm{stoch,no-ESS}}^*=598.32\text{ 百万英镑}$。当 $H=8.0\text{ h}$ 时，若强制推迟建线并配置锂电池，候选策略期望成本达 $612.46\text{ 百万英镑}$，高于提前建线基准，因此仅允许锂电池模型的全局最优决策退回零储能加根节点提前建线，最优总成本为 $598.32\text{ 百万英镑}$。
 
-| 单次阻塞持续时长 $H$ | 无储能最优成本 | 仅允许锂离子电池的总成本与期权价值 | 仅允许长时储能的总成本与期权价值 | 最优根节点与阶段 2 决策 |
+| 单次阻塞持续时长 $H$ | 无储能最优成本 | 仅允许锂离子电池的最优总成本与期权价值 | 仅允许长时储能的最优总成本与期权价值 | 最优根节点与阶段 2 决策 |
 | --- | --- | --- | --- | --- |
 | $2.0\text{ h}$ | $598.32\text{ 百万英镑}$ | $340.38$、$257.94\text{ 百万英镑}$ | $377.60$、$220.72\text{ 百万英镑}$ | 根节点等待，高增长分支投运 $2\text{ h}$ 锂电池并开工建线 |
-| $8.0\text{ h}$ | $598.32\text{ 百万英镑}$ | $612.46$、$0.00\text{ 百万英镑}$ | $415.61$、$182.71\text{ 百万英镑}$ | 根节点等待，高增长分支投运 $8\text{ h}$ 长时储能并开工建线 |
+| $8.0\text{ h}$ | $598.32\text{ 百万英镑}$ | $598.32$、$0.00\text{ 百万英镑}$ | $415.61$、$182.71\text{ 百万英镑}$ | 根节点等待，高增长分支投运 $8\text{ h}$ 长时储能并开工建线 |
 
 ### 4.3 命题 2 环网潮流重分布及储能与新建支路的替代互补判据
 
@@ -248,7 +248,7 @@ $$\sum_{i\in\mathcal B}P_{i,n}^{\mathrm{stor}}\le\bar P_i^{\mathrm{bay}}\quad\te
 $$\Delta\mathrm{OV}_{\mathrm{loss},m}=J_m^*-J_{\mathrm{central}}^*\ge 0,\qquad
 \eta_{\mathrm{loss},m}=100\frac{J_m^*-J_{\mathrm{central}}^*}{J_{\mathrm{stoch,no-ESS}}^*-J_{\mathrm{central}}^*}\ \%\quad\bigl(J_{\mathrm{stoch,no-ESS}}^*>J_{\mathrm{central}}^*\bigr).$$
 
-**命题 3 统一电价选址损失的一阶影子价格分解。** 若商业配置与集中最优配置具有相同的总功率时序且未改变输电线路投运状态，记集中方案与商业方案的母线净注入分布差异为 $P_{k^{\mathrm c},n,b,t}-P_{k^{\mathrm m},n,b,t}$，受限支路或断面 $\ell$ 的阻塞影子价格为 $\mu_{\ell,n,b,t}\ge 0$，则由包络定理可得选址错位引起的系统成本增量一阶近似为
+**命题 3 统一电价选址损失的一阶影子价格分解。** 若商业配置与集中最优配置具有相同的总功率时序且未改变输电线路投运状态，记集中方案与商业方案的母线净注入分布差异为 $P_{k^{\mathrm c},n,b,t}-P_{k^{\mathrm m},n,b,t}$，重载支路或输电断面 $\ell$ 的阻塞影子价格为 $\mu_{\ell,n,b,t}\ge 0$，则由包络定理可得选址错位引起的系统成本增量一阶近似为
 
 $$\Delta\mathrm{OV}_{\mathrm{loss}}\approx\sum_{n\in\mathcal N}\pi_n W_n\sum_{b\in\mathcal B_{\mathrm{rep}}}\omega_b\sum_{t=1}^{T_b}\Delta t
 \sum_\ell\mu_{\ell,n,b,t}\bigl(\varphi_{\ell,k^{\mathrm c}}-\varphi_{\ell,k^{\mathrm m}}\bigr)P_{n,b,t}^{\mathrm{stor}}.$$

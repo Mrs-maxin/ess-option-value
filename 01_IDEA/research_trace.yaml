@@ -67,25 +67,25 @@ tree:
       - id: N03
         type: experiment
         title: "两母线跨区受限通道下的连续受阻时长、工期滞后与退化补装验证算例"
-        provenance: ai-suggested
-        status: open
+        provenance: ai-executed
+        status: completed
         verifies:
           - C1
         evidence:
           - E01
-        result: "已完成含 5 年线路工期与 r=3.5% 折现的三阶段解析校核，H=2 h 下锂电池与长时储能期权价值为 257.94 与 220.72 百万英镑，H=8 h 下分别为 0.00 与 182.71 百万英镑；EssOptionValue_case2bus_corridor.m 的 8760 h 数值求解待执行。"
+        result: "Gurobi 14.0.0 求解三阶段五工况与命题 1 闭式解最大绝对差为 1.25e-9 百万英镑；20 年五阶段算例在 H=1 至 18 h 共 60 次求解全部最优且零同充同放，H=3 至 10 h 忽略退化损失 64.06 至 85.40 百万英镑期权价值，H>=12 h 切换为长时储能主导。"
       - id: N04
         type: experiment
         title: "六母线环网与英国南北主干电网下的分布因子选址及 M1/M2 政策对比算例"
-        provenance: ai-suggested
-        status: open
+        provenance: ai-executed
+        status: completed
         verifies:
           - C2
           - C3
         evidence:
           - E02
           - E03
-        result: "已完成命题 2 环网功率转移分布因子变化判据与命题 3 选址损失影子价格分解推导；EssOptionValue_case6bus_meshed.m 与 EssOptionValue_case_gb_transmission.m 待实现与求解。"
+        result: "六母线环网 32 次求解与英国主干电网 35 次求解全部由 Gurobi 14.0.0 达到最优且零同充同放。六母线环网风电相对标准差由 5% 增至 40% 时枢纽母线锂电由 1.32 MW 增至 28.39 MW；英国基准配额下集中协同规划期权价值为 4281.45 百万英镑，纯商业 M1 保留 34.19%，监管修正 M2 提升至 59.41%。"
       - id: N05
         type: retained_idea
         title: "保留多阶段非预期性等待决策规避不可逆重资产搁浅的系统总成本差值定义"

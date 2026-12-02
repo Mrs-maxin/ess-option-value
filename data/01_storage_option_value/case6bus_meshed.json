@@ -1,0 +1,214 @@
+{
+  "buses": [
+    "北部风电",
+    "北部汇集",
+    "中部枢纽",
+    "东部负荷",
+    "南部负荷",
+    "西部联络"
+  ],
+  "referenceBus": 1,
+  "bayMW": [
+    900,
+    900,
+    900,
+    900,
+    900,
+    900
+  ],
+  "nodes": [
+    [0, 0, 2, 1.0],
+    [1, 2, 3, 1.0],
+    [2, 5, 5, 1.0],
+    [3, 10, 5, 0.25],
+    [3, 10, 5, 0.25],
+    [3, 10, 5, 0.25],
+    [3, 10, 5, 0.25],
+    [4, 15, 5, 1.0],
+    [5, 15, 5, 1.0],
+    [6, 15, 5, 1.0],
+    [7, 15, 5, 1.0]
+  ],
+  "branches": [
+    {
+      "name": "1至2",
+      "from": 1,
+      "to": 2,
+      "type": "AC",
+      "x": 0.11,
+      "limitMW": 650,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "2至3",
+      "from": 2,
+      "to": 3,
+      "type": "AC",
+      "x": 0.08,
+      "limitMW": 420,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "3至4",
+      "from": 3,
+      "to": 4,
+      "type": "AC",
+      "x": 0.1,
+      "limitMW": 530,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "4至5",
+      "from": 4,
+      "to": 5,
+      "type": "AC",
+      "x": 0.095,
+      "limitMW": 600,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "5至6",
+      "from": 5,
+      "to": 6,
+      "type": "AC",
+      "x": 0.14,
+      "limitMW": 700,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "6至1",
+      "from": 6,
+      "to": 1,
+      "type": "AC",
+      "x": 0.12,
+      "limitMW": 490,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "2至4甲",
+      "from": 2,
+      "to": 4,
+      "type": "AC",
+      "x": 0.09,
+      "limitMW": 420,
+      "candidate": true,
+      "leadYears": 5,
+      "lifeYears": 40,
+      "capex": 140000000.0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "2至4乙",
+      "from": 2,
+      "to": 4,
+      "type": "AC",
+      "x": 0.09,
+      "limitMW": 420,
+      "candidate": true,
+      "leadYears": 5,
+      "lifeYears": 40,
+      "capex": 140000000.0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    }
+  ],
+  "generators": [
+    {
+      "bus": 1,
+      "maxMW": 1000,
+      "cost": 32
+    },
+    {
+      "bus": 3,
+      "maxMW": 250,
+      "cost": 110
+    },
+    {
+      "bus": 4,
+      "maxMW": 520,
+      "cost": 148
+    },
+    {
+      "bus": 5,
+      "maxMW": 900,
+      "cost": 125
+    },
+    {
+      "bus": 6,
+      "maxMW": 400,
+      "cost": 77
+    }
+  ],
+  "sigmaWind": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4
+  ],
+  "sigmaDemand": 0.15,
+  "windCapacityMW": [
+    1400,
+    420,
+    0,
+    0,
+    0,
+    0
+  ],
+  "peakDemandMW": [
+    70,
+    140,
+    160,
+    740,
+    1110,
+    340
+  ],
+  "weatherDays": 6,
+  "stressBranch": 2,
+  "sendingBuses": [
+    1,
+    2
+  ],
+  "hubBuses": [
+    3,
+    6
+  ],
+  "receivingBuses": [
+    4,
+    5
+  ]
+}

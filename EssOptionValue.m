@@ -17,7 +17,7 @@ caseListFile = fullfile(projectRoot, "02_PAPER", paperId, "config", "case_list.j
 caseEntries = load_case_entries(caseListFile, projectRoot, string(mfilename) + "_case");
 
 fprintf("Running cases for %s\n", paperId);
-fprintf("Project root: %s\n", projectRoot);
+fprintf("Project root %s\n", projectRoot);
 
 caseSummaries = repmat(EssOptionValue_utils.workflow.empty_run_summary(), 1, numel(caseEntries));
 for caseIdx = 1:numel(caseEntries)
@@ -27,31 +27,31 @@ end
 projectConfig = struct();
 projectConfig.projectRoot = string(projectRoot);
 projectConfig.resultDir = resultDir;
-projectConfig.figureDir = fullfile(projectConfig.resultDir, "project", "figures");
 projectConfig.summaryFile = fullfile(projectConfig.resultDir, "project_summary.txt");
 projectConfig.caseNames = [caseSummaries.caseName];
-projectConfig.workflowStatus = "scaffold";
 
 EssOptionValue_utils.io.ensure_dir(projectConfig.resultDir);
-projectFigureOutputs = EssOptionValue_utils.plotting.export_project_figures(projectConfig, caseSummaries);
+projectStatus = "completed";
+if any([caseSummaries.status] ~= "completed")
+    projectStatus = "failed";
+end
 
 projectSummary = struct();
 projectSummary.project = "EssOptionValue";
 projectSummary.paperId = paperId;
-projectSummary.status = "scaffold";
+projectSummary.status = projectStatus;
 projectSummary.caseEntries = string(caseEntries(:).');
 projectSummary.caseNames = projectConfig.caseNames;
 projectSummary.caseSummaryFiles = [caseSummaries.summaryFile];
 projectSummary.caseRunManifestFiles = [caseSummaries.runManifestFile];
-projectSummary.projectFigureStatus = projectFigureOutputs.status;
-projectSummary.projectFigureDir = projectFigureOutputs.figureDir;
+projectSummary.caseFigureDirs = [caseSummaries.figureDir];
 projectSummary.summaryFile = string(projectConfig.summaryFile);
 projectSummary.completedAt = string(datetime("now", "Format", "yyyy-MM-dd HH:mm:ss"));
 
 EssOptionValue_utils.io.write_summary(projectConfig.summaryFile, projectSummary);
 
-fprintf("Project summary: %s\n", projectConfig.summaryFile);
-fprintf("Project-level figures: %s\n", projectFigureOutputs.figureDir);
+fprintf("Project summary %s\n", projectConfig.summaryFile);
+
 end
 
 function caseEntries = load_case_entries(caseListFile, projectRoot, casePrefix)

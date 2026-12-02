@@ -606,9 +606,14 @@ end
 function save_openable_fig(figHandle, figFile)
 originalVisibility = string(figHandle.Visible);
 cleanup = onCleanup(@() restore_figure_visibility(figHandle, originalVisibility));
-% FIG 文件中保存的 Visible 属性统一为 'on'。
+% 保存可见图窗并将临时源图移至导出目录。
+temporaryFig = string(tempname)+".fig";
+temporaryCleanup = onCleanup(@() delete_if_present(temporaryFig));
 figHandle.Visible = "on";
-savefig(figHandle, char(figFile));
+savefig(figHandle,char(temporaryFig));
+[moved,message] = movefile(temporaryFig,figFile,"f");
+assert(moved,"无法将编辑源图移至 %s。%s",figFile,message);
+clear temporaryCleanup
 clear cleanup
 end
 
@@ -1336,5 +1341,11 @@ if tf
     text = "PASS";
 else
     text = "FAIL";
+end
+end
+
+function delete_if_present(path)
+if isfile(path)
+    delete(path);
 end
 end

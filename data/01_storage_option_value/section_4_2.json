@@ -1,0 +1,49 @@
+{
+  "discountRate": 0.035,
+  "stageYears": [
+    5,
+    5,
+    15
+  ],
+  "lineLeadYears": 5,
+  "lineAnnualCostMillion": 50.0,
+  "unservedAnnualCostMillion": 260.0,
+  "highProbability": 0.45,
+  "lineMW": 500.0,
+  "annualScarcityHours": 600.0,
+  "offPeakGenCostGBPPerMWh": 45.0,
+  "hours": [
+    2.0,
+    8.0
+  ],
+  "storageAnnualPowerGBPPerMWYr": [
+    15000.0,
+    55000.0
+  ],
+  "storageAnnualEnergyGBPPerMWhYr": [
+    16000.0,
+    2000.0
+  ],
+  "etaCharge": [
+    0.95,
+    0.82
+  ],
+  "etaDischarge": [
+    0.95,
+    0.85
+  ],
+  "solverToleranceMillion": 1e-06,
+  "tableRoundingHalfWidthMillion": 0.005,
+  "tableRoundedMillion": {
+    "noEssOptimal": 598.32,
+    "bessOpt2h": 340.38,
+    "bessOv2h": 257.94,
+    "ldesOpt2h": 377.60,
+    "ldesOv2h": 220.72,
+    "bessDefer8h": 612.46,
+    "bessOpt8h": 598.32,
+    "bessOv8h": 0.00,
+    "ldesOpt8h": 415.61,
+    "ldesOv8h": 182.71
+  }
+}

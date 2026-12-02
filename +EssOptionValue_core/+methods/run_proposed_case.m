@@ -1,11 +1,11 @@
-function proposedResults = run_proposed_case(caseConfig, caseData)
-%RUN_PROPOSED_CASE Scaffold for the proposed-method case computation.
-
-proposedResults = struct();
-proposedResults.caseName = string(caseConfig.name);
-proposedResults.status = "scaffold";
-proposedResults.method = "proposed";
-proposedResults.inputStatus = string(caseData.status);
-proposedResults.files = struct();
-proposedResults.warnings = "Replace +EssOptionValue_core/+methods/run_proposed_case.m with the project method.";
+function plan = run_proposed_case(data,solverParameters)
+% 本函数求解含线路和两类储能投资决策的集中规划。
+arguments
+    data (1,1) struct
+    solverParameters (1,1) struct
+end
+options = struct("market",false,"degradation",true,"techAllowed",[true; true], ...
+    "bayMW",data.bayMW);
+plan = EssOptionValue_core.milp.solve_expansion(data,options,solverParameters);
+plan.options = options;
 end

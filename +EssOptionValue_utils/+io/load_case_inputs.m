@@ -16,7 +16,13 @@ dataVersion = build_data_version(inputFileRecords);
 
 caseData = struct();
 caseData.caseName = string(caseConfig.name);
-caseData.status = "scaffold";
+caseData.status = "completed";
+caseData.input = jsondecode(fileread(fullfile(dataDir,"shared.json")));
+specific = jsondecode(fileread(fullfile(dataDir,string(caseConfig.name)+".json")));
+for field = string(fieldnames(specific)).'
+    caseData.input.(field) = specific.(field);
+end
+caseData.input.name = string(caseConfig.name);
 caseData.dataDir = dataDir;
 caseData.inputFiles = dataFiles;
 caseData.inputFileRecords = inputFileRecords;
@@ -63,7 +69,7 @@ for k = 1:numel(entries)
         continue
     end
 
-    if strcmpi(entry.name, "README.md")
+    if startsWith(entry.name, ".") || strcmpi(entry.name, "README.md")
         continue
     end
 
@@ -107,7 +113,7 @@ dataVersion.algorithm = "SHA-256";
 dataVersion.fingerprint = finish_digest(digest);
 dataVersion.fileCount = numel(records);
 dataVersion.byteCount = byteCount;
-dataVersion.basis = "Sorted relativePath, byte count, and per-file SHA-256; mtime is recorded but does not change the content fingerprint.";
+dataVersion.basis = "The content fingerprint uses sorted relative paths, file size and SHA-256.";
 end
 
 function hashValue = sha256_file(filePath)

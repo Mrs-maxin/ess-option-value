@@ -1,0 +1,41 @@
+{
+  "discountRate": 0.035,
+  "baseMVA": 100,
+  "loadShedCost": 6000,
+  "storage": [
+    {
+      "name": "BESS",
+      "powerCapex": 120000,
+      "energyCapex": 150000,
+      "leadYears": 0,
+      "lifeYears": 15,
+      "fixedOm": 2500,
+      "etaCharge": 0.95,
+      "etaDischarge": 0.95,
+      "durationMin": 0.8,
+      "durationMax": 6,
+      "calRate": 0.008,
+      "cycleRate": 3.7e-05,
+      "eol": 0.8,
+      "augCapex": 85000,
+      "throughputCost": 1
+    },
+    {
+      "name": "LDES",
+      "powerCapex": 850000,
+      "energyCapex": 35000,
+      "leadYears": 2,
+      "lifeYears": 35,
+      "fixedOm": 11000,
+      "etaCharge": 0.82,
+      "etaDischarge": 0.85,
+      "durationMin": 2,
+      "durationMax": 120,
+      "calRate": 0.0004,
+      "cycleRate": 0,
+      "eol": 0.8,
+      "augCapex": 25000,
+      "throughputCost": 1
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "buses": [
+    "送端",
+    "受端"
+  ],
+  "referenceBus": 1,
+  "bayMW": [
+    1200,
+    1200
+  ],
+  "nodes": [
+    [0, 0, 2, 1.0],
+    [1, 2, 3, 1.0],
+    [2, 5, 5, 0.45],
+    [2, 5, 5, 0.55],
+    [3, 10, 5, 1.0],
+    [4, 10, 5, 1.0],
+    [5, 15, 5, 1.0],
+    [6, 15, 5, 1.0]
+  ],
+  "highGrowthNodes": [3, 5, 7],
+  "branches": [
+    {
+      "name": "既有跨区交流线路",
+      "from": 1,
+      "to": 2,
+      "type": "AC",
+      "x": 0.1,
+      "limitMW": 600,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "新建跨区交流线路",
+      "from": 1,
+      "to": 2,
+      "type": "AC",
+      "x": 0.1,
+      "limitMW": 600,
+      "candidate": true,
+      "leadYears": 5,
+      "lifeYears": 40,
+      "capex": 830000000.0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    }
+  ],
+  "generators": [
+    {
+      "bus": 1,
+      "maxMW": 900,
+      "cost": 30
+    },
+    {
+      "bus": 2,
+      "maxMW": 220,
+      "cost": 130
+    }
+  ],
+  "congestionHours": [1, 2, 3, 4, 6, 8, 10, 12, 15, 18],
+  "annualCongestedHours": 360,
+  "recoveryMultiple": 2,
+  "windBaseMW": 500,
+  "windStressMW": 1080,
+  "demandLowMW": 520,
+  "demandStressMW": 1120,
+  "nightDemandMW": 180
+}

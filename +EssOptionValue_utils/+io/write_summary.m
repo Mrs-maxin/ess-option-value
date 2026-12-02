@@ -17,7 +17,7 @@ fields = fieldnames(entries);
 for k = 1:numel(fields)
     key = fields{k};
     value = local_format_value(entries.(key));
-    fprintf(fid, "%s: %s\n", key, value);
+    fprintf(fid, "%s %s\n", key, value);
 end
 end
 

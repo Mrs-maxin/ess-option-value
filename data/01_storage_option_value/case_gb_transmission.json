@@ -1,0 +1,231 @@
+{
+  "buses": [
+    "苏格兰北部",
+    "苏格兰南部",
+    "北英格兰",
+    "英格兰中部",
+    "英格兰南部"
+  ],
+  "referenceBus": 1,
+  "bayMW": [
+    1800,
+    2200,
+    1700,
+    2200,
+    3000
+  ],
+  "nodes": [
+    [0, 0, 2, 1.0],
+    [1, 2, 3, 1.0],
+    [2, 5, 5, 0.55],
+    [2, 5, 5, 0.45],
+    [3, 10, 5, 1.0],
+    [4, 10, 5, 1.0],
+    [5, 15, 5, 1.0],
+    [6, 15, 5, 1.0]
+  ],
+  "branches": [
+    {
+      "name": "苏格兰北部至南部",
+      "from": 1,
+      "to": 2,
+      "type": "AC",
+      "x": 0.012,
+      "limitMW": 9500,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "B6 西部交流线路",
+      "from": 2,
+      "to": 3,
+      "type": "AC",
+      "x": 0.017,
+      "limitMW": 4800,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "B6 东部交流线路",
+      "from": 2,
+      "to": 4,
+      "type": "AC",
+      "x": 0.021,
+      "limitMW": 4200,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "北英格兰至中部",
+      "from": 3,
+      "to": 4,
+      "type": "AC",
+      "x": 0.012,
+      "limitMW": 7200,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "英格兰中部至南部",
+      "from": 4,
+      "to": 5,
+      "type": "AC",
+      "x": 0.018,
+      "limitMW": 10800,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "Western HVDC",
+      "from": 2,
+      "to": 3,
+      "type": "DC",
+      "x": 0,
+      "limitMW": 2250,
+      "candidate": false,
+      "leadYears": 0,
+      "lifeYears": 40,
+      "capex": 0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "Eastern Green Link",
+      "from": 2,
+      "to": 3,
+      "type": "DC",
+      "x": 0,
+      "limitMW": 2000,
+      "candidate": true,
+      "leadYears": 5,
+      "lifeYears": 40,
+      "capex": 4000000000.0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 0
+    },
+    {
+      "name": "B6 候选交流线路",
+      "from": 2,
+      "to": 4,
+      "type": "AC",
+      "x": 0.026,
+      "limitMW": 2500,
+      "candidate": true,
+      "leadYears": 5,
+      "lifeYears": 40,
+      "capex": 2600000000.0,
+      "fixedOm": 0,
+      "interfaceIncrementMW": 1800
+    }
+  ],
+  "interface": {
+    "lines": [
+      2,
+      3,
+      8
+    ],
+    "sign": [
+      1,
+      1,
+      1
+    ],
+    "limitMW": 6700
+  },
+  "generators": [
+    {
+      "bus": 1,
+      "maxMW": 2800,
+      "cost": 39
+    },
+    {
+      "bus": 2,
+      "maxMW": 3900,
+      "cost": 52
+    },
+    {
+      "bus": 3,
+      "maxMW": 5200,
+      "cost": 83
+    },
+    {
+      "bus": 4,
+      "maxMW": 8000,
+      "cost": 105
+    },
+    {
+      "bus": 5,
+      "maxMW": 8300,
+      "cost": 154
+    }
+  ],
+  "windCapacityMW": [
+    12100,
+    3300,
+    1400,
+    900,
+    400
+  ],
+  "peakDemandMW": [
+    1400,
+    2200,
+    5200,
+    8800,
+    10300
+  ],
+  "weatherDays": 6,
+  "zoneOfBus": [
+    1,
+    1,
+    2,
+    2,
+    2
+  ],
+  "tnuosAnnualRatePerMW": [
+    9500,
+    6200,
+    2200,
+    -800,
+    -4200
+  ],
+  "connCapexPerMW": [
+    38000,
+    32000,
+    26000,
+    22000,
+    18000
+  ],
+  "zoneQuotaMW": [
+    2600,
+    1900
+  ],
+  "ldesFloorMW": 1400,
+  "ldesFloorStartYear": 5,
+  "ldesDurationMin": 8,
+  "quotaScale": [
+    0.65,
+    0.85,
+    1,
+    1.15,
+    1.35
+  ]
+}

@@ -62,7 +62,7 @@
 
 | 符号 | 定义 | 单位 |
 | --- | --- | --- |
-| $\lambda_{i,n,b,t},\lambda_{n,b,t}^{\mathrm{uncon}},\mu_{\ell,n,b,t}$ | 受限网络母线有功平衡对偶乘子、忽略内部支路限额的单母线出清统一电价与受限支路潮流上限影子价格 | £/MWh |
+| $\lambda_{i,n,b,t},\lambda_{n,b,t}^{\mathrm{uncon}},\mu_{\ell,n,b,t}$ | 受限网络母线有功平衡对偶乘子、忽略内部支路限额的单母线出清统一电价与支路潮流上限影子价格 | £/MWh |
 | $C_n^{\mathrm{cap}},C_n^{\mathrm{oper}},C_n^{\mathrm{aug}},J$ | 节点 $n$ 在运资产年化资本与固定运维费用、代表年运行费用、阶段初电芯补装支出及全场景树折现期望系统总成本 | £/年、£/年、£、£ |
 | $C_n^{\mathrm{tar}},C_n^{\mathrm{conn}}$ | 商业选址子问题中的代表年输电网络使用费总额与阶段初新增并网工程支出 | £/年、£ |
 | $J_{\mathrm{stoch,no-ESS}}^*,J_{\mathrm{stoch,with-ESS}}^*,\mathrm{OV}_{\mathrm{ESS}}$ | 同一场景树下禁止新增储能的最优期望总成本、允许新增储能的最优期望总成本及储能系统期权价值 | £ |
