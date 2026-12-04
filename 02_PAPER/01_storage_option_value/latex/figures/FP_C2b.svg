@@ -173,13 +173,13 @@ font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="no
 <path vector-effect="none" fill-rule="evenodd" d="M451.32,142.313 L451.32,151.673 L460.68,151.673 L460.68,142.313 L451.32,142.313 Z "/>
 </g>
 
-<g fill="none" stroke="#1f77b4" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="none" stroke="#0072b2" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <polyline fill="none" vector-effect="none" points="118.25,204.861 166.5,214.392 214.75,223.795 263,220.71 311.25,211.527 359.5,202.07 407.75,189.914 456,182.589 " />
 </g>
 
-<g fill="none" stroke="#1f77b4" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="none" stroke="#0072b2" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M118.25,196.881 L111.339,208.851 L125.161,208.851 L118.25,196.881 Z "/>
@@ -192,13 +192,13 @@ font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="no
 <path vector-effect="none" fill-rule="evenodd" d="M456,174.609 L449.089,186.579 L462.911,186.579 L456,174.609 Z "/>
 </g>
 
-<g fill="none" stroke="#3b6252" stroke-opacity="1" stroke-dasharray="8,3,2,3" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="none" stroke="#009e73" stroke-opacity="1" stroke-dasharray="8,3,2,3" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <polyline fill="none" vector-effect="none" points="118.25,426.769 166.5,440.187 214.75,449.834 263,444.911 311.25,437.365 359.5,433.686 407.75,429.464 456,426.606 " />
 </g>
 
-<g fill="none" stroke="#3b6252" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="none" stroke="#009e73" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M112.25,426.769 L118.25,434.749 L124.25,426.769 L118.25,418.789 L112.25,426.769 Z "/>
@@ -223,25 +223,25 @@ font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="no
 <path vector-effect="none" fill-rule="evenodd" d="M112.32,42.3881 L112.32,51.7481 L121.68,51.7481 L121.68,42.3881 L112.32,42.3881 Z "/>
 </g>
 
-<g fill="#1f77b4" fill-opacity="1" stroke="#1f77b4" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="#0072b2" fill-opacity="1" stroke="#0072b2" stroke-opacity="1" stroke-dasharray="10,6" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <polyline fill="none" vector-effect="none" points="87,73.9319 147,73.9319 " />
 </g>
 
-<g fill="none" stroke="#1f77b4" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="none" stroke="#0072b2" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M117,65.9519 L110.089,77.9219 L123.911,77.9219 L117,65.9519 Z "/>
 </g>
 
-<g fill="#3b6252" fill-opacity="1" stroke="#3b6252" stroke-opacity="1" stroke-dasharray="8,3,2,3" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="#009e73" fill-opacity="1" stroke="#009e73" stroke-opacity="1" stroke-dasharray="8,3,2,3" stroke-dashoffset="0" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="round" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <polyline fill="none" vector-effect="none" points="267.5,47.0681 327.5,47.0681 " />
 </g>
 
-<g fill="none" stroke="#3b6252" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
+<g fill="none" stroke="#009e73" stroke-opacity="1" stroke-width="3.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="5" transform="matrix(0.5,0,0,0.5,-0.499995,-17.144)"
 font-family=".AppleSystemUIFont" font-size="13" font-weight="400" font-style="normal" 
 >
 <path vector-effect="none" fill-rule="evenodd" d="M291.5,47.0681 L297.5,55.0481 L303.5,47.0681 L297.5,39.0881 L291.5,47.0681 Z "/>

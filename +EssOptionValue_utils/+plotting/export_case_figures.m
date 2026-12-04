@@ -88,8 +88,14 @@ outputs = struct("status","completed","files",unique(files,"stable"),"warnings",
         for method = methods
             group = sortrows(plotData(plotData.Method==method,:),"Parameter");
             style = EssOptionValue_utils.plotting.methodStyle(method);
-            EssOptionValue_utils.plotting.plot_method_line(ax,group.Parameter,group.Value,method, ...
+            curve = EssOptionValue_utils.plotting.plot_method_line(ax,group.Parameter,group.Value,method, ...
                 "DisplayName",chinese(style.label));
+            if id == "FP_C2" && any(method == ["receiving_bess","receiving_ldes"])
+                % 两类储能在受端装机相同时，交错标记保留两条曲线的标识。
+                indices = curve.MarkerIndices;
+                offset = 1 + (method == "receiving_ldes" && numel(indices) > 1);
+                curve.MarkerIndices = indices(offset:2:end);
+            end
         end
         if id=="FP_C1"
             reference = plotData(startsWith(plotData.Method,"annual_cost_"),:);
@@ -113,10 +119,13 @@ outputs = struct("status","completed","files",unique(files,"stable"),"warnings",
         hold(ax,"on");
         values = plotData{:,2:end};
         bars = bar(ax,1:numel(methods),values,layout);
-        palette = [0.2 0.37 0.51 0.70 0.89];
-        colors = [65 65 65; 37 115 170; 195 39 43; 117 112 179; 214 141 38]/255;
+        if layout == "grouped"
+            colors = [0 114 178; 0 158 115]/255;
+        else
+            colors = [31 119 180; 0 158 115; 195 39 43; 230 159 0; 123 50 148]/255;
+        end
         for k = 1:numel(bars)
-            bars(k).FaceColor = 0.60*colors(k,:)+0.40*palette(k);
+            bars(k).FaceColor = colors(k,:);
             bars(k).EdgeColor = "k";
             bars(k).DisplayName = chinese(labels(k));
         end
@@ -183,7 +192,7 @@ end
 end
 
 function bar_hatching(ax,bars,values,layout)
-lineStep = 0.085;
+lineStep = 0.28;
 ratio = diff(ax.YLim)/diff(ax.XLim);
 for series = 1:numel(bars)
     centers = bars(series).XEndPoints;
@@ -224,7 +233,7 @@ for series = 1:numel(bars)
         end
     end
     if ~isempty(xSegs)
-        plot(ax,xSegs,ySegs,"Color",[0.12 0.12 0.12],"LineWidth",0.3, ...
+        plot(ax,xSegs,ySegs,"Color",[0.22 0.22 0.22],"LineWidth",0.35, ...
             "HandleVisibility","off");
     end
 end
