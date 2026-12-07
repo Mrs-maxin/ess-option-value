@@ -4,7 +4,7 @@
 schema_version: research_template_lite_trace_v1
 
 guide:
-  purpose: "记录面向英国输电网规划的异构储能期权价值研究如何从初始探索收敛至多阶段随机输储扩建定稿模型。"
+  purpose: "记录面向英国输电网规划的异构储能期权价值研究如何从初始探索收敛至多阶段随机输储扩建定稿模型与算例验证。"
   provenance_values:
     - user
     - ai-suggested
@@ -34,10 +34,10 @@ guide:
 tree:
   - id: N01
     type: question
-    title: "如何从多阶段期权价值角度量化短长时异构储能对英国输电网远期扩建的规划指导价值"
+    title: "从多阶段期权价值角度量化短长时异构储能对英国输电网远期扩建的规划指导价值"
     provenance: user
     status: open
-    description: "在北海风电装机与南部电气化负荷增长双重不确定性、跨区输电工程五年以上建设工期及商业短时锂电池南部聚集的背景下，连续受阻时长、分批次容量退化与空间选址如何决定延缓输电扩建的系统期权价值？"
+    description: "在北海风电装机与南部电气化负荷增长双重不确定性、跨区输电工程五年以上建设工期及商业短时锂电池南部聚集条件下，断面持续受阻时长、分批次容量退化与空间选址如何共同决定延缓输电扩建的系统期权价值。"
     affects:
       claims:
         - C1
@@ -53,30 +53,31 @@ tree:
         type: decision
         title: "确立等额年化计费、无整数线性运行互补与分批次 80% 健康度退化补装的 MILP 定稿模型"
         provenance: user-revised
-        status: open
-        choice: "采用计及建设期利息的等额年化资本费用消除期末截断偏差，取纯资源成本 c_curt=0 与单位吞吐运维费消去百万级逐小时充放电二进制变量，按在役批次跟踪日历与循环退化并引入电芯补装，利用单母线福利等价子问题建立 M1 纯商业与 M2 保底加配额对照。"
+        status: completed
+        choice: "采用计及建设期资金时间价值的等额年化资本费用消除期末截断偏差，取纯资源成本 c_curt=0 与单位吞吐运维费消去逐小时充放电二进制变量，按在役批次跟踪日历与循环退化并引入站内电芯补装，利用单母线福利等价子问题建立纯商业选址 M1 与保底加配额 M2 对照。"
         alternatives:
           - "一次性开工资本现值加零期末残值并引入逐小时充放电二进制变量"
-          - "将电池容量衰减退化为与运行吞吐无关的预设服役龄线性参数"
+          - "将电池容量衰减简化为与运行吞吐无关的预设服役龄线性参数"
           - "双层多主体电力市场分时竞价均衡 MPEC 模型"
         evidence:
           - E01
           - E02
           - E03
-        lesson: "等额年化计费精确等价于经济折旧残值，无整数运行层确保多阶段大场景树秒至分钟级可解，分批次补装完整保留运行驱动退化物理机理并消除跨批次误扣。"
+          - E04
+        lesson: "等额年化计费代数等价于扣除期末经济折旧残值，无整数运行层保证全算例 132 次正式求解全部最优且零同充同放，分批次补装保留运行驱动退化关系并消除跨批次误扣。"
       - id: N03
         type: experiment
-        title: "两母线跨区受限通道下的连续受阻时长、工期滞后与退化补装验证算例"
+        title: "两母线跨区输电通道下的连续受阻时长、工期滞后与退化补装验证算例"
         provenance: ai-executed
         status: completed
         verifies:
           - C1
         evidence:
           - E01
-        result: "Gurobi 14.0.0 求解三阶段五工况与命题 1 闭式解最大绝对差为 1.25e-9 百万英镑；20 年五阶段算例在 H=1 至 18 h 共 60 次求解全部最优且零同充同放，H=3 至 10 h 忽略退化损失 64.06 至 85.40 百万英镑期权价值，H>=12 h 切换为长时储能主导。"
+        result: "Gurobi 14.0.0 求解三阶段五工况与命题 1 闭式解最大绝对差为 1.25e-9 百万英镑；计及 2 年长时储能工期的无退化临界时长为送端 4.02 h、受端 3.79 h；20 年五阶段算例在 H=1 至 18 h 共 60 次正式求解全部最优且零同充同放，H=3 至 10 h 忽略退化损失 64.06 至 85.40 百万英镑期权价值，H>=12 h 切换为长时储能主导。"
       - id: N04
         type: experiment
-        title: "六母线环网与英国南北主干电网下的分布因子选址及 M1/M2 政策对比算例"
+        title: "六母线交流环网与英国南北主干电网下的分布因子选址及 M1/M2 政策对比算例"
         provenance: ai-executed
         status: completed
         verifies:
@@ -85,14 +86,15 @@ tree:
         evidence:
           - E02
           - E03
-        result: "六母线环网 32 次求解与英国主干电网 35 次求解全部由 Gurobi 14.0.0 达到最优且零同充同放。六母线环网风电相对标准差由 5% 增至 40% 时枢纽母线锂电由 1.32 MW 增至 28.39 MW；英国基准配额下集中协同规划期权价值为 4281.45 百万英镑，纯商业 M1 保留 34.19%，监管修正 M2 提升至 59.41%。"
+          - E04
+        result: "六母线环网 32 次求解与英国主干电网 40 次求解全部由 Gurobi 14.0.0 达到最优且零同充同放。六母线环网风电相对标准差由 5% 增至 40% 时枢纽母线锂电由 1.32 MW 增至 28.39 MW，固定受端损失 27.41 至 34.41 百万英镑；英国基准配额下集中协同规划期权价值为 4281.45 百万英镑，纯商业 M1 保留 34.19%，监管修正 M2 提升至 59.41%。"
       - id: N05
         type: retained_idea
-        title: "保留多阶段非预期性等待决策规避不可逆重资产搁浅的系统总成本差值定义"
+        title: "保留多阶段非预期性等待决策规避不可逆输电资产搁浅的系统总成本差值定义"
         provenance: user-revised
-        status: open
+        status: completed
         original_context: "参照 Konstantelos 与 Strbac 2015 年及 Falugi 等人 2018 年 IEEE TPWRS 代表作。"
-        retained_reason: "无需金融几何布朗运动假设即可在含潮流约束、工期滞后与退化补装的多母线输电网中精确核算期权价值。"
+        retained_reason: "无需几何布朗运动假设即可在含潮流约束、工期滞后与退化补装的多母线输电网中核算系统期权价值。"
         related_files:
           - "01_IDEA/derivation.md"
           - "03_REFERENCE/Powerlit相关论文本地地址.md"
@@ -103,13 +105,33 @@ tree:
         status: archived
         original_hypothesis: "评估配电站开关设备载流限值下灵活性合同连续履约能力对最晚开工日期的影响。"
         attempt: "2026-11-16 远程仓库初始提交 e4f043b。"
-        observed_issue: "单站配电开关更换局限于局部站点，无法支撑英国主干电网南北风电阻塞、Gate 2 分区配额与 8 h 长时储能保底等系统级规划议题。"
+        observed_issue: "单站配电开关更换局限于局部站点，难以支撑英国主干电网南北风电阻塞、Gate 2 分区配额与 8 h 长时储能保底等输电规划问题。"
         archived_reason: "2026-11-28 课题正式转向英国输电网多阶段随机输储协同扩建与异构储能期权价值研究。"
         retained_lesson: "连续受阻时段内储能量单向积分触顶或见底的时序规律已推广并融入主干输电断面分析。"
       - id: N07
         type: open_question
-        title: "实现三个正式算例的 MATLAB 加 Gurobi 代码并储备第二篇交流概率潮流扩展"
+        title: "依据重建后的分章语料库与证据库起草中文草稿并储备后续交流概率潮流论文"
         provenance: user
         status: open
-        question: "如何在 +EssOptionValue_core/ 与 +EssOptionValue_sota/ 中模块化组织三个正式输电网算例求解与绘图导出，并将嵌入 TMM 解析概率潮流校核交流电压越限风险保留至第二篇论文？"
-        next_step: "推进阶段 C 算例代码编写与数值验证；当前第一篇论文严格限定在直流潮流与可控高压直流线性 MILP 范围。"
+        question: "如何在 02_PAPER/01_storage_option_value/manuscript/paper_CN_draft.md 中按目标期刊惯例完成正文与附录分工，并将解析交流概率潮流校核节点电压越限概率留作独立后续论文候选。"
+        next_step: "对照 03_REFERENCE/corpus/01_storage_option_value/写作语料.md 与 01_IDEA/evidence_map.md 起草中文草稿 paper_CN_draft.md。"
+      - id: N08
+        type: experiment
+        title: "统一英国五区主干输电网的技术、选址与政策实验"
+        provenance: ai-executed
+        status: completed
+        verifies:
+          - C1
+          - C2
+          - C3
+        evidence:
+          - E01
+          - E02
+          - E03
+          - E04
+        input: "data/01_storage_option_value/gb_unified_grid.json"
+        run_manifests:
+          - "result/01_storage_option_value/case_gb_duration/run_manifest.json"
+          - "result/01_storage_option_value/case_gb_siting/run_manifest.json"
+          - "result/01_storage_option_value/case_gb_policy/run_manifest.json"
+        result: "技术组标定高增长受阻负荷，选址组按 1200 MW 与 700 MW 的苏格兰间隔上限核算区域配置。三组共 132 次求解均为 OPTIMAL，充放电重叠超过 1e-4 MW 的运行点为零。交流升级线分布因子来自预设投运对比。"

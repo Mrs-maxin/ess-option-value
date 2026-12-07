@@ -33,6 +33,14 @@ tmp/
 02_PAPER/*/latex/**/*.toc
 02_PAPER/*/latex/**/*.synctex.gz
 02_PAPER/*/latex/main.pdf
+02_PAPER/*/latex/Appendix.pdf
+02_PAPER/*/latex/Supplementary.pdf
+02_PAPER/*/latex/output-subdoc/
 
 # macOS metadata
 .DS_Store
+
+# Local external references
+01_IDEA/reference/
+01_IDEA/中国储能简记.pptx
+01_IDEA/储能PPT-2页版.pptx

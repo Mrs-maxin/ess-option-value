@@ -6,6 +6,10 @@ arguments
 end
 busCount = numel(data.buses);
 nodeCount = size(data.nodes, 1);
+if data.name == "case_gb_duration"
+    data = gb_duration_series(data, parameter);
+    return
+end
 if data.name == "case2bus_corridor"
     eventCount = data.annualCongestedHours / parameter;
     assert(abs(eventCount - round(eventCount)) < 1e-9, ...
@@ -84,11 +88,65 @@ else
         1.00 * (0.62 + 0.38 * d3), 0.76 * (0.62 + 0.38 * d4)];
     growthWind = [0.70, 0.82, 1.18, 0.84, 1.34, 0.90, 1.38, 0.92];
     growthDemand = [0.86, 0.94, 1.06, 0.98, 1.14, 1.01, 1.16, 1.02];
+    if any(data.name == ["case_gb_siting","case_gb_policy"])
+        sigmaWind = parameter;
+        if data.name == "case_gb_policy"
+            sigmaWind = data.policySigmaWind;
+        end
+        tree = EssOptionValue_core.planning.build_scenario_tree(data.nodes,data.discountRate);
+        probabilityHigh = sum(tree.nodeProb(tree.stageStartYear == 5 & ...
+            ismember((1:nodeCount).',data.highGrowthNodes)));
+        high = ismember(1:nodeCount,data.highGrowthNodes);
+        revealed = tree.stageStartYear.' >= 5;
+        deviation = revealed .* (high - probabilityHigh) / sqrt(probabilityHigh*(1-probabilityHigh));
+        for year = unique(tree.stageStartYear(revealed)).'
+            stage = tree.stageStartYear.' == year;
+            probabilities = tree.nodeProb(stage).';
+            growthWind(stage) = sum(probabilities .* growthWind(stage));
+            if data.name == "case_gb_siting"
+                growthDemand(stage) = sum(probabilities .* growthDemand(stage));
+            end
+        end
+        growthWind = growthWind .* (1 + sigmaWind*deviation);
+        if data.name == "case_gb_siting"
+            growthDemand = growthDemand .* (1 + data.sigmaDemand*deviation);
+        end
+        data.windCapacityByNode = growthWind*sum(windCapacity);
+        data.peakDemandByNode = growthDemand*sum(peakDemand)*max(loadProfile);
+    end
     for n = 1:nodeCount
         data.series(n) = series(growthWind(n) * windCapacity * windProfile, ...
             growthDemand(n) * peakDemand * loadProfile, ...
             hourWeight, prevHour);
     end
+end
+end
+
+function data = gb_duration_series(data, hours)
+% 每个受阻事件之前安排两倍时长的恢复期，其余小时构成独立常规工况。
+events = data.annualCongestedHours / hours;
+assert(events == round(events), "受阻时长须整除全年受阻小时数。");
+recoveryHours = data.recoveryMultiple * hours;
+eventHours = recoveryHours + hours;
+remainingHours = 8760 - events*eventHours;
+assert(remainingHours > 0, "受阻与恢复时段必须留出全年常规运行小时。");
+weights = [repmat(events,1,eventHours), remainingHours];
+previous = [eventHours, 1:(eventHours-1), eventHours+1];
+weather = data.durationWeather;
+for n = 1:size(data.nodes,1)
+    high = ismember(n,data.highGrowthNodes);
+    stressDemand = weather.lowStressDemand;
+    if high
+        stressDemand = weather.highStressDemand;
+        if data.nodes(n,2) >= 10
+            stressDemand = weather.highLateStressDemand;
+        end
+    end
+    wind = data.windCapacityMW(:)*[repmat(weather.recoveryWind,1,recoveryHours), ...
+        repmat(weather.stressWind,1,hours),weather.normalWind];
+    load = data.peakDemandMW(:)*[repmat(weather.recoveryDemand,1,recoveryHours), ...
+        repmat(stressDemand,1,hours),weather.normalDemand];
+    data.series(n) = series(wind,load,weights,previous);
 end
 end
 

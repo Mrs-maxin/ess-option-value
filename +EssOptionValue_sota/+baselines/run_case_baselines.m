@@ -10,14 +10,14 @@ noStorage = options;
 noStorage.techAllowed(:) = false;
 plans = struct();
 plans.stoch_no_ess = solve(noStorage);
-if data.name == "case2bus_corridor"
+if any(data.name == ["case2bus_corridor","case_gb_duration"])
     only = options;
     only.techAllowed = [true; false];
     plans.stoch_bess_only = solve(only);
     only.techAllowed = [false; true];
     plans.stoch_ldes_only = solve(only);
 end
-if data.name == "case6bus_meshed"
+if any(data.name == ["case6bus_meshed","case_gb_siting"])
     sending = options;
     sending.bayMW(setdiff(1:numel(data.buses),data.sendingBuses)) = 0;
     plans.fixed_sending = solve(sending);

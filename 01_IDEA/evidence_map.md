@@ -1,43 +1,52 @@
-# 证据索引映射
+# Evidence Map
 
-本文件记录可验证研究结论编号与推导命题、算例入口脚本、`run_manifest.json` 及正式结果文件的对应关系。
+本文件记录可验证研究结论与原始结果之间的对应关系，明确每个结论编号由哪个入口、哪份结果文件、哪组图表证据包与哪组求解配置支撑。
 
-## 一、证据登记表
+## 证据登记表
 
-| 证据编号 | 支撑结论编号 | 生成入口 | 原始结果文件 | 证据类型 | 关键指标或数值 | 求解器与配置 | 状态 | 备注 |
+| 证据编号 | 支撑结论编号 | 生成入口 | 原始结果文件 | 证据类型 | 关键指标/数值 | 求解器与配置 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E01 | C1 | `EssOptionValue_case2bus_corridor.m`；`tests/check_section_4_2.m` | `result/01_storage_option_value/case2bus_corridor/costs.csv`；`result/01_storage_option_value/case2bus_corridor/summary.txt`；`result/01_storage_option_value/case2bus_corridor/run_manifest.json`；稿件图副本 `02_PAPER/01_storage_option_value/latex/figures/FP_C1.svg` | 命题 1 数值校核与两母线正式算例 | 三阶段五工况 MILP 与闭式解最大绝对差 $1.25\times10^{-9}$ 百万英镑；五阶段算例 $H=1\text{ h}$ 至 $18\text{ h}$ 协同最优期权价值由 $382.97$ 降至 $124.35$ 百万英镑，$H=3\text{–}10\text{ h}$ 忽略退化损失 $64.06\text{–}85.40$ 百万英镑 | MATLAB R2026b + Gurobi 14.0.0，`MIPGap=1e-4`，60 次求解零同充同放 | supported | 固定全年受阻时长 `360 h` 改变单次持续时长 $H\in[1,18]\text{ h}$ |
-| E02 | C2 | `EssOptionValue_case6bus_meshed.m` | `result/01_storage_option_value/case6bus_meshed/costs.csv`；`result/01_storage_option_value/case6bus_meshed/ptdf.csv`；`result/01_storage_option_value/case6bus_meshed/run_manifest.json`；稿件图副本 `02_PAPER/01_storage_option_value/latex/figures/FP_C2.svg`、`FP_C2b.svg` | 环网分布因子校核与六母线算例 | 矩阵求逆引理公式与重算分布因子最大绝对差 $2.22\times10^{-16}$；$\sigma_{\mathrm W}$ 由 $5\%$ 增至 $40\%$ 时枢纽母线锂电由 $1.32$ 增至 $28.39\text{ MW}$，期权价值达 $185.56\text{–}193.65$ 百万英镑，固定受端损失 $27.41\text{–}34.41$ 百万英镑 | MATLAB R2026b + Gurobi 14.0.0，32 次求解全部零间隙最优且零同充同放 | supported | 固定 $\sigma_{\mathrm D}=0.15$、$\mu_{\mathrm W}=1820\text{ MW}$、$\mu_{\mathrm D}=2508.8\text{ MW}$ 改变 $\sigma_{\mathrm W}\in[0.05,0.40]$ |
-| E03 | C3 | `EssOptionValue_case_gb_transmission.m`；`EssOptionValue.m` | `result/01_storage_option_value/case_gb_transmission/costs.csv`；`result/01_storage_option_value/case_gb_transmission/quota_sensitivity.csv`；`result/01_storage_option_value/project_summary.txt`；稿件图副本 `02_PAPER/01_storage_option_value/latex/figures/FP_C3.svg`、`FP_C3b.svg` | 英国主干网扩建与 M1/M2 政策对照 | 基准配额下协同最优期权价值 $4281.45$ 百万英镑，忽略退化损失 $55.06$ 百万英镑，纯商业 M1 保留 $34.19\%$ 期权价值并损失 $2817.79$ 百万英镑，监管 M2 保留 $59.41\%$ 并挽回 $1079.78$ 百万英镑 | MATLAB R2026b + Gurobi 14.0.0，35 次求解全部最优且零同充同放 | supported | 检验并网配额缩放系数 $0.65\text{–}1.35$ 下 M1 与 M2 的期权价值损失率 |
+| E01 | C1 | `EssOptionValue_case_gb_duration.m` | `result/01_storage_option_value/case_gb_duration/costs.csv`、`result/01_storage_option_value/case_gb_duration/capacity.csv`、`result/01_storage_option_value/case_gb_duration/build_decisions.csv`、`result/01_storage_option_value/case_gb_duration/annual_cost_crossovers.csv`、`result/01_storage_option_value/case_gb_duration/dispatch.csv`、`result/01_storage_option_value/case_gb_duration/solver_passes.csv`、`result/01_storage_option_value/case_gb_duration/run_manifest.json` | 英国五区连续受阻时长 | 固定全年强风受阻 360 h 时，1 至 4 h 的最优方案仅新增锂离子电池，6 h 和 8 h 同时新增两类储能，已测时长从 10 h 起仅新增长时储能。1 h 协同规划期权价值为 957.97 百万英镑，18 h 仅长时储能和仅锂离子电池的期权价值分别为 39.16 和 0.00 百万英镑。3 至 10 h 中最大退化损失出现在 4 h，为 428.19 百万英镑，占该工况期权价值 66.8%。无储能方案在第 0 年开工建设候选直流通道，协同规划在该组全部时长内均以储能避免建设候选线路。 | 60 次 Gurobi 14.0.0 求解 | supported | 在第 0、2、5、10、15 年起始的五阶段场景树上，每个强风受阻事件配两倍时长的恢复时段，事件重复次数按 360 h 折算，其余小时作为独立常规工况。第 5 年和第 10 年起高增长峰荷取基准的 1.39 倍和 1.43 倍，低增长采用 0.89 倍。 |
+| E02 | C2 | `EssOptionValue_case_gb_siting.m` | `result/01_storage_option_value/case_gb_siting/ptdf.csv`、`result/01_storage_option_value/case_gb_siting/uncertainty.csv`、`result/01_storage_option_value/case_gb_siting/capacity.csv`、`result/01_storage_option_value/case_gb_siting/costs.csv`、`result/01_storage_option_value/case_gb_siting/build_decisions.csv`、`result/01_storage_option_value/case_gb_siting/solver_passes.csv`、`result/01_storage_option_value/case_gb_siting/run_manifest.json` | 英国五区环网储能选址 | 受端母线 4、5 对支路 2 至 3 的功率转移分布因子幅值在候选交流线路投运对比中由 0.4889 降至 0.3235，北英格兰枢纽母线 3 的投运后幅值为 0.6471。风电装机相对标准差由 5% 增至 40% 时，苏格兰送端与北英格兰枢纽合计占末期期望在运储能功率的比例由 64.3% 变至 81.5%，枢纽总功率维持 935.0 MW，其中长时储能由 28.6 MW 增至 498.8 MW，南部受端功率由 1573.9 MW 变至 552.9 MW。40% 工况下，协同选址较固定南部受端多获得 1822.01 百万英镑期权价值。各波动工况的集中规划均未选择候选交流升级线，分布因子变化来自预设线路投运对比。 | 32 次 Gurobi 14.0.0 求解 | supported | 四个分别首末闭合的气象块合计 144 h 并加权至 8760 h。末期风电装机与峰荷的期望分别固定为 21231.3 MW 和 30606.3 MW，峰荷相对标准差为 15%。苏格兰两母线的间隔上限分别为 1200 与 700 MW。 |
+| E03 | C3 | `EssOptionValue_case_gb_policy.m` | `result/01_storage_option_value/case_gb_policy/costs.csv`、`result/01_storage_option_value/case_gb_policy/zonal_capacity.csv`、`result/01_storage_option_value/case_gb_policy/quota_sensitivity.csv`、`result/01_storage_option_value/case_gb_policy/build_decisions.csv`、`result/01_storage_option_value/case_gb_policy/solver_passes.csv`、`result/01_storage_option_value/case_gb_policy/run_manifest.json` | 英国五区并网与保底政策 | 基准配额下无储能折现期望成本为 108561.93 百万英镑，集中规划为 104161.84 百万英镑，期权价值为 4400.09 百万英镑。商业 M1 保留 35.56% 并损失 2835.48 百万英镑，监管 M2 保留 60.09% 并挽回 1079.24 百万英镑，仍差 1756.25 百万英镑。M1 和 M2 的苏格兰末期期望在运功率分别为 0.0 和 1096.0 MW，M2 在英格兰各区的长时储能合计为 1400.0 MW，苏格兰的长时储能为 0.0 MW。 | 40 次 Gurobi 14.0.0 求解 | supported | 沿用四类气象块，末期风电装机相对标准差取 20%，负荷采用英国基准分支增长系数，对比母线并网间隔上限的 0.65、0.85、1.00、1.15 与 1.35 倍。 |
+| E04 | C1、C2、C3 | `EssOptionValue.m` | `result/01_storage_option_value/project_summary.txt` 与三组 `solver_passes.csv` | 五区统一求解流程 | MATLAB R2026b 与 Gurobi 14.0.0 共完成 60、32 和 40 次优化与回代求解，132 次均为 `OPTIMAL`。最大相对求解间隙为 5.71e-07，充放电重叠超过 $10^{-4}$ MW 的运行点为零。 | 输入指纹 `f2f394b5d3e4c8228020d11140954b22247934779893b9562d3aae8ffcc7873e` | supported | 互补核验容差为 $10^{-4}$ MW |
 
-## 二、图表证据包规范
+## 图表证据包
 
-每个正式算例运行完成后自动写出 `result/01_storage_option_value/<case>/run_manifest.json`，记录入口命令、Git 版本、MATLAB 与操作系统环境、求解器版本与状态、输入数据清单及正式图表输出路径。每张正式图通过 `EssOptionValue_utils.plotting.save_figure` 同步生成以下六个文件。
+每个正式算例写出 `result/01_storage_option_value/<case>/run_manifest.json`，记录入口命令、Git 版本、MATLAB 与平台环境、求解器可见性、配置参数、输入文件 SHA-256 指纹、缓存文件清单、结果表路径和图表证据路径。每张正式图通过 `EssOptionValue_utils.plotting.save_figure` 按独立子图导出至 `result/01_storage_option_value/<case>/figures/`，并同步复制矢量图与预览图至稿件目录 `02_PAPER/01_storage_option_value/latex/figures/`。
 
-| 文件类型 | 作用 |
+| 文件 | 作用 |
 | --- | --- |
-| `.fig` | MATLAB 可编辑源图，`Visible` 属性固定设为 `'on'` |
-| `.png` | 白色背景预览图，分辨率不低于 300 dpi |
-| `.svg` | 论文排版矢量图 |
-| `*_plot_data.csv` | 与图中折线或柱形严格对应的原始绘图数值表 |
-| `figure_manifest.jsonl` | 单图审计元数据，含 `claimId`、`evidenceRole`、物理量单位与运行命令 |
-| `figure_check_report.md` | 自动化质量检查与人工复核报告 |
+| `.fig` | MATLAB 源图，`Visible` 属性固定设为 `'on'`，便于复查和微调 |
+| `.png` | 300 dpi 白底预览图 |
+| `.svg` | 论文排版用白底矢量图 |
+| `*_plot_data.csv` | 与图中折线或柱状序列一一对应的绘图数据表 |
+| `figure_manifest.jsonl` | 单图追溯记录，含 `claimId`、`figurePlanId`、指标单位、数据文件、视觉编码、实际尺寸、命令与随机种子 |
+| `figure_check_report.md` | 自动质量检查项和人工复核项 |
 
-## 三、结果解释与文件同步关系
+### 正式导出图件与稿件插图副本索引
 
-| 证据编号 | 支持的具体判断 | 工程场景和比较条件 | 论文中可使用的图表或数字 | 需要同步更新的文件 |
-| --- | --- | --- | --- | --- |
-| E01 | 连续受阻时长跨越效率非对称临界时长时最优延建技术发生切换，且循环退化与补装收窄短时锂电池的经济时长区间 | 保持受阻峰值功率、全年累计受阻小时数 `360 h` 与年化折现参数不变，对比无储能随机规划、仅短时锂电、仅长时储能、异构组合与忽略退化五组方案 | 三阶段含工期折现期权价值三线表、期权价值随连续受阻时长变化曲线 `FP-C1` | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
-| E02 | 环网母线装机规模与功率转移分布因子及 $\sigma_{\mathrm W}/\sigma_{\mathrm D}$ 呈定量对应，新建支路改变母线储能的阻塞缓解灵敏度 | 保持风荷末期期望均值 $\mu_{\mathrm W}$、$\mu_{\mathrm D}$ 不变，固定 $\sigma_{\mathrm D}$ 并改变 $\sigma_{\mathrm W}$，联合优化六母线环网异构储能选址定容与支路扩建 | 送受端与枢纽母线装机配比及期权价值随 $\sigma_{\mathrm W}$ 变化图 `FP-C2` | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
-| E03 | 英国全国统一批发电价与静态输电网络使用费诱导短时电池向南部集聚并抑制长时储能，8 h 保底与分区配额可部分挽回流失的系统期权价值 | 在含 B6 安全断面与并联高压直流通道的同一英国网架与纯资源成本目标下对比集中最优、忽略退化、纯商业 M1 与监管修正 M2 | 各方案期望总成本分项、期权价值保留比例与建线概率对比图 `FP-C3` | `01_IDEA/claims.md`; `EssOptionValue_note.md` |
+| 图件编号 | `figurePlanId` | 支撑结论与证据 | 正式导出源目录与绘图数据 | 稿件插图副本路径 | 版面尺寸与导出核验状态 |
+| --- | --- | --- | --- | --- | --- |
+| `FP_C1` | `FP-C1` | C1 / E01 | `result/01_storage_option_value/case_gb_duration/figures/FP_C1.{fig,png,svg}`；`FP_C1_plot_data.csv` | `02_PAPER/01_storage_option_value/latex/figures/FP_C1.{png,svg}` | `single-column`，实测 `8.89 cm × 9.16 cm`，自动检查项全部 `PASS` |
+| `FP_C2` | `FP-C2` | C2 / E02 | `result/01_storage_option_value/case_gb_siting/figures/FP_C2.{fig,png,svg}`；`FP_C2_plot_data.csv` | `02_PAPER/01_storage_option_value/latex/figures/FP_C2.{png,svg}` | `single-column`，实测 `8.89 cm × 9.16 cm`，自动检查项全部 `PASS` |
+| `FP_C2b` | `FP-C2b` | C2 / E02 | `result/01_storage_option_value/case_gb_siting/figures/FP_C2b.{fig,png,svg}`；`FP_C2b_plot_data.csv` | `02_PAPER/01_storage_option_value/latex/figures/FP_C2b.{png,svg}` | `single-column`，实测 `8.89 cm × 9.16 cm`，自动检查项全部 `PASS` |
+| `FP_C3` | `FP-C3` | C3 / E03 | `result/01_storage_option_value/case_gb_policy/figures/FP_C3.{fig,png,svg}`；`FP_C3_plot_data.csv` | `02_PAPER/01_storage_option_value/latex/figures/FP_C3.{png,svg}` | `double-column`，实测 `18.20 cm × 7.83 cm`，自动检查项全部 `PASS` |
+| `FP_C3b` | `FP-C3b` | C3 / E03 | `result/01_storage_option_value/case_gb_policy/figures/FP_C3b.{fig,png,svg}`；`FP_C3b_plot_data.csv` | `02_PAPER/01_storage_option_value/latex/figures/FP_C3b.{png,svg}` | `double-column`，实测 `18.20 cm × 7.83 cm`，自动检查项全部 `PASS` |
 
-## 四、状态约定
+## 结果解释
+
+三组正式实验共用英国五区八支路网架和 6.7 GW B6 交流安全断面。既有 Western HVDC 与候选 Eastern Green Link 按有功输送上下界建模。候选直流与交流线路的工期均为 5 年。
+
+第 4.2 节仍沿用两母线三阶段闭式校核，五组工况目标值与解析式最大差为 $1.25\times10^{-9}$ 百万英镑。既有独立算例的入口、参数和本地结果仍可分别复查。
+
+## 状态约定
 
 | 状态 | 含义 |
 | --- | --- |
-| scaffold | 工程目录与数学推导已建立，正式全量算例尚未执行 |
-| running | 正在运行数值实验或等待补充输出 |
-| supported | 数值实验输出完整支撑对应结论 |
-| weakened | 数值结果仅支撑收窄条件后的结论表述 |
-| revised | 数值结果促使修正结论边界或模型假设 |
-| archived | 历史路线归档，不再作为当前论文主线证据 |
+| scaffold | 模板占位，还没有真实计算 |
+| running | 正在计算或等待补充输出 |
+| supported | 当前证据支撑对应结论 |
+| weakened | 证据只支撑较弱版本的结论 |
+| revised | 证据促使结论表述、工程场景或证据状态被修正 |
+| archived | 曾经有用，但不再支撑当前论文主线 |

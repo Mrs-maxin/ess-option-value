@@ -1,5 +1,5 @@
 [
-  "EssOptionValue_case2bus_corridor",
-  "EssOptionValue_case6bus_meshed",
-  "EssOptionValue_case_gb_transmission"
+  "EssOptionValue_case_gb_duration",
+  "EssOptionValue_case_gb_siting",
+  "EssOptionValue_case_gb_policy"
 ]

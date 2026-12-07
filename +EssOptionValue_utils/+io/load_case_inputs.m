@@ -18,7 +18,7 @@ caseData = struct();
 caseData.caseName = string(caseConfig.name);
 caseData.status = "completed";
 caseData.input = jsondecode(fileread(fullfile(dataDir,"shared.json")));
-specific = jsondecode(fileread(fullfile(dataDir,string(caseConfig.name)+".json")));
+specific = jsondecode(fileread(fullfile(dataDir,string(caseConfig.network)+".json")));
 for field = string(fieldnames(specific)).'
     caseData.input.(field) = specific.(field);
 end

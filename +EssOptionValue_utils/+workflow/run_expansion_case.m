@@ -17,14 +17,18 @@ try
     context.caseData = caseData;
     data = caseData.input;
     switch caseConfig.name
-        case "case2bus_corridor"
+        case {"case2bus_corridor","case_gb_duration"}
             parameters = data.congestionHours;
-        case "case6bus_meshed"
+        case {"case6bus_meshed","case_gb_siting"}
             parameters = data.sigmaWind;
-        case "case_gb_transmission"
+        case {"case_gb_transmission","case_gb_policy"}
             parameters = data.quotaScale;
         otherwise
             error("EssOptionValue:UnknownCase","算例 %s 缺少时序和对照方案。",caseConfig.name);
+    end
+    policyStudy = any(data.name == ["case_gb_transmission","case_gb_policy"]);
+    if data.name == "case_gb_siting"
+        data.bayMW = data.sitingBayMW;
     end
     update_stage(4,"求解集中规划");
     progress = EssOptionValue_utils.ui.create_task_waitbar(caseConfig.description,numel(parameters));
@@ -34,7 +38,7 @@ try
         parameter = parameters(index);
         progress.update(index-1,"计算参数 "+string(parameter));
         current = EssOptionValue_utils.io.build_hourly_series(data,parameter);
-        if data.name == "case_gb_transmission"
+        if policyStudy
             current.bayMW = data.bayMW*parameter;
         end
         stage = struct("index",4,"name","求解集中规划");
@@ -45,7 +49,7 @@ try
         baselines.proposed = proposed;
         baselines = orderfields(baselines,[find(string(fieldnames(baselines))=="proposed") ...
             1:numel(fieldnames(baselines))-1]);
-        if data.name == "case_gb_transmission"
+        if policyStudy
             market = EssOptionValue_sota.market.evaluate_market_siting( ...
                 data_with_series(data,current.series),proposed.options,parameter,caseConfig.solverParameters);
             for name = string(fieldnames(market)).'
@@ -63,13 +67,17 @@ try
     metrics = EssOptionValue_core.metrics.evaluate_case_metrics(studies);
     metrics.dataVersion = caseData.dataVersion;
     metrics.keyParameters = struct("orderingParameter",parameters,"discountRate",data.discountRate, ...
-        "storage",data.storage,"branches",data.branches);
+        "storage",data.storage,"branches",data.branches,"bayMW",data.bayMW);
     metrics.git = current_git_state(caseConfig.projectRoot);
-    if caseConfig.name == "case2bus_corridor"
+    if caseConfig.network == "gb_unified_grid"
+        versions = string(arrayfun(@(run) run.details.version,metrics.solver,UniformOutput=false));
+        assert(all(versions == "Gurobi 14.0.0"),"英国五区正式算例需要 Gurobi 14.0.0。");
+    end
+    if caseConfig.claim == "C1"
         inputs = jsondecode(fileread(fullfile(caseConfig.dataDir,"section_4_2.json")));
         metrics.section42 = EssOptionValue_core.planning.section_4_2_reference(inputs);
         metrics.tables.annual_cost_crossovers = calculate_cost_crossovers(data);
-    elseif caseConfig.name == "case6bus_meshed"
+    elseif caseConfig.claim == "C2"
         metrics.tables.ptdf = ptdf_table(data,studies(1).solutions.proposed.network);
         metrics.tables.uncertainty = uncertainty_table(studies);
         metrics.keyParameters.sigmaDemand = data.sigmaDemand;
@@ -117,8 +125,9 @@ function values = ptdf_table(data,network)
 base = network.existingAc;
 rows = cell(0,7);
 before = EssOptionValue_core.network.calculate_ptdf(network,base,data.referenceBus);
-for commissioned = 1:numel(network.candidateIndices)
-    active = [base network.candidateIndices(1:commissioned)];
+candidateAc = network.candidateIndices(network.b(network.candidateIndices)>0);
+for commissioned = 1:numel(candidateAc)
+    active = [base candidateAc(1:commissioned)];
     after = EssOptionValue_core.network.calculate_ptdf(network,active,data.referenceBus);
     for line = 1:numel(active)
         for bus = 1:numel(data.buses)
